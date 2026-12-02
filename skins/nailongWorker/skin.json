@@ -1,0 +1,77 @@
+{
+  "id": "nailongWorker",
+  "name": "打工奶龙",
+  "subtitle": "牛马加班",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 16,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "24,28,36",
+    "boardSide": "#2b303a",
+    "boardTop": [
+      "#525a69",
+      "#39404d"
+    ],
+    "keySide": "#2f3540",
+    "keyBase": [
+      "#eef2f7",
+      "#cfd7e3"
+    ],
+    "keyAccent": [
+      "#99adc7",
+      "#748aa8"
+    ],
+    "keyActive": [
+      "#ffd66b",
+      "#e38b29"
+    ],
+    "keyLetter": "#2b2013",
+    "keyDash": "#47556948",
+    "padSide": "#2c323d",
+    "padTop": [
+      "#586273",
+      "#3e4654"
+    ],
+    "padStripe": "#dbeafe1c",
+    "mouseSide": "#303744",
+    "mouseTop": [
+      "#eef2f7",
+      "#c5cfde"
+    ],
+    "mouseLine": "#5c6b80",
+    "wheelIdle": "#64748b",
+    "wheelClick": "#fbbf24",
+    "bubbleBg": "#27303fee",
+    "bubbleText": "#fde68a",
+    "phrases": [
+      "在写了…",
+      "摸鱼中",
+      "别催了",
+      "早点下班"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#fde047",
+      "#93c5fd"
+    ]
+  },
+  "palette": {
+    "ink": "#334155",
+    "deep": "#c98b18",
+    "body": "#ffcf38",
+    "light": "#ffea78",
+    "belly": "#fff5cc",
+    "blush": "#ff9e8a",
+    "horn": "#93c5fd",
+    "wing": "#e2e8f0",
+    "iris": "#1e293b",
+    "key": "#e2e8f0",
+    "accent": "#fbbf24"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 3,
+    "freckles": 0
+  }
+}

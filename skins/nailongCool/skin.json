@@ -1,0 +1,77 @@
+{
+  "id": "nailongCool",
+  "name": "电竞奶龙",
+  "subtitle": "墨镜耳机",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 18,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "12,18,24",
+    "boardSide": "#141920",
+    "boardTop": [
+      "#2d3642",
+      "#1b222b"
+    ],
+    "keySide": "#10151c",
+    "keyBase": [
+      "#343f4d",
+      "#242d38"
+    ],
+    "keyAccent": [
+      "#4e5d6e",
+      "#364252"
+    ],
+    "keyActive": [
+      "#fff04d",
+      "#22d3ee"
+    ],
+    "keyLetter": "#0f172a",
+    "keyDash": "#94a3b84a",
+    "padSide": "#151b23",
+    "padTop": [
+      "#2e3847",
+      "#1d2530"
+    ],
+    "padStripe": "#38bdf822",
+    "mouseSide": "#171d26",
+    "mouseTop": [
+      "#3a4657",
+      "#232c38"
+    ],
+    "mouseLine": "#94a3b866",
+    "wheelIdle": "#38bdf8",
+    "wheelClick": "#facc15",
+    "bubbleBg": "#161e2aee",
+    "bubbleText": "#facc15",
+    "phrases": [
+      "很酷酷",
+      "666",
+      "起飞 ♪",
+      "带飞!"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#facc15",
+      "#38bdf8"
+    ]
+  },
+  "palette": {
+    "ink": "#0f172a",
+    "deep": "#d69216",
+    "body": "#ffcf38",
+    "light": "#ffea78",
+    "belly": "#fff5cc",
+    "blush": "#ff8d7a",
+    "horn": "#38bdf8",
+    "wing": "#facc15",
+    "iris": "#0f172a",
+    "key": "#334155",
+    "accent": "#facc15"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 3,
+    "freckles": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "naiwa",
+  "name": "奶蛙",
+  "subtitle": "原版黄桃罐头",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 2,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "28,42,24",
+    "boardSide": "#2c3d2d",
+    "boardTop": [
+      "#526e54",
+      "#394f3b"
+    ],
+    "keySide": "#2c3d2d",
+    "keyBase": [
+      "#f7f9eb",
+      "#dde5c5"
+    ],
+    "keyAccent": [
+      "#a8c996",
+      "#7fa66d"
+    ],
+    "keyActive": [
+      "#ffe566",
+      "#84cc16"
+    ],
+    "keyLetter": "#1f3314",
+    "keyDash": "#47633c48",
+    "padSide": "#2b3b2c",
+    "padTop": [
+      "#567358",
+      "#3c523e"
+    ],
+    "padStripe": "#ecfccb22",
+    "mouseSide": "#304231",
+    "mouseTop": [
+      "#f6f9e8",
+      "#ced9b2"
+    ],
+    "mouseLine": "#506b48",
+    "wheelIdle": "#84cc16",
+    "wheelClick": "#facc15",
+    "bubbleBg": "#2b402cee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "纯洁的呆",
+      "新蛙当立",
+      "黄桃罐头",
+      "呱……"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#a3e635",
+      "#fde047"
+    ]
+  },
+  "palette": {
+    "ink": "#2b402c",
+    "deep": "#c99616",
+    "body": "#ffd644",
+    "light": "#ffec85",
+    "belly": "#fff8d6",
+    "blush": "#ff9e8a",
+    "horn": "#84cc16",
+    "wing": "#d9f99d",
+    "iris": "#3f6212",
+    "key": "#ecfccb",
+    "accent": "#a3e635"
+  },
+  "shape": {
+    "ears": "leaf",
+    "spines": 0,
+    "freckles": 0
+  }
+}

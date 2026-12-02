@@ -1,0 +1,77 @@
+{
+  "id": "nainong",
+  "name": "奶农",
+  "subtitle": "草帽麦穗",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 15,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "34,42,18",
+    "boardSide": "#323d22",
+    "boardTop": [
+      "#5d7042",
+      "#42522e"
+    ],
+    "keySide": "#303b20",
+    "keyBase": [
+      "#fcfaf0",
+      "#e6dfc2"
+    ],
+    "keyAccent": [
+      "#c2b87c",
+      "#9c9258"
+    ],
+    "keyActive": [
+      "#fde047",
+      "#84cc16"
+    ],
+    "keyLetter": "#2e380e",
+    "keyDash": "#59633648",
+    "padSide": "#344024",
+    "padTop": [
+      "#627546",
+      "#465730"
+    ],
+    "padStripe": "#fef08a22",
+    "mouseSide": "#384526",
+    "mouseTop": [
+      "#faf7eb",
+      "#dcd4b0"
+    ],
+    "mouseLine": "#5c6b38",
+    "wheelIdle": "#eab308",
+    "wheelClick": "#ef4444",
+    "bubbleBg": "#364522ee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "种地中",
+      "我才是奶农",
+      "丰收啦",
+      "麦香~"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#fde047",
+      "#86efac"
+    ]
+  },
+  "palette": {
+    "ink": "#2e380e",
+    "deep": "#c28c18",
+    "body": "#ffcf38",
+    "light": "#ffea78",
+    "belly": "#fff5cc",
+    "blush": "#ef4444",
+    "horn": "#eab308",
+    "wing": "#bef264",
+    "iris": "#16a34a",
+    "key": "#ecfccb",
+    "accent": "#facc15"
+  },
+  "shape": {
+    "ears": "leaf",
+    "spines": 0,
+    "freckles": 0
+  }
+}

@@ -1,0 +1,8 @@
+/dist/
+/dist-skins/
+/node_modules/
+/artifacts/
+/src-tauri/target/
+/src-tauri/gen/
+.DS_Store
+/src-tauri/.xwin/

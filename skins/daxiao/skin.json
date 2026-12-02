@@ -1,0 +1,77 @@
+{
+  "id": "daxiao",
+  "name": "大笑奶龙",
+  "subtitle": "忍者护额",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 5,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "24,26,44",
+    "boardSide": "#252940",
+    "boardTop": [
+      "#4a5178",
+      "#313654"
+    ],
+    "keySide": "#24283d",
+    "keyBase": [
+      "#f8fafc",
+      "#dce3f0"
+    ],
+    "keyAccent": [
+      "#94a3c7",
+      "#6c7ba3"
+    ],
+    "keyActive": [
+      "#ffe45c",
+      "#f59e0b"
+    ],
+    "keyLetter": "#1e1b4b",
+    "keyDash": "#47556948",
+    "padSide": "#272b42",
+    "padTop": [
+      "#4e5680",
+      "#343a59"
+    ],
+    "padStripe": "#e2e8f022",
+    "mouseSide": "#2a2f47",
+    "mouseTop": [
+      "#f5f7fc",
+      "#cdd6eb"
+    ],
+    "mouseLine": "#5a658c",
+    "wheelIdle": "#818cf8",
+    "wheelClick": "#facc15",
+    "bubbleBg": "#272c47ee",
+    "bubbleText": "#fde047",
+    "phrases": [
+      "哈哈哈！",
+      "大笑奶龙",
+      "憋不住了",
+      "木叶奶龙"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#fde047",
+      "#93c5fd"
+    ]
+  },
+  "palette": {
+    "ink": "#1e1b4b",
+    "deep": "#d69216",
+    "body": "#ffcf38",
+    "light": "#ffea78",
+    "belly": "#fff5cc",
+    "blush": "#ff8d7a",
+    "horn": "#6366f1",
+    "wing": "#e0e7ff",
+    "iris": "#16a34a",
+    "key": "#e2e8f0",
+    "accent": "#fde047"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 3,
+    "freckles": 0
+  }
+}

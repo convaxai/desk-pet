@@ -1,0 +1,2016 @@
+{
+  "schemaVersion": 2,
+  "repo": "convaxai/desk-pet",
+  "tag": "latest",
+  "generatedAt": "2026-12-02T11:08:44.276Z",
+  "categories": [
+    {
+      "id": "nailong",
+      "name": "奶龙家族",
+      "order": 1
+    },
+    {
+      "id": "yellow-universe",
+      "name": "黄色宇宙",
+      "order": 2
+    },
+    {
+      "id": "classic",
+      "name": "原创小龙",
+      "order": 3
+    }
+  ],
+  "skins": [
+    {
+      "id": "nailong",
+      "name": "奶龙",
+      "subtitle": "正经龙",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 1,
+      "renderer": "sprite",
+      "version": "a8673622d5",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-nailong.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailong.tar.gz",
+      "size": 1947559,
+      "sha256": "cec29f1e940ae92c1a870668cef4be7513a7c0985d8ebe6b0262f46a74a99aa2",
+      "theme": {
+        "shadowRgb": "42,28,12",
+        "boardSide": "#3b2e22",
+        "boardTop": [
+          "#6b5a4b",
+          "#4d3e32"
+        ],
+        "keySide": "#3d3025",
+        "keyBase": [
+          "#fff6df",
+          "#e5d4b3"
+        ],
+        "keyAccent": [
+          "#d8c29b",
+          "#b59b73"
+        ],
+        "keyActive": [
+          "#ffe76b",
+          "#f2a124"
+        ],
+        "keyLetter": "#5c330c",
+        "keyDash": "#735b3d48",
+        "padSide": "#3e3124",
+        "padTop": [
+          "#756352",
+          "#57483b"
+        ],
+        "padStripe": "#fff0cc1e",
+        "mouseSide": "#473626",
+        "mouseTop": [
+          "#fff5d6",
+          "#d6bc8a"
+        ],
+        "mouseLine": "#7a5d3b",
+        "wheelIdle": "#9c7848",
+        "wheelClick": "#ffd942",
+        "bubbleBg": "#473624ee",
+        "bubbleText": "#ffe56b",
+        "phrases": [
+          "大肚肚~",
+          "嘿嘿 ♪",
+          "干饭啦",
+          "哒哒 ♪"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#ff7c94",
+          "#ffcf38"
+        ]
+      },
+      "palette": {
+        "ink": "#5c330c",
+        "deep": "#d69216",
+        "body": "#ffcf38",
+        "light": "#ffea78",
+        "belly": "#fff5cc",
+        "blush": "#ff8d7a",
+        "horn": "#f58a24",
+        "wing": "#ffe270",
+        "iris": "#16a34a",
+        "key": "#fff0c2",
+        "accent": "#ffd447"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naiwa",
+      "name": "奶蛙",
+      "subtitle": "原版黄桃罐头",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 2,
+      "renderer": "sprite",
+      "version": "acd763cb26",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naiwa.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiwa.tar.gz",
+      "size": 2301789,
+      "sha256": "ad02479284d40398762c42f6c28e02aae9b587a1587e719469eeb2ba63b0a129",
+      "theme": {
+        "shadowRgb": "28,42,24",
+        "boardSide": "#2c3d2d",
+        "boardTop": [
+          "#526e54",
+          "#394f3b"
+        ],
+        "keySide": "#2c3d2d",
+        "keyBase": [
+          "#f7f9eb",
+          "#dde5c5"
+        ],
+        "keyAccent": [
+          "#a8c996",
+          "#7fa66d"
+        ],
+        "keyActive": [
+          "#ffe566",
+          "#84cc16"
+        ],
+        "keyLetter": "#1f3314",
+        "keyDash": "#47633c48",
+        "padSide": "#2b3b2c",
+        "padTop": [
+          "#567358",
+          "#3c523e"
+        ],
+        "padStripe": "#ecfccb22",
+        "mouseSide": "#304231",
+        "mouseTop": [
+          "#f6f9e8",
+          "#ced9b2"
+        ],
+        "mouseLine": "#506b48",
+        "wheelIdle": "#84cc16",
+        "wheelClick": "#facc15",
+        "bubbleBg": "#2b402cee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "纯洁的呆",
+          "新蛙当立",
+          "黄桃罐头",
+          "呱……"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#a3e635",
+          "#fde047"
+        ]
+      },
+      "palette": {
+        "ink": "#2b402c",
+        "deep": "#c99616",
+        "body": "#ffd644",
+        "light": "#ffec85",
+        "belly": "#fff8d6",
+        "blush": "#ff9e8a",
+        "horn": "#84cc16",
+        "wing": "#d9f99d",
+        "iris": "#3f6212",
+        "key": "#ecfccb",
+        "accent": "#a3e635"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naidan",
+      "name": "奶蛋",
+      "subtitle": "十个月大",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 3,
+      "renderer": "sprite",
+      "version": "3a1e68171b",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naidan.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naidan.tar.gz",
+      "size": 2298491,
+      "sha256": "e2d853e7093f1eb01fd46060b71d7b211c8092e64963ee51e3ba01ac35dee54c",
+      "theme": {
+        "shadowRgb": "48,34,14",
+        "boardSide": "#4a3824",
+        "boardTop": [
+          "#826748",
+          "#5e4931"
+        ],
+        "keySide": "#453421",
+        "keyBase": [
+          "#fffaf0",
+          "#f0e2c6"
+        ],
+        "keyAccent": [
+          "#f7d288",
+          "#d9aa57"
+        ],
+        "keyActive": [
+          "#ffe66d",
+          "#fb923c"
+        ],
+        "keyLetter": "#4a2508",
+        "keyDash": "#7c5d3644",
+        "padSide": "#473623",
+        "padTop": [
+          "#876c4d",
+          "#634d35"
+        ],
+        "padStripe": "#fef3c722",
+        "mouseSide": "#4f3c27",
+        "mouseTop": [
+          "#fff9eb",
+          "#e3cfa6"
+        ],
+        "mouseLine": "#856540",
+        "wheelIdle": "#eab308",
+        "wheelClick": "#fb923c",
+        "bubbleBg": "#4f3a22ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "练习四肢",
+          "十个月大",
+          "我是奶蛋",
+          "duang~"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#fde047",
+          "#fda4af"
+        ]
+      },
+      "palette": {
+        "ink": "#4f3a22",
+        "deep": "#d69a1a",
+        "body": "#ffd84d",
+        "light": "#fff099",
+        "belly": "#fff9de",
+        "blush": "#fda4af",
+        "horn": "#f59e0b",
+        "wing": "#fef08a",
+        "iris": "#1f3a28",
+        "key": "#fef3c7",
+        "accent": "#fb923c"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naishu",
+      "name": "奶鼠",
+      "subtitle": "贼眉鼠眼",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 4,
+      "renderer": "sprite",
+      "version": "91e478a07a",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naishu.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naishu.tar.gz",
+      "size": 2158798,
+      "sha256": "c3b61cdd75dc2ad80ffd9d67da1644eec3cc0ac879f4f833e1bb0bdf65fe4595",
+      "theme": {
+        "shadowRgb": "44,30,18",
+        "boardSide": "#3d2e28",
+        "boardTop": [
+          "#6e564c",
+          "#4f3d35"
+        ],
+        "keySide": "#3b2d27",
+        "keyBase": [
+          "#fff5e8",
+          "#e6d0b8"
+        ],
+        "keyAccent": [
+          "#e3a78d",
+          "#bd7e64"
+        ],
+        "keyActive": [
+          "#ffdf6b",
+          "#f472b6"
+        ],
+        "keyLetter": "#4a1d10",
+        "keyDash": "#73504448",
+        "padSide": "#3f302a",
+        "padTop": [
+          "#735b50",
+          "#544139"
+        ],
+        "padStripe": "#ffe4e61e",
+        "mouseSide": "#47362f",
+        "mouseTop": [
+          "#fff3e6",
+          "#d9bfa5"
+        ],
+        "mouseLine": "#78574a",
+        "wheelIdle": "#f472b6",
+        "wheelClick": "#facc15",
+        "bubbleBg": "#4a322bee",
+        "bubbleText": "#fde68a",
+        "phrases": [
+          "贼眉鼠眼",
+          "吱吱吱",
+          "奶龙亲戚",
+          "偷吃中"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#facc15",
+          "#f472b6"
+        ]
+      },
+      "palette": {
+        "ink": "#4a322b",
+        "deep": "#c98b18",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff5d1",
+        "blush": "#f472b6",
+        "horn": "#f472b6",
+        "wing": "#fde68a",
+        "iris": "#3b2318",
+        "key": "#ffe4e6",
+        "accent": "#facc15"
+      },
+      "shape": {
+        "ears": "moon",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "daxiao",
+      "name": "大笑奶龙",
+      "subtitle": "忍者护额",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 5,
+      "renderer": "sprite",
+      "version": "4611e90bfa",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-daxiao.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-daxiao.tar.gz",
+      "size": 1527930,
+      "sha256": "805450367606f1d6f456e484e5a2ff22e8b719326037108e8e478b2a66b684d0",
+      "theme": {
+        "shadowRgb": "24,26,44",
+        "boardSide": "#252940",
+        "boardTop": [
+          "#4a5178",
+          "#313654"
+        ],
+        "keySide": "#24283d",
+        "keyBase": [
+          "#f8fafc",
+          "#dce3f0"
+        ],
+        "keyAccent": [
+          "#94a3c7",
+          "#6c7ba3"
+        ],
+        "keyActive": [
+          "#ffe45c",
+          "#f59e0b"
+        ],
+        "keyLetter": "#1e1b4b",
+        "keyDash": "#47556948",
+        "padSide": "#272b42",
+        "padTop": [
+          "#4e5680",
+          "#343a59"
+        ],
+        "padStripe": "#e2e8f022",
+        "mouseSide": "#2a2f47",
+        "mouseTop": [
+          "#f5f7fc",
+          "#cdd6eb"
+        ],
+        "mouseLine": "#5a658c",
+        "wheelIdle": "#818cf8",
+        "wheelClick": "#facc15",
+        "bubbleBg": "#272c47ee",
+        "bubbleText": "#fde047",
+        "phrases": [
+          "哈哈哈！",
+          "大笑奶龙",
+          "憋不住了",
+          "木叶奶龙"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fde047",
+          "#93c5fd"
+        ]
+      },
+      "palette": {
+        "ink": "#1e1b4b",
+        "deep": "#d69216",
+        "body": "#ffcf38",
+        "light": "#ffea78",
+        "belly": "#fff5cc",
+        "blush": "#ff8d7a",
+        "horn": "#6366f1",
+        "wing": "#e0e7ff",
+        "iris": "#16a34a",
+        "key": "#e2e8f0",
+        "accent": "#fde047"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "nainiu",
+      "name": "奶牛",
+      "subtitle": "呆萌小黄牛",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 6,
+      "renderer": "sprite",
+      "version": "e6b046a1cb",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-nainiu.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nainiu.tar.gz",
+      "size": 1772121,
+      "sha256": "c689db61ed626ace58387d24c8da30ab86da8ff8dbfffc2f9b213ebf045534e7",
+      "theme": {
+        "shadowRgb": "44,30,18",
+        "boardSide": "#3d2c20",
+        "boardTop": [
+          "#755a45",
+          "#523e2e"
+        ],
+        "keySide": "#3b2b20",
+        "keyBase": [
+          "#fffcf5",
+          "#ede1cc"
+        ],
+        "keyAccent": [
+          "#cfa882",
+          "#a87d56"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#f59e0b"
+        ],
+        "keyLetter": "#422006",
+        "keyDash": "#78563c48",
+        "padSide": "#3f2e22",
+        "padTop": [
+          "#7a5e48",
+          "#574232"
+        ],
+        "padStripe": "#fef3c722",
+        "mouseSide": "#473426",
+        "mouseTop": [
+          "#fffaf0",
+          "#e0ccb0"
+        ],
+        "mouseLine": "#7d5a3c",
+        "wheelIdle": "#d97706",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#452f20ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "哞哞~",
+          "我才是奶牛",
+          "纯牛奶",
+          "斑点奶龙"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#fde047",
+          "#fda4af"
+        ]
+      },
+      "palette": {
+        "ink": "#422006",
+        "deep": "#b45309",
+        "body": "#ffd84d",
+        "light": "#fff099",
+        "belly": "#fffaf0",
+        "blush": "#fda4af",
+        "horn": "#78350f",
+        "wing": "#fef3c7",
+        "iris": "#422006",
+        "key": "#fef3c7",
+        "accent": "#f59e0b"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naigou",
+      "name": "奶狗",
+      "subtitle": "垂耳吐舌",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 7,
+      "renderer": "sprite",
+      "version": "b30f39a980",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naigou.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naigou.tar.gz",
+      "size": 2127954,
+      "sha256": "0cca6cd9f1658cebe33ed5ba0632c98a82a06df6ca7f8a24db0fb1e18765ae63",
+      "theme": {
+        "shadowRgb": "48,32,16",
+        "boardSide": "#453122",
+        "boardTop": [
+          "#805f44",
+          "#5c432e"
+        ],
+        "keySide": "#422f20",
+        "keyBase": [
+          "#fff9f0",
+          "#eddcc5"
+        ],
+        "keyAccent": [
+          "#e3b784",
+          "#bf8f5a"
+        ],
+        "keyActive": [
+          "#ffe46b",
+          "#fb923c"
+        ],
+        "keyLetter": "#4a230a",
+        "keyDash": "#7c553448",
+        "padSide": "#473324",
+        "padTop": [
+          "#856448",
+          "#614732"
+        ],
+        "padStripe": "#ffedd522",
+        "mouseSide": "#4d3726",
+        "mouseTop": [
+          "#fff8ed",
+          "#e3cba8"
+        ],
+        "mouseLine": "#855c39",
+        "wheelIdle": "#f59e0b",
+        "wheelClick": "#fb7185",
+        "bubbleBg": "#4d3522ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "汪汪！",
+          "小奶狗",
+          "求摸头",
+          "贴贴~"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#fb7185",
+          "#fde047"
+        ]
+      },
+      "palette": {
+        "ink": "#4a230a",
+        "deep": "#c27820",
+        "body": "#ffd65c",
+        "light": "#ffef9f",
+        "belly": "#fff8e6",
+        "blush": "#fb7185",
+        "horn": "#d97706",
+        "wing": "#fde68a",
+        "iris": "#3b2318",
+        "key": "#ffedd5",
+        "accent": "#fb923c"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naimao",
+      "name": "奶猫",
+      "subtitle": "傲娇喵呜",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 8,
+      "renderer": "sprite",
+      "version": "47ad8af9ae",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naimao.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naimao.tar.gz",
+      "size": 1850899,
+      "sha256": "f0dd516f0ebbcee07c0943e3dbf4267a55138ddb04253fd4322ef075527fd01b",
+      "theme": {
+        "shadowRgb": "46,30,18",
+        "boardSide": "#3d2c22",
+        "boardTop": [
+          "#705543",
+          "#4f3b2e"
+        ],
+        "keySide": "#3b2b22",
+        "keyBase": [
+          "#fff9f2",
+          "#ebd8c5"
+        ],
+        "keyAccent": [
+          "#f2b8c6",
+          "#cc8b9b"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#f472b6"
+        ],
+        "keyLetter": "#4a1f2d",
+        "keyDash": "#78535d48",
+        "padSide": "#3f2e24",
+        "padTop": [
+          "#755947",
+          "#543f32"
+        ],
+        "padStripe": "#ffe4e622",
+        "mouseSide": "#473429",
+        "mouseTop": [
+          "#fff7f0",
+          "#e0c8b8"
+        ],
+        "mouseLine": "#7a5847",
+        "wheelIdle": "#f472b6",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#4a3029ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "喵呜~",
+          "我才是奶猫",
+          "别撸太狠",
+          "呼噜呼噜"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#f472b6",
+          "#fde047"
+        ]
+      },
+      "palette": {
+        "ink": "#4a1f2d",
+        "deep": "#d69216",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff6d6",
+        "blush": "#f472b6",
+        "horn": "#f472b6",
+        "wing": "#fde68a",
+        "iris": "#16a34a",
+        "key": "#ffe4e6",
+        "accent": "#facc15"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naizhu",
+      "name": "奶猪",
+      "subtitle": "干饭拱拱",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 9,
+      "renderer": "sprite",
+      "version": "2e9310f908",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naizhu.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naizhu.tar.gz",
+      "size": 1642724,
+      "sha256": "2a840afe74b624da40b2dff9f4ec452e800af090898bc603ed42a4328dad56bb",
+      "theme": {
+        "shadowRgb": "52,28,32",
+        "boardSide": "#472c32",
+        "boardTop": [
+          "#80545e",
+          "#5c3b42"
+        ],
+        "keySide": "#452a30",
+        "keyBase": [
+          "#fff8fa",
+          "#edd5dc"
+        ],
+        "keyAccent": [
+          "#f7a8be",
+          "#d67c96"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#fb7185"
+        ],
+        "keyLetter": "#4a1525",
+        "keyDash": "#804d5c48",
+        "padSide": "#4a2e34",
+        "padTop": [
+          "#855863",
+          "#613e46"
+        ],
+        "padStripe": "#ffe4e626",
+        "mouseSide": "#4f3238",
+        "mouseTop": [
+          "#fff5f7",
+          "#e3c5ce"
+        ],
+        "mouseLine": "#855260",
+        "wheelIdle": "#fb7185",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#4d2c36ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "哼哧哼哧",
+          "我才是奶猪",
+          "开饭了吗",
+          "圆滚滚~"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#fb7185",
+          "#fde047"
+        ]
+      },
+      "palette": {
+        "ink": "#4a1525",
+        "deep": "#d69216",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff6d6",
+        "blush": "#fb7185",
+        "horn": "#f9a8d4",
+        "wing": "#fde68a",
+        "iris": "#16a34a",
+        "key": "#ffe4e6",
+        "accent": "#fb7185"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naiji",
+      "name": "奶鸡",
+      "subtitle": "红冠呆鸡",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 10,
+      "renderer": "sprite",
+      "version": "bb73c8dfa4",
+      "frames": [
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naiji.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiji.tar.gz",
+      "size": 1062521,
+      "sha256": "5246b52a4d97bb7bf2e5d1397b5df118e348cd4fba91ee5d297011d57f903341",
+      "theme": {
+        "shadowRgb": "52,26,18",
+        "boardSide": "#452922",
+        "boardTop": [
+          "#7d4d40",
+          "#59352b"
+        ],
+        "keySide": "#422720",
+        "keyBase": [
+          "#fffaf0",
+          "#ede0c7"
+        ],
+        "keyAccent": [
+          "#f08c7a",
+          "#c96250"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#ef4444"
+        ],
+        "keyLetter": "#4a170c",
+        "keyDash": "#7d4a3d48",
+        "padSide": "#472b24",
+        "padTop": [
+          "#825144",
+          "#5e382e"
+        ],
+        "padStripe": "#fee2e222",
+        "mouseSide": "#4d2f27",
+        "mouseTop": [
+          "#fff8eb",
+          "#e3d0b0"
+        ],
+        "mouseLine": "#824f42",
+        "wheelIdle": "#ef4444",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#4d2b22ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "咯咯哒!",
+          "我才是奶鸡",
+          "别拔我鸡冠",
+          "咕咕…"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fde047",
+          "#f87171"
+        ]
+      },
+      "palette": {
+        "ink": "#4a170c",
+        "deep": "#d69216",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff6d6",
+        "blush": "#f87171",
+        "horn": "#ef4444",
+        "wing": "#fde68a",
+        "iris": "#16a34a",
+        "key": "#fee2e2",
+        "accent": "#ef4444"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naihou",
+      "name": "奶猴",
+      "subtitle": "整活戏精",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 11,
+      "renderer": "sprite",
+      "version": "11dbfa232b",
+      "frames": [
+        "happy",
+        "idle"
+      ],
+      "asset": "skin-naihou.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naihou.tar.gz",
+      "size": 801369,
+      "sha256": "d5a02f9e5067680554a7dae901319596a88d8c39dd9303fb47adc88c0d906565",
+      "theme": {
+        "shadowRgb": "48,32,14",
+        "boardSide": "#422e1c",
+        "boardTop": [
+          "#7a593a",
+          "#573e27"
+        ],
+        "keySide": "#402c1a",
+        "keyBase": [
+          "#fff9ec",
+          "#ebdab8"
+        ],
+        "keyAccent": [
+          "#deb27c",
+          "#b88851"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#f97316"
+        ],
+        "keyLetter": "#452108",
+        "keyDash": "#78533048",
+        "padSide": "#45301e",
+        "padTop": [
+          "#805d3d",
+          "#5c422a"
+        ],
+        "padStripe": "#ffedd522",
+        "mouseSide": "#4a3420",
+        "mouseTop": [
+          "#fff7e6",
+          "#e0c99f"
+        ],
+        "mouseLine": "#7d5836",
+        "wheelIdle": "#f97316",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#4a321cee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "吗喽来喽",
+          "我才是奶猴",
+          "吱吱嘿嘿",
+          "整点香蕉"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fde047",
+          "#fb923c"
+        ]
+      },
+      "palette": {
+        "ink": "#452108",
+        "deep": "#d69216",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff6d6",
+        "blush": "#fb923c",
+        "horn": "#d97706",
+        "wing": "#fde68a",
+        "iris": "#16a34a",
+        "key": "#ffedd5",
+        "accent": "#f97316"
+      },
+      "shape": {
+        "ears": "moon",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naiqie",
+      "name": "奶企鹅",
+      "subtitle": "企鹅摇摆",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 12,
+      "renderer": "sprite",
+      "version": "87847eed7b",
+      "frames": [
+        "idle"
+      ],
+      "asset": "skin-naiqie.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiqie.tar.gz",
+      "size": 312388,
+      "sha256": "87067f2507960851ed633f34edc34c1ae9be5a0d56d5cdc71c48a8cf6c34a059",
+      "theme": {
+        "shadowRgb": "20,36,48",
+        "boardSide": "#1e3242",
+        "boardTop": [
+          "#436580",
+          "#2b4559"
+        ],
+        "keySide": "#1c3040",
+        "keyBase": [
+          "#f5fbff",
+          "#d4e6f2"
+        ],
+        "keyAccent": [
+          "#93c5e8",
+          "#659ec7"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#38bdf8"
+        ],
+        "keyLetter": "#0f273d",
+        "keyDash": "#3b658548",
+        "padSide": "#203545",
+        "padTop": [
+          "#486b87",
+          "#2f4a61"
+        ],
+        "padStripe": "#e0f2fe24",
+        "mouseSide": "#243b4d",
+        "mouseTop": [
+          "#f2faff",
+          "#c7dff0"
+        ],
+        "mouseLine": "#486e8a",
+        "wheelIdle": "#fb923c",
+        "wheelClick": "#38bdf8",
+        "bubbleBg": "#1e364aee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "左右摇摆",
+          "我才是奶企鹅",
+          "QQ的",
+          "拍拍鳍~"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#38bdf8",
+          "#fde047"
+        ]
+      },
+      "palette": {
+        "ink": "#0f273d",
+        "deep": "#d69216",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff9e3",
+        "blush": "#fb923c",
+        "horn": "#fb923c",
+        "wing": "#bae6fd",
+        "iris": "#16a34a",
+        "key": "#e0f2fe",
+        "accent": "#38bdf8"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naiyu",
+      "name": "奶鱼",
+      "subtitle": "摸鱼吐泡",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 13,
+      "renderer": "sprite",
+      "version": "427f491948",
+      "frames": [
+        "idle"
+      ],
+      "asset": "skin-naiyu.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiyu.tar.gz",
+      "size": 292791,
+      "sha256": "cbefd08d73d4f571fab7797e6095736c2b7bbeb3f97e762f3d47ca8a89af12fc",
+      "theme": {
+        "shadowRgb": "16,42,46",
+        "boardSide": "#1a3b40",
+        "boardTop": [
+          "#3b7078",
+          "#254d54"
+        ],
+        "keySide": "#18383d",
+        "keyBase": [
+          "#f2fcfc",
+          "#cce8eb"
+        ],
+        "keyAccent": [
+          "#80cbd1",
+          "#52a2a8"
+        ],
+        "keyActive": [
+          "#ffe56b",
+          "#2dd4bf"
+        ],
+        "keyLetter": "#0d3036",
+        "keyDash": "#366c7348",
+        "padSide": "#1c3e42",
+        "padTop": [
+          "#407880",
+          "#295259"
+        ],
+        "padStripe": "#ccfbf124",
+        "mouseSide": "#20454a",
+        "mouseTop": [
+          "#f0fcfc",
+          "#c0e2e6"
+        ],
+        "mouseLine": "#3f737a",
+        "wheelIdle": "#2dd4bf",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#1a3d42ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "咕噜咕噜",
+          "合法摸鱼",
+          "我才是奶鱼",
+          "吐个泡泡"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#2dd4bf",
+          "#fde047"
+        ]
+      },
+      "palette": {
+        "ink": "#0d3036",
+        "deep": "#d69216",
+        "body": "#ffd43b",
+        "light": "#ffeb85",
+        "belly": "#fff6d6",
+        "blush": "#fb7185",
+        "horn": "#f59e0b",
+        "wing": "#99f6e4",
+        "iris": "#16a34a",
+        "key": "#ccfbf1",
+        "accent": "#2dd4bf"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "naidoufu",
+      "name": "奶豆腐",
+      "subtitle": "软萌方块",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 14,
+      "renderer": "sprite",
+      "version": "2caa5d7132",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-naidoufu.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naidoufu.tar.gz",
+      "size": 2018366,
+      "sha256": "8df43fac5302f7ed4c045cffa2c3edaeac7b13fd127f018226a55dbfa9d1d48f",
+      "theme": {
+        "shadowRgb": "46,38,18",
+        "boardSide": "#4a402a",
+        "boardTop": [
+          "#857551",
+          "#5e5238"
+        ],
+        "keySide": "#473d28",
+        "keyBase": [
+          "#fffdf2",
+          "#f0e7c8"
+        ],
+        "keyAccent": [
+          "#e5d59c",
+          "#c2b072"
+        ],
+        "keyActive": [
+          "#fff066",
+          "#a3e635"
+        ],
+        "keyLetter": "#3b2e0c",
+        "keyDash": "#75663b48",
+        "padSide": "#4c422c",
+        "padTop": [
+          "#8a7a56",
+          "#63563b"
+        ],
+        "padStripe": "#fef9c324",
+        "mouseSide": "#524730",
+        "mouseTop": [
+          "#fffcf0",
+          "#e6dbb5"
+        ],
+        "mouseLine": "#7a6b42",
+        "wheelIdle": "#84cc16",
+        "wheelClick": "#facc15",
+        "bubbleBg": "#4d4124ee",
+        "bubbleText": "#fef9c3",
+        "phrases": [
+          "嫩滑Q弹",
+          "奶豆腐",
+          "duang~",
+          "别夹我"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fef08a",
+          "#bef264"
+        ]
+      },
+      "palette": {
+        "ink": "#3b2e0c",
+        "deep": "#c9a82e",
+        "body": "#fff08a",
+        "light": "#fff9c4",
+        "belly": "#fffef2",
+        "blush": "#fca5a5",
+        "horn": "#84cc16",
+        "wing": "#fef9c3",
+        "iris": "#16a34a",
+        "key": "#fef9c3",
+        "accent": "#a3e635"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "nainong",
+      "name": "奶农",
+      "subtitle": "草帽麦穗",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 15,
+      "renderer": "sprite",
+      "version": "977b1a54df",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-nainong.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nainong.tar.gz",
+      "size": 2017131,
+      "sha256": "c9f6515773566fe24c1100dd833c42250cb0d8485c513c63a2e2a5e32af47eb0",
+      "theme": {
+        "shadowRgb": "34,42,18",
+        "boardSide": "#323d22",
+        "boardTop": [
+          "#5d7042",
+          "#42522e"
+        ],
+        "keySide": "#303b20",
+        "keyBase": [
+          "#fcfaf0",
+          "#e6dfc2"
+        ],
+        "keyAccent": [
+          "#c2b87c",
+          "#9c9258"
+        ],
+        "keyActive": [
+          "#fde047",
+          "#84cc16"
+        ],
+        "keyLetter": "#2e380e",
+        "keyDash": "#59633648",
+        "padSide": "#344024",
+        "padTop": [
+          "#627546",
+          "#465730"
+        ],
+        "padStripe": "#fef08a22",
+        "mouseSide": "#384526",
+        "mouseTop": [
+          "#faf7eb",
+          "#dcd4b0"
+        ],
+        "mouseLine": "#5c6b38",
+        "wheelIdle": "#eab308",
+        "wheelClick": "#ef4444",
+        "bubbleBg": "#364522ee",
+        "bubbleText": "#fef08a",
+        "phrases": [
+          "种地中",
+          "我才是奶农",
+          "丰收啦",
+          "麦香~"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fde047",
+          "#86efac"
+        ]
+      },
+      "palette": {
+        "ink": "#2e380e",
+        "deep": "#c28c18",
+        "body": "#ffcf38",
+        "light": "#ffea78",
+        "belly": "#fff5cc",
+        "blush": "#ef4444",
+        "horn": "#eab308",
+        "wing": "#bef264",
+        "iris": "#16a34a",
+        "key": "#ecfccb",
+        "accent": "#facc15"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "nailongWorker",
+      "name": "打工奶龙",
+      "subtitle": "牛马加班",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 16,
+      "renderer": "sprite",
+      "version": "dc82c728f8",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-nailongWorker.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailongWorker.tar.gz",
+      "size": 2046477,
+      "sha256": "df9b00013e666ce10c293972b2d3d7645af00b152ad83af645273cd7c34554f9",
+      "theme": {
+        "shadowRgb": "24,28,36",
+        "boardSide": "#2b303a",
+        "boardTop": [
+          "#525a69",
+          "#39404d"
+        ],
+        "keySide": "#2f3540",
+        "keyBase": [
+          "#eef2f7",
+          "#cfd7e3"
+        ],
+        "keyAccent": [
+          "#99adc7",
+          "#748aa8"
+        ],
+        "keyActive": [
+          "#ffd66b",
+          "#e38b29"
+        ],
+        "keyLetter": "#2b2013",
+        "keyDash": "#47556948",
+        "padSide": "#2c323d",
+        "padTop": [
+          "#586273",
+          "#3e4654"
+        ],
+        "padStripe": "#dbeafe1c",
+        "mouseSide": "#303744",
+        "mouseTop": [
+          "#eef2f7",
+          "#c5cfde"
+        ],
+        "mouseLine": "#5c6b80",
+        "wheelIdle": "#64748b",
+        "wheelClick": "#fbbf24",
+        "bubbleBg": "#27303fee",
+        "bubbleText": "#fde68a",
+        "phrases": [
+          "在写了…",
+          "摸鱼中",
+          "别催了",
+          "早点下班"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fde047",
+          "#93c5fd"
+        ]
+      },
+      "palette": {
+        "ink": "#334155",
+        "deep": "#c98b18",
+        "body": "#ffcf38",
+        "light": "#ffea78",
+        "belly": "#fff5cc",
+        "blush": "#ff9e8a",
+        "horn": "#93c5fd",
+        "wing": "#e2e8f0",
+        "iris": "#1e293b",
+        "key": "#e2e8f0",
+        "accent": "#fbbf24"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "nailongSmug",
+      "name": "邪魅奶龙",
+      "subtitle": "歪嘴坏笑",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 17,
+      "renderer": "sprite",
+      "version": "6dc4117b98",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-nailongSmug.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailongSmug.tar.gz",
+      "size": 2005131,
+      "sha256": "a11e211fd7a953158b9828cc81b400c2d4b90f8aed7bc0824c4b40dc8199cd21",
+      "theme": {
+        "shadowRgb": "22,16,32",
+        "boardSide": "#1c1824",
+        "boardTop": [
+          "#3c334a",
+          "#251f30"
+        ],
+        "keySide": "#18141f",
+        "keyBase": [
+          "#483e57",
+          "#322a3e"
+        ],
+        "keyAccent": [
+          "#7b5b33",
+          "#593f1f"
+        ],
+        "keyActive": [
+          "#ffe266",
+          "#f59e0b"
+        ],
+        "keyLetter": "#261404",
+        "keyDash": "#e2d4f044",
+        "padSide": "#1e1926",
+        "padTop": [
+          "#413752",
+          "#292236"
+        ],
+        "padStripe": "#f5d0fe18",
+        "mouseSide": "#211b2b",
+        "mouseTop": [
+          "#574b69",
+          "#382f45"
+        ],
+        "mouseLine": "#a78bfa66",
+        "wheelIdle": "#c084fc",
+        "wheelClick": "#fde047",
+        "bubbleBg": "#2b1e3cee",
+        "bubbleText": "#fde047",
+        "phrases": [
+          "我才是奶龙",
+          "齁齁齁",
+          "有点意思",
+          "桀桀桀"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#fde047",
+          "#c084fc"
+        ]
+      },
+      "palette": {
+        "ink": "#2e1065",
+        "deep": "#d69216",
+        "body": "#ffcf38",
+        "light": "#ffea78",
+        "belly": "#fff5cc",
+        "blush": "#ff8d7a",
+        "horn": "#c084fc",
+        "wing": "#fde047",
+        "iris": "#1e1b4b",
+        "key": "#4c1d95",
+        "accent": "#facc15"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "nailongCool",
+      "name": "电竞奶龙",
+      "subtitle": "墨镜耳机",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 18,
+      "renderer": "sprite",
+      "version": "54ccfcf365",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-nailongCool.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailongCool.tar.gz",
+      "size": 2443862,
+      "sha256": "889e7cac5ce227c88a7d9a3281a57ca198d875436b40596eb24dd55e23805c44",
+      "theme": {
+        "shadowRgb": "12,18,24",
+        "boardSide": "#141920",
+        "boardTop": [
+          "#2d3642",
+          "#1b222b"
+        ],
+        "keySide": "#10151c",
+        "keyBase": [
+          "#343f4d",
+          "#242d38"
+        ],
+        "keyAccent": [
+          "#4e5d6e",
+          "#364252"
+        ],
+        "keyActive": [
+          "#fff04d",
+          "#22d3ee"
+        ],
+        "keyLetter": "#0f172a",
+        "keyDash": "#94a3b84a",
+        "padSide": "#151b23",
+        "padTop": [
+          "#2e3847",
+          "#1d2530"
+        ],
+        "padStripe": "#38bdf822",
+        "mouseSide": "#171d26",
+        "mouseTop": [
+          "#3a4657",
+          "#232c38"
+        ],
+        "mouseLine": "#94a3b866",
+        "wheelIdle": "#38bdf8",
+        "wheelClick": "#facc15",
+        "bubbleBg": "#161e2aee",
+        "bubbleText": "#facc15",
+        "phrases": [
+          "很酷酷",
+          "666",
+          "起飞 ♪",
+          "带飞!"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#facc15",
+          "#38bdf8"
+        ]
+      },
+      "palette": {
+        "ink": "#0f172a",
+        "deep": "#d69216",
+        "body": "#ffcf38",
+        "light": "#ffea78",
+        "belly": "#fff5cc",
+        "blush": "#ff8d7a",
+        "horn": "#38bdf8",
+        "wing": "#facc15",
+        "iris": "#0f172a",
+        "key": "#334155",
+        "accent": "#facc15"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "baobaolong",
+      "name": "暴暴龙",
+      "subtitle": "傲娇蛋壳",
+      "author": "Desk Pet",
+      "category": "nailong",
+      "categoryName": "奶龙家族",
+      "order": 19,
+      "renderer": "sprite",
+      "version": "cb29437d8d",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "mouse",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-baobaolong.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-baobaolong.tar.gz",
+      "size": 2037824,
+      "sha256": "e98f627aa441ac52674bb6298db7fdf67b0c160f6fcff417465fc1a8d1d344c2",
+      "theme": {
+        "shadowRgb": "18,32,54",
+        "boardSide": "#1e324a",
+        "boardTop": [
+          "#46668c",
+          "#2c4666"
+        ],
+        "keySide": "#233954",
+        "keyBase": [
+          "#f5f8fc",
+          "#d5e4f5"
+        ],
+        "keyAccent": [
+          "#8cc2f2",
+          "#5c9cd9"
+        ],
+        "keyActive": [
+          "#7dd3fc",
+          "#2563eb"
+        ],
+        "keyLetter": "#0f2544",
+        "keyDash": "#3b648f48",
+        "padSide": "#213650",
+        "padTop": [
+          "#4d6f96",
+          "#335073"
+        ],
+        "padStripe": "#e0f2fe22",
+        "mouseSide": "#263e5c",
+        "mouseTop": [
+          "#f4f8fc",
+          "#c7dcf2"
+        ],
+        "mouseLine": "#4a7099",
+        "wheelIdle": "#60a5fa",
+        "wheelClick": "#38bdf8",
+        "bubbleBg": "#1e3a5fee",
+        "bubbleText": "#bae6fd",
+        "phrases": [
+          "本大王!",
+          "哼!",
+          "最强的龙",
+          "不许摸!"
+        ],
+        "sparkKind": "hearts",
+        "sparkColors": [
+          "#60a5fa",
+          "#ff8aa8"
+        ]
+      },
+      "palette": {
+        "ink": "#1e3a5f",
+        "deep": "#2563eb",
+        "body": "#60a5fa",
+        "light": "#93c5fd",
+        "belly": "#eff6ff",
+        "blush": "#f9a8d4",
+        "horn": "#fef3c7",
+        "wing": "#bfdbfe",
+        "iris": "#172554",
+        "key": "#dbeafe",
+        "accent": "#38bdf8"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "meituan",
+      "name": "美团老鼠",
+      "subtitle": "招牌目移",
+      "author": "Desk Pet",
+      "category": "yellow-universe",
+      "categoryName": "黄色宇宙",
+      "order": 1,
+      "renderer": "sprite",
+      "version": "2947538c00",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-meituan.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-meituan.tar.gz",
+      "size": 1192275,
+      "sha256": "fc1a39fa12d4109dd94f35fa3db4f0d48da54249dfda26df4ec57a310aae6023",
+      "theme": {
+        "shadowRgb": "24,22,10",
+        "boardSide": "#1c1912",
+        "boardTop": [
+          "#3d3624",
+          "#262115"
+        ],
+        "keySide": "#17150f",
+        "keyBase": [
+          "#fffbe6",
+          "#ede2a8"
+        ],
+        "keyAccent": [
+          "#ffd000",
+          "#d9a800"
+        ],
+        "keyActive": [
+          "#fff04d",
+          "#f59e0b"
+        ],
+        "keyLetter": "#1c1917",
+        "keyDash": "#78682048",
+        "padSide": "#1f1b13",
+        "padTop": [
+          "#423a26",
+          "#2b2518"
+        ],
+        "padStripe": "#ffd00026",
+        "mouseSide": "#241f15",
+        "mouseTop": [
+          "#ffd000",
+          "#d4a600"
+        ],
+        "mouseLine": "#423308",
+        "wheelIdle": "#1c1917",
+        "wheelClick": "#ffffff",
+        "bubbleBg": "#241f12ee",
+        "bubbleText": "#ffd000",
+        "phrases": [
+          "目移…",
+          "外卖到了",
+          "你先别急",
+          "袋鼠不是鼠"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#ffd000",
+          "#fef08a"
+        ]
+      },
+      "palette": {
+        "ink": "#1c1917",
+        "deep": "#ca8a04",
+        "body": "#ffd000",
+        "light": "#fef08a",
+        "belly": "#fffbeb",
+        "blush": "#f59e0b",
+        "horn": "#1c1917",
+        "wing": "#fde047",
+        "iris": "#1c1917",
+        "key": "#fef08a",
+        "accent": "#ffd000"
+      },
+      "shape": {
+        "ears": "moon",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "niulai",
+      "name": "牛来",
+      "subtitle": "粗糙大黄牛",
+      "author": "Desk Pet",
+      "category": "yellow-universe",
+      "categoryName": "黄色宇宙",
+      "order": 2,
+      "renderer": "sprite",
+      "version": "a0d9bb21b9",
+      "frames": [
+        "cover",
+        "happy",
+        "idle",
+        "tap_left",
+        "tap_right"
+      ],
+      "asset": "skin-niulai.tar.gz",
+      "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-niulai.tar.gz",
+      "size": 1503613,
+      "sha256": "edde9ea31f5359a66d35cf1118bf4aee5cd1f23f282ab5ad073b95164f9de4a9",
+      "theme": {
+        "shadowRgb": "38,28,16",
+        "boardSide": "#362a1f",
+        "boardTop": [
+          "#695440",
+          "#4a3b2c"
+        ],
+        "keySide": "#33281e",
+        "keyBase": [
+          "#fcf7eb",
+          "#e3d5b8"
+        ],
+        "keyAccent": [
+          "#ba9770",
+          "#91704d"
+        ],
+        "keyActive": [
+          "#ffd644",
+          "#d97706"
+        ],
+        "keyLetter": "#3b2209",
+        "keyDash": "#6b513848",
+        "padSide": "#382c21",
+        "padTop": [
+          "#6e5843",
+          "#4f3f2f"
+        ],
+        "padStripe": "#fde68a1e",
+        "mouseSide": "#3d3024",
+        "mouseTop": [
+          "#faf3e3",
+          "#d9c6a3"
+        ],
+        "mouseLine": "#6e5238",
+        "wheelIdle": "#b45309",
+        "wheelClick": "#facc15",
+        "bubbleBg": "#3b2d20ee",
+        "bubbleText": "#fde68a",
+        "phrases": [
+          "牛来！",
+          "真没招了",
+          "面无表情",
+          "哞……"
+        ],
+        "sparkKind": "sparkles",
+        "sparkColors": [
+          "#facc15",
+          "#fdba74"
+        ]
+      },
+      "palette": {
+        "ink": "#3b2209",
+        "deep": "#b45309",
+        "body": "#f5b82e",
+        "light": "#fde073",
+        "belly": "#fef3c7",
+        "blush": "#d97706",
+        "horn": "#78350f",
+        "wing": "#fde68a",
+        "iris": "#292524",
+        "key": "#fef3c7",
+        "accent": "#f59e0b"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 0,
+        "freckles": 0
+      }
+    },
+    {
+      "id": "ember",
+      "name": "团焰",
+      "subtitle": "3D 经典火龙",
+      "author": "Desk Pet",
+      "category": "classic",
+      "categoryName": "原创小龙",
+      "order": 1,
+      "renderer": "ember",
+      "version": "builtin",
+      "frames": [],
+      "asset": null,
+      "downloadUrl": null,
+      "size": 0,
+      "sha256": null,
+      "theme": null,
+      "palette": {
+        "ink": "#4d2d45",
+        "deep": "#b35648",
+        "body": "#f39867",
+        "light": "#ffc88a",
+        "belly": "#fff0c6",
+        "blush": "#ef766d",
+        "horn": "#9861a3",
+        "wing": "#f4a1b8",
+        "iris": "#57354f",
+        "key": "#f8d3ab",
+        "accent": "#fbb46f"
+      },
+      "shape": {
+        "ears": "flame",
+        "spines": 3,
+        "freckles": 2
+      }
+    },
+    {
+      "id": "moss",
+      "name": "苔团",
+      "subtitle": "森系矢量小龙",
+      "author": "Desk Pet",
+      "category": "classic",
+      "categoryName": "原创小龙",
+      "order": 2,
+      "renderer": "vector",
+      "version": "builtin",
+      "frames": [],
+      "asset": null,
+      "downloadUrl": null,
+      "size": 0,
+      "sha256": null,
+      "theme": null,
+      "palette": {
+        "ink": "#253a39",
+        "deep": "#46796a",
+        "body": "#77ad79",
+        "light": "#b8d389",
+        "belly": "#f0ecc2",
+        "blush": "#eb9c7e",
+        "horn": "#687454",
+        "wing": "#c1d78f",
+        "iris": "#2a4840",
+        "key": "#d2e3ab",
+        "accent": "#dbef93"
+      },
+      "shape": {
+        "ears": "leaf",
+        "spines": 2,
+        "freckles": 3
+      }
+    },
+    {
+      "id": "moon",
+      "name": "蓝月",
+      "subtitle": "星空矢量小龙",
+      "author": "Desk Pet",
+      "category": "classic",
+      "categoryName": "原创小龙",
+      "order": 3,
+      "renderer": "vector",
+      "version": "builtin",
+      "frames": [],
+      "asset": null,
+      "downloadUrl": null,
+      "size": 0,
+      "sha256": null,
+      "theme": null,
+      "palette": {
+        "ink": "#37314d",
+        "deep": "#5c62a0",
+        "body": "#8e99dc",
+        "light": "#c1caff",
+        "belly": "#e8e4ff",
+        "blush": "#ec9fc5",
+        "horn": "#7774b3",
+        "wing": "#e6b4ee",
+        "iris": "#3b3c6a",
+        "key": "#d6d4fa",
+        "accent": "#c5bbff"
+      },
+      "shape": {
+        "ears": "moon",
+        "spines": 4,
+        "freckles": 1
+      }
+    }
+  ]
+}

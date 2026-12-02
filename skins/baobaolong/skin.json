@@ -1,0 +1,77 @@
+{
+  "id": "baobaolong",
+  "name": "暴暴龙",
+  "subtitle": "傲娇蛋壳",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 19,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "18,32,54",
+    "boardSide": "#1e324a",
+    "boardTop": [
+      "#46668c",
+      "#2c4666"
+    ],
+    "keySide": "#233954",
+    "keyBase": [
+      "#f5f8fc",
+      "#d5e4f5"
+    ],
+    "keyAccent": [
+      "#8cc2f2",
+      "#5c9cd9"
+    ],
+    "keyActive": [
+      "#7dd3fc",
+      "#2563eb"
+    ],
+    "keyLetter": "#0f2544",
+    "keyDash": "#3b648f48",
+    "padSide": "#213650",
+    "padTop": [
+      "#4d6f96",
+      "#335073"
+    ],
+    "padStripe": "#e0f2fe22",
+    "mouseSide": "#263e5c",
+    "mouseTop": [
+      "#f4f8fc",
+      "#c7dcf2"
+    ],
+    "mouseLine": "#4a7099",
+    "wheelIdle": "#60a5fa",
+    "wheelClick": "#38bdf8",
+    "bubbleBg": "#1e3a5fee",
+    "bubbleText": "#bae6fd",
+    "phrases": [
+      "本大王!",
+      "哼!",
+      "最强的龙",
+      "不许摸!"
+    ],
+    "sparkKind": "hearts",
+    "sparkColors": [
+      "#60a5fa",
+      "#ff8aa8"
+    ]
+  },
+  "palette": {
+    "ink": "#1e3a5f",
+    "deep": "#2563eb",
+    "body": "#60a5fa",
+    "light": "#93c5fd",
+    "belly": "#eff6ff",
+    "blush": "#f9a8d4",
+    "horn": "#fef3c7",
+    "wing": "#bfdbfe",
+    "iris": "#172554",
+    "key": "#dbeafe",
+    "accent": "#38bdf8"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 3,
+    "freckles": 0
+  }
+}

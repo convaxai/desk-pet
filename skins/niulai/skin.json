@@ -1,0 +1,77 @@
+{
+  "id": "niulai",
+  "name": "牛来",
+  "subtitle": "粗糙大黄牛",
+  "author": "Desk Pet",
+  "category": "yellow-universe",
+  "order": 2,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "38,28,16",
+    "boardSide": "#362a1f",
+    "boardTop": [
+      "#695440",
+      "#4a3b2c"
+    ],
+    "keySide": "#33281e",
+    "keyBase": [
+      "#fcf7eb",
+      "#e3d5b8"
+    ],
+    "keyAccent": [
+      "#ba9770",
+      "#91704d"
+    ],
+    "keyActive": [
+      "#ffd644",
+      "#d97706"
+    ],
+    "keyLetter": "#3b2209",
+    "keyDash": "#6b513848",
+    "padSide": "#382c21",
+    "padTop": [
+      "#6e5843",
+      "#4f3f2f"
+    ],
+    "padStripe": "#fde68a1e",
+    "mouseSide": "#3d3024",
+    "mouseTop": [
+      "#faf3e3",
+      "#d9c6a3"
+    ],
+    "mouseLine": "#6e5238",
+    "wheelIdle": "#b45309",
+    "wheelClick": "#facc15",
+    "bubbleBg": "#3b2d20ee",
+    "bubbleText": "#fde68a",
+    "phrases": [
+      "牛来！",
+      "真没招了",
+      "面无表情",
+      "哞……"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#facc15",
+      "#fdba74"
+    ]
+  },
+  "palette": {
+    "ink": "#3b2209",
+    "deep": "#b45309",
+    "body": "#f5b82e",
+    "light": "#fde073",
+    "belly": "#fef3c7",
+    "blush": "#d97706",
+    "horn": "#78350f",
+    "wing": "#fde68a",
+    "iris": "#292524",
+    "key": "#fef3c7",
+    "accent": "#f59e0b"
+  },
+  "shape": {
+    "ears": "leaf",
+    "spines": 0,
+    "freckles": 0
+  }
+}

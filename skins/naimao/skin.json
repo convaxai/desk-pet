@@ -1,0 +1,77 @@
+{
+  "id": "naimao",
+  "name": "奶猫",
+  "subtitle": "傲娇喵呜",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 8,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "46,30,18",
+    "boardSide": "#3d2c22",
+    "boardTop": [
+      "#705543",
+      "#4f3b2e"
+    ],
+    "keySide": "#3b2b22",
+    "keyBase": [
+      "#fff9f2",
+      "#ebd8c5"
+    ],
+    "keyAccent": [
+      "#f2b8c6",
+      "#cc8b9b"
+    ],
+    "keyActive": [
+      "#ffe56b",
+      "#f472b6"
+    ],
+    "keyLetter": "#4a1f2d",
+    "keyDash": "#78535d48",
+    "padSide": "#3f2e24",
+    "padTop": [
+      "#755947",
+      "#543f32"
+    ],
+    "padStripe": "#ffe4e622",
+    "mouseSide": "#473429",
+    "mouseTop": [
+      "#fff7f0",
+      "#e0c8b8"
+    ],
+    "mouseLine": "#7a5847",
+    "wheelIdle": "#f472b6",
+    "wheelClick": "#fde047",
+    "bubbleBg": "#4a3029ee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "喵呜~",
+      "我才是奶猫",
+      "别撸太狠",
+      "呼噜呼噜"
+    ],
+    "sparkKind": "hearts",
+    "sparkColors": [
+      "#f472b6",
+      "#fde047"
+    ]
+  },
+  "palette": {
+    "ink": "#4a1f2d",
+    "deep": "#d69216",
+    "body": "#ffd43b",
+    "light": "#ffeb85",
+    "belly": "#fff6d6",
+    "blush": "#f472b6",
+    "horn": "#f472b6",
+    "wing": "#fde68a",
+    "iris": "#16a34a",
+    "key": "#ffe4e6",
+    "accent": "#facc15"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 0,
+    "freckles": 0
+  }
+}

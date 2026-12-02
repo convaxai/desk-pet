@@ -1,0 +1,6 @@
+{
+  "identifier": "pet",
+  "description": "Desk Pet canvas",
+  "windows": ["pet", "demo"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

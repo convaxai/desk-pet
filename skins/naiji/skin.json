@@ -1,0 +1,77 @@
+{
+  "id": "naiji",
+  "name": "奶鸡",
+  "subtitle": "红冠呆鸡",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 10,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "52,26,18",
+    "boardSide": "#452922",
+    "boardTop": [
+      "#7d4d40",
+      "#59352b"
+    ],
+    "keySide": "#422720",
+    "keyBase": [
+      "#fffaf0",
+      "#ede0c7"
+    ],
+    "keyAccent": [
+      "#f08c7a",
+      "#c96250"
+    ],
+    "keyActive": [
+      "#ffe56b",
+      "#ef4444"
+    ],
+    "keyLetter": "#4a170c",
+    "keyDash": "#7d4a3d48",
+    "padSide": "#472b24",
+    "padTop": [
+      "#825144",
+      "#5e382e"
+    ],
+    "padStripe": "#fee2e222",
+    "mouseSide": "#4d2f27",
+    "mouseTop": [
+      "#fff8eb",
+      "#e3d0b0"
+    ],
+    "mouseLine": "#824f42",
+    "wheelIdle": "#ef4444",
+    "wheelClick": "#fde047",
+    "bubbleBg": "#4d2b22ee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "咯咯哒!",
+      "我才是奶鸡",
+      "别拔我鸡冠",
+      "咕咕…"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#fde047",
+      "#f87171"
+    ]
+  },
+  "palette": {
+    "ink": "#4a170c",
+    "deep": "#d69216",
+    "body": "#ffd43b",
+    "light": "#ffeb85",
+    "belly": "#fff6d6",
+    "blush": "#f87171",
+    "horn": "#ef4444",
+    "wing": "#fde68a",
+    "iris": "#16a34a",
+    "key": "#fee2e2",
+    "accent": "#ef4444"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 0,
+    "freckles": 0
+  }
+}

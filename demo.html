@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Pet · 键位演示</title>
+  <link rel="stylesheet" href="/src/demo.css">
+</head>
+<body>
+  <main>
+    <section>
+      <h1>键位演示</h1>
+      <p>点亮练习区，再按一个 A–Z 字母。切走即清除。</p>
+      <button id="practice" type="button">点击开始练习</button>
+      <p id="status" role="status">等待桌宠就绪</p>
+    </section>
+    <canvas id="preview" aria-label="练习键盘预览"></canvas>
+  </main>
+  <script type="module" src="/src/demo.ts"></script>
+</body>
+</html>

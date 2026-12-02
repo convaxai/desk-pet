@@ -1,0 +1,59 @@
+name: Publish Skins Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skins/**'
+      - 'scripts/package-skins.mjs'
+      - '.github/workflows/skins-release.yml'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (optional, defaults to skins-YYYYMMDD-<shortsha>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  publish-skins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compute release tag
+        id: meta
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            DATE=$(date -u +%Y%m%d-%H%M)
+            SHA=$(git rev-parse --short HEAD)
+            TAG="skins-${DATE}-${SHA}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Package all skins & registry
+        run: |
+          node scripts/package-skins.mjs \
+            --repo "${{ github.repository }}" \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --out dist-skins
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          gh release create "$TAG" dist-skins/* \
+            --title "Skins Pack ${TAG}" \
+            --notes "Automated character skin pack release generated from \`skins/\`. Desktop clients automatically fetch \`skins-registry.json\` from the latest release." \
+            --latest

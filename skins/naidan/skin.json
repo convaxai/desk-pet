@@ -1,0 +1,77 @@
+{
+  "id": "naidan",
+  "name": "奶蛋",
+  "subtitle": "十个月大",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 3,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "48,34,14",
+    "boardSide": "#4a3824",
+    "boardTop": [
+      "#826748",
+      "#5e4931"
+    ],
+    "keySide": "#453421",
+    "keyBase": [
+      "#fffaf0",
+      "#f0e2c6"
+    ],
+    "keyAccent": [
+      "#f7d288",
+      "#d9aa57"
+    ],
+    "keyActive": [
+      "#ffe66d",
+      "#fb923c"
+    ],
+    "keyLetter": "#4a2508",
+    "keyDash": "#7c5d3644",
+    "padSide": "#473623",
+    "padTop": [
+      "#876c4d",
+      "#634d35"
+    ],
+    "padStripe": "#fef3c722",
+    "mouseSide": "#4f3c27",
+    "mouseTop": [
+      "#fff9eb",
+      "#e3cfa6"
+    ],
+    "mouseLine": "#856540",
+    "wheelIdle": "#eab308",
+    "wheelClick": "#fb923c",
+    "bubbleBg": "#4f3a22ee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "练习四肢",
+      "十个月大",
+      "我是奶蛋",
+      "duang~"
+    ],
+    "sparkKind": "hearts",
+    "sparkColors": [
+      "#fde047",
+      "#fda4af"
+    ]
+  },
+  "palette": {
+    "ink": "#4f3a22",
+    "deep": "#d69a1a",
+    "body": "#ffd84d",
+    "light": "#fff099",
+    "belly": "#fff9de",
+    "blush": "#fda4af",
+    "horn": "#f59e0b",
+    "wing": "#fef08a",
+    "iris": "#1f3a28",
+    "key": "#fef3c7",
+    "accent": "#fb923c"
+  },
+  "shape": {
+    "ears": "flame",
+    "spines": 0,
+    "freckles": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "meituan",
+  "name": "美团老鼠",
+  "subtitle": "招牌目移",
+  "author": "Desk Pet",
+  "category": "yellow-universe",
+  "order": 1,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "24,22,10",
+    "boardSide": "#1c1912",
+    "boardTop": [
+      "#3d3624",
+      "#262115"
+    ],
+    "keySide": "#17150f",
+    "keyBase": [
+      "#fffbe6",
+      "#ede2a8"
+    ],
+    "keyAccent": [
+      "#ffd000",
+      "#d9a800"
+    ],
+    "keyActive": [
+      "#fff04d",
+      "#f59e0b"
+    ],
+    "keyLetter": "#1c1917",
+    "keyDash": "#78682048",
+    "padSide": "#1f1b13",
+    "padTop": [
+      "#423a26",
+      "#2b2518"
+    ],
+    "padStripe": "#ffd00026",
+    "mouseSide": "#241f15",
+    "mouseTop": [
+      "#ffd000",
+      "#d4a600"
+    ],
+    "mouseLine": "#423308",
+    "wheelIdle": "#1c1917",
+    "wheelClick": "#ffffff",
+    "bubbleBg": "#241f12ee",
+    "bubbleText": "#ffd000",
+    "phrases": [
+      "目移…",
+      "外卖到了",
+      "你先别急",
+      "袋鼠不是鼠"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#ffd000",
+      "#fef08a"
+    ]
+  },
+  "palette": {
+    "ink": "#1c1917",
+    "deep": "#ca8a04",
+    "body": "#ffd000",
+    "light": "#fef08a",
+    "belly": "#fffbeb",
+    "blush": "#f59e0b",
+    "horn": "#1c1917",
+    "wing": "#fde047",
+    "iris": "#1c1917",
+    "key": "#fef08a",
+    "accent": "#ffd000"
+  },
+  "shape": {
+    "ears": "moon",
+    "spines": 0,
+    "freckles": 0
+  }
+}

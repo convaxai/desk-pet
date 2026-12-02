@@ -1,0 +1,77 @@
+{
+  "id": "naihou",
+  "name": "奶猴",
+  "subtitle": "整活戏精",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 11,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "48,32,14",
+    "boardSide": "#422e1c",
+    "boardTop": [
+      "#7a593a",
+      "#573e27"
+    ],
+    "keySide": "#402c1a",
+    "keyBase": [
+      "#fff9ec",
+      "#ebdab8"
+    ],
+    "keyAccent": [
+      "#deb27c",
+      "#b88851"
+    ],
+    "keyActive": [
+      "#ffe56b",
+      "#f97316"
+    ],
+    "keyLetter": "#452108",
+    "keyDash": "#78533048",
+    "padSide": "#45301e",
+    "padTop": [
+      "#805d3d",
+      "#5c422a"
+    ],
+    "padStripe": "#ffedd522",
+    "mouseSide": "#4a3420",
+    "mouseTop": [
+      "#fff7e6",
+      "#e0c99f"
+    ],
+    "mouseLine": "#7d5836",
+    "wheelIdle": "#f97316",
+    "wheelClick": "#fde047",
+    "bubbleBg": "#4a321cee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "吗喽来喽",
+      "我才是奶猴",
+      "吱吱嘿嘿",
+      "整点香蕉"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#fde047",
+      "#fb923c"
+    ]
+  },
+  "palette": {
+    "ink": "#452108",
+    "deep": "#d69216",
+    "body": "#ffd43b",
+    "light": "#ffeb85",
+    "belly": "#fff6d6",
+    "blush": "#fb923c",
+    "horn": "#d97706",
+    "wing": "#fde68a",
+    "iris": "#16a34a",
+    "key": "#ffedd5",
+    "accent": "#f97316"
+  },
+  "shape": {
+    "ears": "moon",
+    "spines": 0,
+    "freckles": 0
+  }
+}

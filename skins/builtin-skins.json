@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ember",
+    "name": "团焰",
+    "subtitle": "3D 经典火龙",
+    "author": "Desk Pet",
+    "category": "classic",
+    "order": 1,
+    "renderer": "ember",
+    "palette": {
+      "ink": "#4d2d45", "deep": "#b35648", "body": "#f39867", "light": "#ffc88a",
+      "belly": "#fff0c6", "blush": "#ef766d", "horn": "#9861a3", "wing": "#f4a1b8",
+      "iris": "#57354f", "key": "#f8d3ab", "accent": "#fbb46f"
+    },
+    "shape": { "ears": "flame", "spines": 3, "freckles": 2 }
+  },
+  {
+    "id": "moss",
+    "name": "苔团",
+    "subtitle": "森系矢量小龙",
+    "author": "Desk Pet",
+    "category": "classic",
+    "order": 2,
+    "renderer": "vector",
+    "palette": {
+      "ink": "#253a39", "deep": "#46796a", "body": "#77ad79", "light": "#b8d389",
+      "belly": "#f0ecc2", "blush": "#eb9c7e", "horn": "#687454", "wing": "#c1d78f",
+      "iris": "#2a4840", "key": "#d2e3ab", "accent": "#dbef93"
+    },
+    "shape": { "ears": "leaf", "spines": 2, "freckles": 3 }
+  },
+  {
+    "id": "moon",
+    "name": "蓝月",
+    "subtitle": "星空矢量小龙",
+    "author": "Desk Pet",
+    "category": "classic",
+    "order": 3,
+    "renderer": "vector",
+    "palette": {
+      "ink": "#37314d", "deep": "#5c62a0", "body": "#8e99dc", "light": "#c1caff",
+      "belly": "#e8e4ff", "blush": "#ec9fc5", "horn": "#7774b3", "wing": "#e6b4ee",
+      "iris": "#3b3c6a", "key": "#d6d4fa", "accent": "#c5bbff"
+    },
+    "shape": { "ears": "moon", "spines": 4, "freckles": 1 }
+  }
+]

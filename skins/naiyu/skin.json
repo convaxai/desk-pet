@@ -1,0 +1,77 @@
+{
+  "id": "naiyu",
+  "name": "奶鱼",
+  "subtitle": "摸鱼吐泡",
+  "author": "Desk Pet",
+  "category": "nailong",
+  "order": 13,
+  "renderer": "sprite",
+  "theme": {
+    "shadowRgb": "16,42,46",
+    "boardSide": "#1a3b40",
+    "boardTop": [
+      "#3b7078",
+      "#254d54"
+    ],
+    "keySide": "#18383d",
+    "keyBase": [
+      "#f2fcfc",
+      "#cce8eb"
+    ],
+    "keyAccent": [
+      "#80cbd1",
+      "#52a2a8"
+    ],
+    "keyActive": [
+      "#ffe56b",
+      "#2dd4bf"
+    ],
+    "keyLetter": "#0d3036",
+    "keyDash": "#366c7348",
+    "padSide": "#1c3e42",
+    "padTop": [
+      "#407880",
+      "#295259"
+    ],
+    "padStripe": "#ccfbf124",
+    "mouseSide": "#20454a",
+    "mouseTop": [
+      "#f0fcfc",
+      "#c0e2e6"
+    ],
+    "mouseLine": "#3f737a",
+    "wheelIdle": "#2dd4bf",
+    "wheelClick": "#fde047",
+    "bubbleBg": "#1a3d42ee",
+    "bubbleText": "#fef08a",
+    "phrases": [
+      "咕噜咕噜",
+      "合法摸鱼",
+      "我才是奶鱼",
+      "吐个泡泡"
+    ],
+    "sparkKind": "sparkles",
+    "sparkColors": [
+      "#2dd4bf",
+      "#fde047"
+    ]
+  },
+  "palette": {
+    "ink": "#0d3036",
+    "deep": "#d69216",
+    "body": "#ffd43b",
+    "light": "#ffeb85",
+    "belly": "#fff6d6",
+    "blush": "#fb7185",
+    "horn": "#f59e0b",
+    "wing": "#99f6e4",
+    "iris": "#16a34a",
+    "key": "#ccfbf1",
+    "accent": "#2dd4bf"
+  },
+  "shape": {
+    "ears": "leaf",
+    "spines": 0,
+    "freckles": 0
+  }
+}
