@@ -1,5 +1,6 @@
 import { drawKeyboard } from './keyboard'
 import { drawEmber } from './draw-ember'
+import { drawEquippedOutfits, type EquippedOutfits } from './draw-outfits'
 import { drawFeedOverlay, drawSpritePet, drawStatusNotice } from './draw-sprite'
 import type { EmberPose } from './ember-motion'
 import type { Skin } from './model'
@@ -22,6 +23,7 @@ export interface Pose {
   full: boolean
   overhead: boolean
   statusNotice?: string | null
+  equippedOutfits?: EquippedOutfits
 }
 
 function ellipse(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, color: string | CanvasGradient) {
@@ -288,10 +290,17 @@ function drawMouse(ctx: CanvasRenderingContext2D, p: Skin['palette'], pose: Pose
 
 export function drawPet(ctx: CanvasRenderingContext2D, skin: Skin, pose: Pose) {
   if (pose.ember) {
-    if (skin.renderer === 'sprite' && drawSpritePet(ctx, pose.ember, pose.full, pose.overhead, pose.letter, skin, pose.statusNotice)) {
+    if (skin.renderer === 'sprite' && drawSpritePet(
+      ctx, pose.ember, pose.full, pose.overhead, pose.letter, skin, pose.statusNotice, pose.equippedOutfits, pose.time,
+    )) {
       return
     }
     if (skin.renderer === 'ember' && drawEmber(ctx, pose.ember, pose.full, pose.overhead, pose.letter)) {
+      ctx.save()
+      ctx.translate(180, 224)
+      ctx.scale(0.84, 0.84)
+      drawEquippedOutfits(ctx, pose.equippedOutfits, pose.time, pose.covered)
+      ctx.restore()
       drawStatusNotice(ctx, pose.statusNotice)
       return
     }
@@ -327,6 +336,11 @@ export function drawPet(ctx: CanvasRenderingContext2D, skin: Skin, pose: Pose) {
     paw(ctx, p, pawX, pawY, side * (pose.covered ? 0.38 : 0.16) + reach * 0.4, pose.covered)
   }
   effects(ctx, p, pose)
+  ctx.save()
+  ctx.translate(180, 232 + lift)
+  ctx.scale(0.84, 0.84)
+  drawEquippedOutfits(ctx, pose.equippedOutfits, pose.time, pose.covered)
+  ctx.restore()
   if (pose.ember) drawFeedOverlay(ctx, pose.ember)
   drawStatusNotice(ctx, pose.statusNotice)
 }

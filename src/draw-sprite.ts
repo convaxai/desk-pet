@@ -1,4 +1,5 @@
 import { blend } from './arm-rig'
+import { drawEquippedOutfits, type EquippedOutfits } from './draw-outfits'
 import { smooth, strikeCurve, type EmberPose } from './ember-motion'
 import { keyScene, type KeyScene, type Point } from './keyboard'
 import { FALLBACK_SKIN, type Skin, type SpriteTheme } from './model'
@@ -654,6 +655,8 @@ export function drawSpritePet(
   letter: string | undefined,
   skin: Skin = FALLBACK_SKIN,
   statusNotice?: string | null,
+  equippedOutfits?: EquippedOutfits,
+  time = 0,
 ) {
   const theme = resolveTheme(skin)
   const key = cacheKey(skin)
@@ -685,6 +688,7 @@ export function drawSpritePet(
   ctx.rotate(anim.tilt)
   ctx.scale(scale * anim.squashX, scale * anim.squashY)
   ctx.drawImage(sprite, -180, -252, 360, 300)
+  drawEquippedOutfits(ctx, equippedOutfits, time, pose.cover > 0.35)
   ctx.restore()
 
   drawKeyBubbles(ctx, pose)

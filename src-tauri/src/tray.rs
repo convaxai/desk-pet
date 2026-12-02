@@ -1,4 +1,5 @@
 use crate::{
+    economy::FOOD_CATALOG,
     prefs::{Angle, Keyboard, Prefs, SCALES},
     skins::SkinStore,
     state::Mode,
@@ -31,6 +32,7 @@ pub struct Controls<R: Runtime> {
     key_echo: MenuItem<R>,
     login: MenuItem<R>,
     scales: Vec<MenuItem<R>>,
+    feeds: Vec<(&'static str, &'static str, &'static str, MenuItem<R>)>,
     skins: Vec<SkinMenuEntry<R>>,
     keyboards: Vec<MenuItem<R>>,
     angles: Vec<MenuItem<R>>,
@@ -58,7 +60,8 @@ fn build_menu<R: Runtime>(
 ) -> tauri::Result<(Menu<R>, Controls<R>)> {
     let item = |id, title, enabled| MenuItem::with_id(app, id, title, enabled, None::<&str>);
     let status = item("status", "Desk Pet · 准备中", false)?;
-    let feed_status = item("feed:status", "饱食度 85% · 零食 5 · 投喂 0 次", false)?;
+    let feed_status = item("feed:status", "饱食 85% · 🪙 300 Token", false)?;
+    let open_shop = item("shop:open", "🛒 商店、背包与装扮…", true)?;
     let pause = item("pause", "暂停桌宠", true)?;
     let demo = item("demo", "打开键位演示", true)?;
     let cover = item("cover", "捂眼", true)?;
@@ -136,20 +139,26 @@ fn build_menu<R: Runtime>(
     dragon_menu.append(&download_all)?;
     dragon_menu.append(&open_skins)?;
 
-    let feed_menu = Submenu::new(app, "🍖 投喂零食", true)?;
+    let feed_menu = Submenu::new(app, "🍖 快捷投喂", true)?;
     feed_menu.append(&feed_status)?;
     let feed_sep = PredefinedMenuItem::separator(app)?;
     feed_menu.append(&feed_sep)?;
-    for (fid, flabel) in [
-        ("feed:chicken", "🍗 炸鸡腿 (+22)"),
-        ("feed:milk_tea", "🧋 珍珠奶茶 (+18)"),
-        ("feed:cake", "🍰 草莓蛋糕 (+20)"),
-        ("feed:fish", "🐟 香酥小鱼干 (+18)"),
-        ("feed:watermelon", "🍉 冰镇西瓜 (+15)"),
-    ] {
-        let entry = item(fid, flabel, true)?;
+    let mut feeds = Vec::new();
+    for f in FOOD_CATALOG {
+        let entry = MenuItem::with_id(
+            app,
+            format!("feed:{}", f.id),
+            format!("{} {}", f.emoji, f.name),
+            true,
+            None::<&str>,
+        )?;
         feed_menu.append(&entry)?;
+        feeds.push((f.id, f.emoji, f.name, entry));
     }
+    let feed_sep2 = PredefinedMenuItem::separator(app)?;
+    let feed_shop = item("shop:shop", "🛒 去商店买零食…", true)?;
+    feed_menu.append(&feed_sep2)?;
+    feed_menu.append(&feed_shop)?;
 
     let (keyboard, keyboards) = options(
         app,
@@ -165,6 +174,7 @@ fn build_menu<R: Runtime>(
             &status as &dyn IsMenuItem<R>,
             &pause,
             &cover,
+            &open_shop,
             &feed_menu,
             &demo,
             &input,
@@ -201,6 +211,7 @@ fn build_menu<R: Runtime>(
             key_echo,
             login,
             scales,
+            feeds,
             skins: skin_entries,
             keyboards,
             angles,
@@ -263,11 +274,16 @@ impl<R: Runtime> Controls<R> {
         let status = warning.unwrap_or_else(|| mode.label());
         let _ = self.status.set_text(status);
         let _ = self.feed_status.set_text(format!(
-            "饱食度 {}% · 零食 {} · 投喂 {} 次",
+            "饱食 {}% · 🪙 {} Token · 投喂 {} 次",
             prefs.hunger.round() as u32,
-            prefs.treats,
+            prefs.tokens,
             prefs.feed_count
         ));
+        for (fid, emoji, name, entry) in &self.feeds {
+            let qty = prefs.inventory.get(*fid).copied().unwrap_or(0);
+            let _ = entry.set_text(format!("{emoji} {name} (库存 {qty})"));
+            let _ = entry.set_enabled(qty > 0);
+        }
         if let Some(tray) = app.tray_by_id(ID) {
             let _ = tray.set_tooltip(Some(format!("Desk Pet · {status}")));
         }

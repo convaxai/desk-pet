@@ -1,6 +1,6 @@
 {
   "identifier": "pet",
   "description": "Desk Pet canvas",
-  "windows": ["pet", "demo"],
+  "windows": ["pet", "demo", "shop"],
   "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
 }

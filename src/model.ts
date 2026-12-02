@@ -78,6 +78,24 @@ export type Mode =
   | 'paused'
   | 'practice'
 
+export interface FoodCatalogItem {
+  id: string
+  emoji: string
+  name: string
+  hunger: number
+  price: number
+  desc: string
+}
+
+export interface OutfitCatalogItem {
+  id: string
+  emoji: string
+  name: string
+  slot: string
+  price: number
+  desc: string
+}
+
 export interface Snapshot {
   epoch: number
   mode: Mode
@@ -92,8 +110,15 @@ export interface Snapshot {
   demoAllowed: boolean
   hunger: number
   feedCount: number
-  treats: number
-  keyBeats: number
+  tokens: number
+  combo: number
+  comboMultiplier: number
+  inventory: Record<string, number>
+  hotbar: (string | null)[]
+  ownedOutfits: string[]
+  equippedOutfits: Record<string, string>
+  foodCatalog: FoodCatalogItem[]
+  outfitCatalog: OutfitCatalogItem[]
 }
 
 export interface FeedEvent {
@@ -107,7 +132,7 @@ export interface FeedEvent {
   reaction: string
   hunger: number
   feedCount: number
-  treats: number
+  tokens: number
 }
 
 export interface Pulse {
@@ -117,6 +142,10 @@ export interface Pulse {
   key?: string | null
   click: boolean
   direction: [number, number] | null
+  tokens: number
+  combo: number
+  comboMultiplier: number
+  tokenGain: number
 }
 
 export const FALLBACK_SKIN: Skin = {

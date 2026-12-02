@@ -7,11 +7,14 @@ import { EmberMotion } from './ember-motion'
 import { FALLBACK_SKIN, isCovered, resolveSkin, type FeedEvent, type Pulse, type Snapshot } from './model'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#pet')!
-const feedBar = document.querySelector<HTMLDivElement>('#feed-bar')
+const hotbarEl = document.querySelector<HTMLDivElement>('#hotbar')
 const hungerFill = document.querySelector<HTMLDivElement>('#hunger-fill')
 const hungerText = document.querySelector<HTMLSpanElement>('#hunger-text')
-const treatCount = document.querySelector<HTMLSpanElement>('#treat-count')
-const snackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.snack-btn'))
+const tokenCount = document.querySelector<HTMLSpanElement>('#token-count')
+const comboTag = document.querySelector<HTMLSpanElement>('#combo-tag')
+const slotButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.slot-btn'))
+const btnBag = document.querySelector<HTMLButtonElement>('#btn-bag')
+const btnShop = document.querySelector<HTMLButtonElement>('#btn-shop')
 
 const emberMotion = new EmberMotion()
 void loadSpriteSkin(FALLBACK_SKIN).catch(() => {})
@@ -37,14 +40,6 @@ let hit = 0
 let hoverHideTimer: number | undefined
 let press: { pointer: number; x: number; y: number; head: boolean; dragging: boolean } | undefined
 
-const FOOD_LABELS: Record<string, string> = {
-  chicken: '炸鸡腿 (+22)',
-  milk_tea: '珍珠奶茶 (+18)',
-  cake: '草莓蛋糕 (+20)',
-  fish: '香酥小鱼干 (+18)',
-  watermelon: '冰镇西瓜 (+15)',
-}
-
 function resetActivity() {
   gazeX = gazeY = targetX = targetY = pointerTtl = reaching = click = 0
   beat = energy = bubble = bubbleCooldown = petting = 0
@@ -52,7 +47,19 @@ function resetActivity() {
   hit = 0
 }
 
-function updateFeedUi(next: Snapshot) {
+function updateTokenUi(tokens: number, combo: number, multiplier: number) {
+  if (tokenCount) tokenCount.textContent = String(tokens)
+  if (comboTag) {
+    if (combo >= 10 && multiplier > 1) {
+      comboTag.textContent = `×${multiplier}`
+      comboTag.classList.add('active')
+    } else {
+      comboTag.classList.remove('active')
+    }
+  }
+}
+
+function updateHotbarUi(next: Snapshot) {
   const skin = resolveSkin(next)
   const hunger = Math.max(0, Math.min(100, Math.round(next.hunger ?? 85)))
   emberMotion.setHunger(hunger)
@@ -61,64 +68,117 @@ function updateFeedUi(next: Snapshot) {
     hungerFill.style.backgroundColor = hunger < 25 ? '#fb7185' : hunger < 50 ? '#facc15' : '#4ade80'
   }
   if (hungerText) hungerText.textContent = `${hunger}%`
-  if (treatCount) treatCount.textContent = String(next.treats ?? 0)
+  updateTokenUi(next.tokens ?? 0, next.combo ?? 0, next.comboMultiplier ?? 1)
+
   const favorites = new Set(skin.food?.favorites ?? [])
-  for (const btn of snackButtons) {
-    const fid = btn.dataset.food ?? ''
-    const isFav = favorites.has(fid)
-    btn.classList.toggle('fav', isFav)
-    const base = FOOD_LABELS[fid] ?? fid
-    btn.title = isFav ? `${base} ★ 最爱` : base
-  }
+  const foodMap = new Map((next.foodCatalog ?? []).map(f => [f.id, f]))
+  const hotbar = next.hotbar ?? []
+  const inv = next.inventory ?? {}
+
+  slotButtons.forEach((btn, idx) => {
+    const foodId = hotbar[idx] ?? null
+    const food = foodId ? foodMap.get(foodId) : undefined
+    btn.classList.remove('empty', 'depleted', 'fav')
+    if (!food) {
+      btn.classList.add('empty')
+      btn.dataset.food = ''
+      btn.innerHTML = '+'
+      btn.title = '空快捷槽（点击从背包放入食物）'
+      return
+    }
+    const qty = inv[food.id] ?? 0
+    const isFav = favorites.has(food.id)
+    btn.dataset.food = food.id
+    if (qty === 0) btn.classList.add('depleted')
+    if (isFav) btn.classList.add('fav')
+    btn.innerHTML = `${food.emoji}<span class="slot-qty">${qty}</span>`
+    btn.title = qty > 0
+      ? `${food.name} (+${food.hunger} 饱食 · 剩余 ${qty})${isFav ? ' ★ 最爱' : ''}`
+      : `${food.name} 已吃完（点击去商店购买）`
+  })
+
   if (!next.interactive || next.mode === 'paused' || isCovered(next.mode)) {
-    document.body.classList.remove('hover-feed')
+    document.body.classList.remove('hover-hotbar')
   }
 }
 
-function showFeedBar() {
+function showHotbar() {
   if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
   if (hoverHideTimer !== undefined) {
     window.clearTimeout(hoverHideTimer)
     hoverHideTimer = undefined
   }
-  document.body.classList.add('hover-feed')
+  document.body.classList.add('hover-hotbar')
 }
 
-function scheduleHideFeedBar() {
+function hideHotbarNow() {
+  if (hoverHideTimer !== undefined) {
+    window.clearTimeout(hoverHideTimer)
+    hoverHideTimer = undefined
+  }
+  document.body.classList.remove('hover-hotbar')
+}
+
+function scheduleHideHotbar() {
   if (hoverHideTimer !== undefined) window.clearTimeout(hoverHideTimer)
   hoverHideTimer = window.setTimeout(() => {
-    document.body.classList.remove('hover-feed')
+    document.body.classList.remove('hover-hotbar')
     hoverHideTimer = undefined
-  }, 360)
+  }, 220)
+}
+
+function openShop(tab: 'bag' | 'shop' | 'wardrobe') {
+  void invoke('open_shop', { tab }).catch(() => {})
 }
 
 function triggerFeed(foodId: string) {
   if (!snapshot || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
-  void invoke('feed_pet', { foodId }).catch(() => {})
+  const qty = snapshot.inventory?.[foodId] ?? 0
+  if (qty <= 0) {
+    openShop('shop')
+    return
+  }
+  void invoke<Snapshot>('feed_pet', { foodId })
+    .then(next => apply(next))
+    .catch(() => openShop('shop'))
 }
 
-if (feedBar) {
-  feedBar.addEventListener('pointerdown', e => e.stopPropagation())
-  feedBar.addEventListener('pointerenter', showFeedBar)
-  feedBar.addEventListener('pointerleave', scheduleHideFeedBar)
+if (hotbarEl) {
+  hotbarEl.addEventListener('pointerdown', e => e.stopPropagation())
+  hotbarEl.addEventListener('mouseenter', showHotbar)
+  hotbarEl.addEventListener('mouseleave', scheduleHideHotbar)
 }
-for (const btn of snackButtons) {
+for (const btn of slotButtons) {
   btn.addEventListener('click', event => {
     event.stopPropagation()
     const fid = btn.dataset.food
-    if (fid) triggerFeed(fid)
+    if (!fid) {
+      openShop('bag')
+      return
+    }
+    triggerFeed(fid)
   })
 }
-document.addEventListener('pointerenter', showFeedBar)
-document.addEventListener('pointermove', showFeedBar)
-document.addEventListener('pointerleave', scheduleHideFeedBar)
+btnBag?.addEventListener('click', e => { e.stopPropagation(); openShop('bag') })
+btnShop?.addEventListener('click', e => { e.stopPropagation(); openShop('shop') })
+
+// Strict hover-only reveal: appears only while mouse is inside the pet window.
+document.documentElement.addEventListener('mouseenter', showHotbar)
+document.documentElement.addEventListener('mousemove', showHotbar)
+document.documentElement.addEventListener('mouseleave', scheduleHideHotbar)
+window.addEventListener('blur', hideHotbarNow)
 
 canvas.addEventListener('dblclick', event => {
   if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
   event.stopPropagation()
   const skin = resolveSkin(snapshot)
-  const favorite = skin.food?.favorites?.[0] ?? 'chicken'
-  triggerFeed(favorite)
+  const inv = snapshot.inventory ?? {}
+  const fav = (skin.food?.favorites ?? []).find(id => (inv[id] ?? 0) > 0)
+  const barAvail = (snapshot.hotbar ?? []).find((id): id is string => Boolean(id && (inv[id] ?? 0) > 0))
+  const anyAvail = Object.entries(inv).find(([, c]) => c > 0)?.[0]
+  const pick = fav ?? barAvail ?? anyAvail
+  if (pick) triggerFeed(pick)
+  else openShop('shop')
 })
 
 function draw(now: number) {
@@ -156,6 +216,7 @@ function draw(now: number) {
     covered: isCovered(snapshot.mode),
     full, overhead,
     statusNotice: snapshot.statusNotice,
+    equippedOutfits: snapshot.equippedOutfits,
   })
   frame = requestAnimationFrame(draw)
 }
@@ -176,7 +237,7 @@ function apply(next: Snapshot) {
   if (skin.renderer === 'sprite') void loadSpriteSkin(skin).catch(() => {})
   else if (skin.renderer === 'ember') void loadEmber().catch(() => {})
   snapshot = next
-  updateFeedUi(next)
+  updateHotbarUi(next)
   canvas.style.cursor = next.interactive ? 'grab' : 'default'
   canvas.setAttribute('aria-label', skin.name + (isCovered(next.mode) ? '，捂眼中' : '，Desk Pet'))
   if (next.mode === 'paused') {
@@ -190,6 +251,15 @@ function apply(next: Snapshot) {
 
 function activity(pulse: Pulse) {
   if (snapshot?.mode !== 'active' || pulse.epoch !== snapshot.epoch || Date.now() > pulse.validUntil) return
+  if (pulse.beat || pulse.tokenGain > 0) {
+    snapshot = {
+      ...snapshot,
+      tokens: pulse.tokens,
+      combo: pulse.combo,
+      comboMultiplier: pulse.comboMultiplier,
+    }
+    updateTokenUi(pulse.tokens, pulse.combo, pulse.comboMultiplier)
+  }
   if (pulse.direction) {
     emberMotion.direction(pulse.direction)
     const [x, y] = pulse.direction
@@ -288,9 +358,9 @@ async function start() {
         ...snapshot,
         hunger: event.payload.hunger,
         feedCount: event.payload.feedCount,
-        treats: event.payload.treats,
+        tokens: event.payload.tokens,
       }
-      updateFeedUi(snapshot)
+      updateHotbarUi(snapshot)
     }
   })
   apply(await invoke<Snapshot>('snapshot'))

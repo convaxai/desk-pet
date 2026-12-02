@@ -1,16 +1,22 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod economy;
 mod platform;
 mod prefs;
 mod skins;
 mod state;
 mod tray;
 
-use prefs::{Angle, BEATS_PER_TREAT, Keyboard, Position, Prefs, now_unix_secs};
+use economy::{
+    FOOD_CATALOG, FoodCatalogItem, HOTBAR_SLOTS, OUTFIT_CATALOG, OutfitCatalogItem,
+    combo_multiplier, find_food, find_outfit,
+};
+use prefs::{Angle, Keyboard, Position, Prefs, now_unix_secs};
 use serde::Serialize;
 use skins::{SkinClientInfo, SkinRecord, SkinStore};
 use state::Mode;
 use std::{
+    collections::HashMap,
     path::PathBuf,
     sync::{
         Arc, Mutex,
@@ -40,8 +46,15 @@ struct Snapshot {
     demo_allowed: bool,
     hunger: f32,
     feed_count: u32,
-    treats: u32,
-    key_beats: u32,
+    tokens: u32,
+    combo: u32,
+    combo_multiplier: f32,
+    inventory: HashMap<String, u32>,
+    hotbar: Vec<Option<String>>,
+    owned_outfits: Vec<String>,
+    equipped_outfits: HashMap<String, String>,
+    food_catalog: &'static [FoodCatalogItem],
+    outfit_catalog: &'static [OutfitCatalogItem],
 }
 
 #[derive(Clone, Serialize)]
@@ -57,17 +70,7 @@ struct FeedEvent {
     reaction: String,
     hunger: f32,
     feed_count: u32,
-    treats: u32,
-}
-
-fn food_spec(id: &str) -> (&'static str, &'static str, &'static str, f32) {
-    match id {
-        "milk_tea" => ("milk_tea", "🧋", "珍珠奶茶", 18.0),
-        "cake" => ("cake", "🍰", "草莓蛋糕", 20.0),
-        "fish" => ("fish", "🐟", "香酥小鱼干", 18.0),
-        "watermelon" => ("watermelon", "🍉", "冰镇西瓜", 15.0),
-        _ => ("chicken", "🍗", "炸鸡腿", 22.0),
-    }
+    tokens: u32,
 }
 
 #[derive(Clone, Serialize)]
@@ -79,11 +82,16 @@ struct Pulse {
     click: bool,
     direction: Option<[f32; 2]>,
     key: Option<&'static str>,
+    tokens: u32,
+    combo: u32,
+    combo_multiplier: f32,
+    token_gain: u32,
 }
 
 struct Pet {
     window: WebviewWindow,
     demo: WebviewWindow,
+    shop: WebviewWindow,
     demo_open: bool,
     demo_closed: Arc<AtomicBool>,
     controls: tray::Controls<tauri::Wry>,
@@ -105,8 +113,12 @@ struct Pet {
     listening: Arc<AtomicBool>,
     drag_origin: Option<Position>,
     save_position_at: Option<Instant>,
+    save_economy_at: Option<Instant>,
     sync_busy: Arc<AtomicBool>,
     recent_feeds: Vec<Instant>,
+    combo: u32,
+    last_beat_at: Option<Instant>,
+    token_frac: f32,
 }
 
 struct Service(Mutex<Pet>);
@@ -127,19 +139,46 @@ impl Pet {
             demo_allowed: self.mode == Mode::Practice,
             hunger: self.prefs.hunger,
             feed_count: self.prefs.feed_count,
-            treats: self.prefs.treats,
-            key_beats: self.prefs.key_beats,
+            tokens: self.prefs.tokens,
+            combo: self.combo,
+            combo_multiplier: combo_multiplier(self.combo),
+            inventory: self.prefs.inventory.clone(),
+            hotbar: self.prefs.hotbar.clone(),
+            owned_outfits: self.prefs.owned_outfits.clone(),
+            equipped_outfits: self.prefs.equipped_outfits.clone(),
+            food_catalog: FOOD_CATALOG,
+            outfit_catalog: OUTFIT_CATALOG,
         }
     }
 
-    fn feed(&mut self, requested_id: &str) {
+    fn open_shop(&self, tab: &str) {
+        let _ = self.shop.show();
+        let _ = self.shop.set_focus();
+        let _ = self
+            .window
+            .emit_to(EventTarget::webview_window("shop"), "shop:tab", tab);
+    }
+
+    fn feed(&mut self, requested_id: &str) -> Result<Snapshot, String> {
         if self.mode == Mode::Paused || self.prefs.covered {
-            return;
+            return Err("桌宠当前处于暂停或捂眼状态".into());
         }
+        let food = find_food(requested_id).ok_or_else(|| "未知食物".to_string())?;
+        let current_qty = self.prefs.inventory.get(food.id).copied().unwrap_or(0);
+        if current_qty == 0 {
+            return Err(format!("背包里没有{}，请先去商店购买", food.name));
+        }
+        if current_qty == 1 {
+            self.prefs.inventory.remove(food.id);
+        } else {
+            self.prefs
+                .inventory
+                .insert(food.id.to_string(), current_qty - 1);
+        }
+
         let now = Instant::now();
         self.recent_feeds
             .retain(|ts| now.duration_since(*ts) < Duration::from_secs(45));
-        let (food_id, emoji, label, base_gain) = food_spec(requested_id);
 
         let food_meta = self
             .skins
@@ -148,19 +187,15 @@ impl Pet {
         let favorite = food_meta
             .and_then(|f| f.get("favorites"))
             .and_then(|v| v.as_array())
-            .is_some_and(|arr| arr.iter().any(|v| v.as_str() == Some(food_id)));
+            .is_some_and(|arr| arr.iter().any(|v| v.as_str() == Some(food.id)));
 
         let stuffed = self.recent_feeds.len() >= 4
             || (self.prefs.hunger >= 98.0 && self.recent_feeds.len() >= 2);
         self.recent_feeds.push(now);
 
-        let bonus = self.prefs.treats > 0 && !stuffed;
-        if bonus {
-            self.prefs.treats -= 1;
-        }
-
-        let multiplier = (if favorite { 1.25 } else { 1.0 }) * (if bonus { 1.3 } else { 1.0 });
-        self.prefs.hunger = (self.prefs.hunger + base_gain * multiplier).min(100.0);
+        let bonus = favorite && !stuffed;
+        let multiplier = if bonus { 1.25 } else { 1.0 };
+        self.prefs.hunger = (self.prefs.hunger + food.hunger * multiplier).min(100.0);
         self.prefs.last_hunger_ts = now_unix_secs();
         self.prefs.feed_count = self.prefs.feed_count.saturating_add(1);
 
@@ -174,7 +209,7 @@ impl Pet {
             let idx = (self.prefs.feed_count as usize) % list.len();
             list[idx].as_str().unwrap_or("真香~").to_string()
         } else if favorite {
-            format!("最爱{label}!")
+            format!("最爱{}!", food.name)
         } else {
             ["真香~", "好吃!", "大满足~"][(self.prefs.feed_count as usize) % 3].to_string()
         };
@@ -187,18 +222,117 @@ impl Pet {
             "pet:feed",
             FeedEvent {
                 epoch: self.epoch,
-                food_id: food_id.to_string(),
-                emoji: emoji.to_string(),
-                label: label.to_string(),
+                food_id: food.id.to_string(),
+                emoji: food.emoji.to_string(),
+                label: food.name.to_string(),
                 favorite,
                 bonus,
                 stuffed,
                 reaction,
                 hunger: self.prefs.hunger,
                 feed_count: self.prefs.feed_count,
-                treats: self.prefs.treats,
+                tokens: self.prefs.tokens,
             },
         );
+        Ok(self.snapshot())
+    }
+
+    fn buy_food(&mut self, food_id: &str, qty: u32) -> Result<Snapshot, String> {
+        let qty = qty.clamp(1, 20);
+        let food = find_food(food_id).ok_or_else(|| "未知食物".to_string())?;
+        let cost = food.price.saturating_mul(qty);
+        if self.prefs.tokens < cost {
+            return Err(format!(
+                "Token 不足（需要 {}，当前 {}）",
+                cost, self.prefs.tokens
+            ));
+        }
+        self.prefs.tokens -= cost;
+        let entry = self.prefs.inventory.entry(food.id.to_string()).or_insert(0);
+        *entry = entry.saturating_add(qty);
+
+        // If this food isn't on the hotbar yet and there's an empty slot, auto-place it for convenience.
+        let on_bar = self
+            .prefs
+            .hotbar
+            .iter()
+            .any(|slot| slot.as_deref() == Some(food.id));
+        if !on_bar && let Some(empty) = self.prefs.hotbar.iter_mut().find(|s| s.is_none()) {
+            *empty = Some(food.id.to_string());
+        }
+
+        self.store(false);
+        self.refresh();
+        Ok(self.snapshot())
+    }
+
+    fn set_hotbar_slot(
+        &mut self,
+        slot: usize,
+        food_id: Option<String>,
+    ) -> Result<Snapshot, String> {
+        if slot >= HOTBAR_SLOTS {
+            return Err("无效的快捷栏槽位".into());
+        }
+        if let Some(ref fid) = food_id {
+            if find_food(fid).is_none() {
+                return Err("未知食物".into());
+            }
+            // Deduplicate: remove from any other slot first
+            for (idx, existing) in self.prefs.hotbar.iter_mut().enumerate() {
+                if idx != slot && existing.as_deref() == Some(fid.as_str()) {
+                    *existing = None;
+                }
+            }
+        }
+        self.prefs.hotbar[slot] = food_id;
+        self.store(false);
+        self.refresh();
+        Ok(self.snapshot())
+    }
+
+    fn buy_outfit(&mut self, outfit_id: &str) -> Result<Snapshot, String> {
+        let outfit = find_outfit(outfit_id).ok_or_else(|| "未知装扮".to_string())?;
+        if self.prefs.owned_outfits.iter().any(|id| id == outfit.id) {
+            return Err("已拥有该装扮".into());
+        }
+        if self.prefs.tokens < outfit.price {
+            return Err(format!(
+                "Token 不足（需要 {}，当前 {}）",
+                outfit.price, self.prefs.tokens
+            ));
+        }
+        self.prefs.tokens -= outfit.price;
+        self.prefs.owned_outfits.push(outfit.id.to_string());
+        // Auto-equip newly bought outfit!
+        self.prefs
+            .equipped_outfits
+            .insert(outfit.slot.to_string(), outfit.id.to_string());
+        self.store(false);
+        self.refresh();
+        Ok(self.snapshot())
+    }
+
+    fn toggle_outfit(&mut self, outfit_id: &str) -> Result<Snapshot, String> {
+        let outfit = find_outfit(outfit_id).ok_or_else(|| "未知装扮".to_string())?;
+        if !self.prefs.owned_outfits.iter().any(|id| id == outfit.id) {
+            return Err("尚未购买该装扮".into());
+        }
+        let currently_wearing = self
+            .prefs
+            .equipped_outfits
+            .get(outfit.slot)
+            .is_some_and(|id| id == outfit.id);
+        if currently_wearing {
+            self.prefs.equipped_outfits.remove(outfit.slot);
+        } else {
+            self.prefs
+                .equipped_outfits
+                .insert(outfit.slot.to_string(), outfit.id.to_string());
+        }
+        self.store(false);
+        self.refresh();
+        Ok(self.snapshot())
     }
 
     fn refresh(&mut self) {
@@ -336,18 +470,45 @@ impl Pet {
             refresh = true;
         }
 
+        if self.combo > 0
+            && self
+                .last_beat_at
+                .is_some_and(|t| now.duration_since(t) > Duration::from_millis(1150))
+        {
+            self.combo = 0;
+            refresh = true;
+        }
+
+        let mut token_gain = 0u32;
         if let Some(ref sample) = activity
             && sample.beat
         {
-            self.prefs.key_beats += 1;
-            if self.prefs.key_beats >= BEATS_PER_TREAT {
-                self.prefs.key_beats = 0;
-                if self.prefs.treats < 99 {
-                    self.prefs.treats += 1;
-                }
-                self.store(false);
-                refresh = true;
+            if self
+                .last_beat_at
+                .is_some_and(|t| now.duration_since(t) <= Duration::from_millis(1150))
+            {
+                self.combo = self.combo.saturating_add(1);
+            } else {
+                self.combo = 1;
             }
+            self.last_beat_at = Some(now);
+            let mult = combo_multiplier(self.combo);
+            self.token_frac += mult;
+            let whole = self.token_frac.floor() as u32;
+            self.token_frac -= whole as f32;
+            token_gain = whole;
+            if whole > 0 {
+                self.prefs.tokens = self.prefs.tokens.saturating_add(whole).min(999_999);
+                self.prefs.total_tokens_earned =
+                    self.prefs.total_tokens_earned.saturating_add(whole as u64);
+                self.save_economy_at = Some(now + Duration::from_secs(2));
+            }
+        }
+
+        if self.save_economy_at.is_some_and(|expires| now >= expires) {
+            self.save_economy_at = None;
+            self.store(false);
+            refresh = true;
         }
 
         if self.mode != previous || refresh {
@@ -385,6 +546,10 @@ impl Pet {
                         } else {
                             None
                         },
+                        tokens: self.prefs.tokens,
+                        combo: self.combo,
+                        combo_multiplier: combo_multiplier(self.combo),
+                        token_gain,
                     },
                 );
             }
@@ -405,7 +570,18 @@ impl Pet {
         self.warning = None;
         let mut save = true;
         if let Some(food_id) = id.strip_prefix("feed:") {
-            self.feed(food_id);
+            if let Err(err) = self.feed(food_id) {
+                self.warning = Some(err);
+                self.refresh();
+            }
+            return;
+        }
+        if id == "shop:open" {
+            self.open_shop("bag");
+            return;
+        }
+        if id == "shop:shop" {
+            self.open_shop("shop");
             return;
         }
         if let Some(skin_id) = id.strip_prefix("skin:") {
@@ -685,8 +861,48 @@ fn practice_allowed(window: WebviewWindow, service: tauri::State<'_, Service>, e
 }
 
 #[tauri::command]
-fn feed_pet(service: tauri::State<'_, Service>, food_id: String) {
-    service.0.lock().unwrap().feed(&food_id);
+fn open_shop(service: tauri::State<'_, Service>, tab: Option<String>) {
+    service
+        .0
+        .lock()
+        .unwrap()
+        .open_shop(tab.as_deref().unwrap_or("shop"));
+}
+
+#[tauri::command]
+fn feed_pet(service: tauri::State<'_, Service>, food_id: String) -> Result<Snapshot, String> {
+    service.0.lock().unwrap().feed(&food_id)
+}
+
+#[tauri::command]
+fn buy_food(
+    service: tauri::State<'_, Service>,
+    food_id: String,
+    qty: u32,
+) -> Result<Snapshot, String> {
+    service.0.lock().unwrap().buy_food(&food_id, qty)
+}
+
+#[tauri::command]
+fn set_hotbar_slot(
+    service: tauri::State<'_, Service>,
+    slot: usize,
+    food_id: Option<String>,
+) -> Result<Snapshot, String> {
+    service.0.lock().unwrap().set_hotbar_slot(slot, food_id)
+}
+
+#[tauri::command]
+fn buy_outfit(service: tauri::State<'_, Service>, outfit_id: String) -> Result<Snapshot, String> {
+    service.0.lock().unwrap().buy_outfit(&outfit_id)
+}
+
+#[tauri::command]
+fn toggle_outfit(
+    service: tauri::State<'_, Service>,
+    outfit_id: String,
+) -> Result<Snapshot, String> {
+    service.0.lock().unwrap().toggle_outfit(&outfit_id)
 }
 
 #[tauri::command]
@@ -781,7 +997,12 @@ fn main() {
             snapshot,
             practice_allowed,
             move_pet,
-            feed_pet
+            open_shop,
+            feed_pet,
+            buy_food,
+            set_hotbar_slot,
+            buy_outfit,
+            toggle_outfit
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
@@ -838,6 +1059,14 @@ fn main() {
                     closing.store(true, Ordering::Relaxed);
                 }
             });
+            let shop = app.get_webview_window("shop").expect("shop window");
+            let closing_shop = shop.clone();
+            shop.on_window_event(move |event| {
+                if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                    api.prevent_close();
+                    let _ = closing_shop.hide();
+                }
+            });
             let ignores_cursor = prefs.locked;
             let sync_busy = Arc::new(AtomicBool::new(false));
             let startup_repo = prefs.skins_repo.clone();
@@ -851,6 +1080,7 @@ fn main() {
             let pet = Pet {
                 window,
                 demo,
+                shop,
                 demo_open: false,
                 demo_closed,
                 controls,
@@ -872,8 +1102,12 @@ fn main() {
                 warning: None,
                 retry_input_at: Instant::now(),
                 save_position_at: None,
+                save_economy_at: None,
                 sync_busy,
                 recent_feeds: Vec::new(),
+                combo: 0,
+                last_beat_at: None,
+                token_frac: 0.0,
             };
             pet.layout();
             app.manage(Service(Mutex::new(pet)));

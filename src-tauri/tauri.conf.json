@@ -37,6 +37,17 @@
       "focus": false,
       "visible": false,
       "center": true
+    }, {
+      "label": "shop",
+      "url": "shop.html",
+      "title": "Desk Pet · 商店、背包与装扮",
+      "width": 500,
+      "height": 560,
+      "minWidth": 440,
+      "minHeight": 480,
+      "focus": false,
+      "visible": false,
+      "center": true
     }],
     "security": {
       "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; img-src 'self' data: skin: http://skin.localhost"

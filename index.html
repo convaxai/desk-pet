@@ -14,43 +14,43 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
     }
     canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
-    #feed-bar {
+    #hotbar {
       position: fixed;
-      top: 5px;
+      top: 4px;
       left: 50%;
-      transform: translateX(-50%) translateY(-7px) scale(0.96);
+      transform: translateX(-50%) translateY(-8px) scale(0.95);
       display: flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 7px;
+      padding: 3px 6px;
       border-radius: 999px;
-      background: rgba(20, 23, 35, 0.88);
+      background: rgba(18, 21, 32, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 150ms ease, transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10;
       white-space: nowrap;
     }
-    body.hover-feed #feed-bar {
+    body.hover-hotbar #hotbar {
       opacity: 1;
       pointer-events: auto;
       transform: translateX(-50%) translateY(0) scale(1);
     }
-    .hunger-wrap {
+    .stat-pill {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       padding-right: 4px;
       border-right: 1px solid rgba(255, 255, 255, 0.14);
       color: #f1f5f9;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
     .hunger-track {
-      width: 28px;
+      width: 24px;
       height: 5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
@@ -61,30 +61,46 @@
       width: 85%;
       border-radius: 999px;
       background: #4ade80;
-      transition: width 260ms ease, background-color 260ms ease;
+      transition: width 240ms ease, background-color 240ms ease;
     }
-    .snack-btn {
+    .slots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .slot-btn {
       position: relative;
-      width: 22px;
-      height: 22px;
-      border: none;
-      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.45);
       font-size: 13px;
       line-height: 22px;
       text-align: center;
       padding: 0;
       cursor: pointer;
-      transition: transform 120ms ease, background-color 120ms ease;
+      transition: transform 110ms ease, background-color 110ms ease, border-color 110ms ease;
     }
-    .snack-btn:hover {
-      transform: scale(1.22) translateY(-1px);
-      background: rgba(255, 255, 255, 0.22);
+    .slot-btn:hover {
+      transform: scale(1.16) translateY(-1px);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(253, 224, 71, 0.55);
     }
-    .snack-btn:active {
+    .slot-btn:active {
       transform: scale(0.92);
     }
-    .snack-btn.fav::after {
+    .slot-btn.empty {
+      border-style: dashed;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .slot-btn.depleted {
+      opacity: 0.48;
+      filter: grayscale(0.5);
+    }
+    .slot-btn.fav::after {
       content: "";
       position: absolute;
       right: 1px;
@@ -95,31 +111,83 @@
       background: #fde047;
       box-shadow: 0 0 4px #facc15;
     }
-    .treat-badge {
+    .slot-qty {
+      position: absolute;
+      right: -2px;
+      bottom: -3px;
+      min-width: 11px;
+      height: 11px;
+      padding: 0 2px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      font-size: 8px;
+      font-weight: 800;
+      line-height: 10px;
+      text-align: center;
+    }
+    .token-pill {
       display: flex;
       align-items: center;
       gap: 2px;
-      padding-left: 4px;
+      padding: 0 4px;
       border-left: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fde68a;
-      font-size: 10px;
-      font-weight: 700;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fde047;
+      font-size: 9.5px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
+    }
+    .combo-tag {
+      display: none;
+      margin-left: 2px;
+      padding: 0 3px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 800;
+    }
+    .combo-tag.active {
+      display: inline-block;
+    }
+    .tool-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      line-height: 22px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 110ms ease, background-color 110ms ease;
+    }
+    .tool-btn:hover {
+      transform: scale(1.16);
+      background: rgba(253, 224, 71, 0.26);
     }
   </style>
 </head>
 <body>
-  <div id="feed-bar" role="toolbar" aria-label="投喂零食">
-    <div class="hunger-wrap" id="hunger-wrap" title="饱食度">
+  <div id="hotbar" role="toolbar" aria-label="快捷投喂与商店栏">
+    <div class="stat-pill" title="饱食度">
       <div class="hunger-track"><div class="hunger-fill" id="hunger-fill"></div></div>
       <span id="hunger-text">85%</span>
     </div>
-    <button class="snack-btn" data-food="chicken" title="炸鸡腿 (+22)">🍗</button>
-    <button class="snack-btn" data-food="milk_tea" title="珍珠奶茶 (+18)">🧋</button>
-    <button class="snack-btn" data-food="cake" title="草莓蛋糕 (+20)">🍰</button>
-    <button class="snack-btn" data-food="fish" title="香酥小鱼干 (+18)">🐟</button>
-    <button class="snack-btn" data-food="watermelon" title="冰镇西瓜 (+15)">🍉</button>
-    <div class="treat-badge" id="treat-badge" title="敲键盘每50下自动奖励1个加餐零食，投喂时双倍开心">🍪<span id="treat-count">5</span></div>
+    <div class="slots" id="hotbar-slots">
+      <button class="slot-btn empty" data-slot="0" title="空快捷槽（点击打开背包配置）">+</button>
+      <button class="slot-btn empty" data-slot="1" title="空快捷槽（点击打开背包配置）">+</button>
+      <button class="slot-btn empty" data-slot="2" title="空快捷槽（点击打开背包配置）">+</button>
+      <button class="slot-btn empty" data-slot="3" title="空快捷槽（点击打开背包配置）">+</button>
+    </div>
+    <div class="token-pill" id="token-pill" title="敲键盘累计 Token，连击最高 3× 翻倍！">
+      <span>🪙</span><span id="token-count">300</span><span class="combo-tag" id="combo-tag">×2</span>
+    </div>
+    <button class="tool-btn" id="btn-bag" title="打开背包与快捷栏配置">🎒</button>
+    <button class="tool-btn" id="btn-shop" title="打开商店与装扮衣橱">🛒</button>
   </div>
   <canvas aria-label="Desk Pet 桌面宠物" id="pet"></canvas>
   <script type="module" src="/src/main.ts"></script>
