@@ -1,8 +1,20 @@
 use serde::{Deserialize, Serialize};
-use std::{fs, io, path::Path};
+use std::{
+    fs, io,
+    path::Path,
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 pub const SCALES: [u16; 4] = [75, 100, 125, 150];
 pub const DEFAULT_SKINS_REPO: &str = "convaxai/desk-pet";
+pub const BEATS_PER_TREAT: u32 = 50;
+
+pub fn now_unix_secs() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Position {
@@ -32,6 +44,14 @@ fn default_skins_repo() -> String {
     DEFAULT_SKINS_REPO.into()
 }
 
+fn default_hunger() -> f32 {
+    85.0
+}
+
+fn default_treats() -> u32 {
+    5
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Prefs {
@@ -49,6 +69,13 @@ pub struct Prefs {
     pub key_echo: bool,
     pub covered: bool,
     pub wants_input: bool,
+    #[serde(default = "default_hunger")]
+    pub hunger: f32,
+    pub feed_count: u32,
+    #[serde(default = "default_treats")]
+    pub treats: u32,
+    pub key_beats: u32,
+    pub last_hunger_ts: u64,
 }
 
 impl Default for Prefs {
@@ -66,6 +93,11 @@ impl Default for Prefs {
             key_echo: true,
             covered: false,
             wants_input: false,
+            hunger: default_hunger(),
+            feed_count: 0,
+            treats: default_treats(),
+            key_beats: 0,
+            last_hunger_ts: now_unix_secs(),
         }
     }
 }
@@ -85,10 +117,39 @@ impl Prefs {
         if prefs.skins_repo.trim().is_empty() {
             prefs.skins_repo = default_skins_repo();
         }
+        if !prefs.hunger.is_finite() {
+            prefs.hunger = default_hunger();
+        }
+        prefs.hunger = prefs.hunger.clamp(10.0, 100.0);
+        prefs.treats = prefs.treats.min(99);
+        prefs.key_beats %= BEATS_PER_TREAT;
+        if prefs.last_hunger_ts == 0 {
+            prefs.last_hunger_ts = now_unix_secs();
+        } else {
+            prefs.apply_hunger_decay(now_unix_secs());
+        }
         prefs.position = prefs
             .position
             .filter(|point| point.x.is_finite() && point.y.is_finite());
         prefs
+    }
+
+    /// Gently decay hunger over wall-clock time (~4 points/hour, floored at 10 so pets never starve).
+    pub fn apply_hunger_decay(&mut self, now_secs: u64) -> bool {
+        if now_secs <= self.last_hunger_ts {
+            self.last_hunger_ts = now_secs;
+            return false;
+        }
+        let elapsed = now_secs - self.last_hunger_ts;
+        if elapsed < 60 {
+            return false;
+        }
+        let drop = (elapsed as f32) * (4.0 / 3600.0);
+        let next = (self.hunger - drop).max(10.0);
+        let changed = (next - self.hunger).abs() >= 0.5;
+        self.hunger = next;
+        self.last_hunger_ts = now_secs;
+        changed
     }
 
     pub fn save(&self, path: &Path) -> io::Result<()> {

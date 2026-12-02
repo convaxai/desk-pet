@@ -73,5 +73,16 @@
     "ears": "moon",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "cake",
+      "chicken"
+    ],
+    "reactions": [
+      "偷吃成功吱!",
+      "真香嘿嘿",
+      "藏进腮帮子"
+    ]
   }
 }

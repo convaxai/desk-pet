@@ -73,5 +73,16 @@
     "ears": "leaf",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "chicken",
+      "cake"
+    ],
+    "reactions": [
+      "汪汪真香!",
+      "摇尾巴吃饱了",
+      "贴贴加餐~"
+    ]
   }
 }

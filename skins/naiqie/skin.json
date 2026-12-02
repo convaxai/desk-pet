@@ -73,5 +73,16 @@
     "ears": "leaf",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "fish",
+      "watermelon"
+    ],
+    "reactions": [
+      "冰冰凉好鲜!",
+      "拍拍鳍吃饱",
+      "小鱼干绝配"
+    ]
   }
 }

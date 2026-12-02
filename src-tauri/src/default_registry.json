@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "repo": "convaxai/desk-pet",
   "tag": "latest",
-  "generatedAt": "2026-12-02T11:08:44.276Z",
+  "generatedAt": "2026-12-02T11:22:49.895Z",
   "categories": [
     {
       "id": "nailong",
@@ -30,7 +30,7 @@
       "categoryName": "奶龙家族",
       "order": 1,
       "renderer": "sprite",
-      "version": "a8673622d5",
+      "version": "9431a20532",
       "frames": [
         "cover",
         "happy",
@@ -41,8 +41,8 @@
       ],
       "asset": "skin-nailong.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailong.tar.gz",
-      "size": 1947559,
-      "sha256": "cec29f1e940ae92c1a870668cef4be7513a7c0985d8ebe6b0262f46a74a99aa2",
+      "size": 1947644,
+      "sha256": "18f776fb0b676570255d901c1ef7f59913b875e539b3943b4043f8921bc8b6be",
       "theme": {
         "shadowRgb": "42,28,12",
         "boardSide": "#3b2e22",
@@ -93,6 +93,17 @@
           "#ffcf38"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "milk_tea"
+        ],
+        "reactions": [
+          "大肚肚装满啦!",
+          "炸鸡真香~",
+          "再来一根!"
+        ]
+      },
       "palette": {
         "ink": "#5c330c",
         "deep": "#d69216",
@@ -121,7 +132,7 @@
       "categoryName": "奶龙家族",
       "order": 2,
       "renderer": "sprite",
-      "version": "acd763cb26",
+      "version": "34ba33c0ec",
       "frames": [
         "cover",
         "happy",
@@ -132,8 +143,8 @@
       ],
       "asset": "skin-naiwa.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiwa.tar.gz",
-      "size": 2301789,
-      "sha256": "ad02479284d40398762c42f6c28e02aae9b587a1587e719469eeb2ba63b0a129",
+      "size": 2301864,
+      "sha256": "71abf9e6fa6b8547bb06e4ac1d099bec72dd4e3761f6713a2806eb66791bd033",
       "theme": {
         "shadowRgb": "28,42,24",
         "boardSide": "#2c3d2d",
@@ -184,6 +195,17 @@
           "#fde047"
         ]
       },
+      "food": {
+        "favorites": [
+          "watermelon",
+          "cake"
+        ],
+        "reactions": [
+          "呱…好吃!",
+          "黄桃味最棒",
+          "纯洁的饱"
+        ]
+      },
       "palette": {
         "ink": "#2b402c",
         "deep": "#c99616",
@@ -212,7 +234,7 @@
       "categoryName": "奶龙家族",
       "order": 3,
       "renderer": "sprite",
-      "version": "3a1e68171b",
+      "version": "c0131d7948",
       "frames": [
         "cover",
         "happy",
@@ -223,8 +245,8 @@
       ],
       "asset": "skin-naidan.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naidan.tar.gz",
-      "size": 2298491,
-      "sha256": "e2d853e7093f1eb01fd46060b71d7b211c8092e64963ee51e3ba01ac35dee54c",
+      "size": 2298569,
+      "sha256": "638c71747374647faacdff7303f4f93584d32c2d574405edce86d6e5ea3b69cf",
       "theme": {
         "shadowRgb": "48,34,14",
         "boardSide": "#4a3824",
@@ -275,6 +297,17 @@
           "#fda4af"
         ]
       },
+      "food": {
+        "favorites": [
+          "milk_tea",
+          "cake"
+        ],
+        "reactions": [
+          "蛋壳都吃亮了",
+          "duang~好甜",
+          "长身体中!"
+        ]
+      },
       "palette": {
         "ink": "#4f3a22",
         "deep": "#d69a1a",
@@ -303,7 +336,7 @@
       "categoryName": "奶龙家族",
       "order": 4,
       "renderer": "sprite",
-      "version": "91e478a07a",
+      "version": "fafbf40e12",
       "frames": [
         "cover",
         "happy",
@@ -314,8 +347,8 @@
       ],
       "asset": "skin-naishu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naishu.tar.gz",
-      "size": 2158798,
-      "sha256": "c3b61cdd75dc2ad80ffd9d67da1644eec3cc0ac879f4f833e1bb0bdf65fe4595",
+      "size": 2158911,
+      "sha256": "c0df4287f934bea15a2c5f4589cae04d3e70042cf4e5ce3eea6bb7eb4358c2b3",
       "theme": {
         "shadowRgb": "44,30,18",
         "boardSide": "#3d2e28",
@@ -366,6 +399,17 @@
           "#f472b6"
         ]
       },
+      "food": {
+        "favorites": [
+          "cake",
+          "chicken"
+        ],
+        "reactions": [
+          "偷吃成功吱!",
+          "真香嘿嘿",
+          "藏进腮帮子"
+        ]
+      },
       "palette": {
         "ink": "#4a322b",
         "deep": "#c98b18",
@@ -394,7 +438,7 @@
       "categoryName": "奶龙家族",
       "order": 5,
       "renderer": "sprite",
-      "version": "4611e90bfa",
+      "version": "414625e835",
       "frames": [
         "cover",
         "happy",
@@ -404,8 +448,8 @@
       ],
       "asset": "skin-daxiao.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-daxiao.tar.gz",
-      "size": 1527930,
-      "sha256": "805450367606f1d6f456e484e5a2ff22e8b719326037108e8e478b2a66b684d0",
+      "size": 1528019,
+      "sha256": "1571252e4df1de271b310341fc421cdbb6ee3a71745945e6955ec176da6a0d5e",
       "theme": {
         "shadowRgb": "24,26,44",
         "boardSide": "#252940",
@@ -456,6 +500,17 @@
           "#93c5fd"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "watermelon"
+        ],
+        "reactions": [
+          "哈哈哈真香!",
+          "忍者也要干饭",
+          "笑饱了!"
+        ]
+      },
       "palette": {
         "ink": "#1e1b4b",
         "deep": "#d69216",
@@ -484,7 +539,7 @@
       "categoryName": "奶龙家族",
       "order": 6,
       "renderer": "sprite",
-      "version": "e6b046a1cb",
+      "version": "d3f04953b4",
       "frames": [
         "cover",
         "happy",
@@ -494,8 +549,8 @@
       ],
       "asset": "skin-nainiu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nainiu.tar.gz",
-      "size": 1772121,
-      "sha256": "c689db61ed626ace58387d24c8da30ab86da8ff8dbfffc2f9b213ebf045534e7",
+      "size": 1772206,
+      "sha256": "ec0908670f1e03888c4585d14c230daf9f3e00f6bb7a22994fafb5a84e608c53",
       "theme": {
         "shadowRgb": "44,30,18",
         "boardSide": "#3d2c20",
@@ -546,6 +601,17 @@
           "#fda4af"
         ]
       },
+      "food": {
+        "favorites": [
+          "milk_tea",
+          "watermelon"
+        ],
+        "reactions": [
+          "哞~好喝!",
+          "纯牛奶特供",
+          "草香变奶香"
+        ]
+      },
       "palette": {
         "ink": "#422006",
         "deep": "#b45309",
@@ -574,7 +640,7 @@
       "categoryName": "奶龙家族",
       "order": 7,
       "renderer": "sprite",
-      "version": "b30f39a980",
+      "version": "b0ad377dc6",
       "frames": [
         "cover",
         "happy",
@@ -584,8 +650,8 @@
       ],
       "asset": "skin-naigou.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naigou.tar.gz",
-      "size": 2127954,
-      "sha256": "0cca6cd9f1658cebe33ed5ba0632c98a82a06df6ca7f8a24db0fb1e18765ae63",
+      "size": 2128056,
+      "sha256": "52ebece01e7e7de43279911aa332ec2fa8cb30edb83ccf4b37e147c8bfd5714a",
       "theme": {
         "shadowRgb": "48,32,16",
         "boardSide": "#453122",
@@ -636,6 +702,17 @@
           "#fde047"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "cake"
+        ],
+        "reactions": [
+          "汪汪真香!",
+          "摇尾巴吃饱了",
+          "贴贴加餐~"
+        ]
+      },
       "palette": {
         "ink": "#4a230a",
         "deep": "#c27820",
@@ -664,7 +741,7 @@
       "categoryName": "奶龙家族",
       "order": 8,
       "renderer": "sprite",
-      "version": "47ad8af9ae",
+      "version": "61a2f85db0",
       "frames": [
         "cover",
         "happy",
@@ -674,8 +751,8 @@
       ],
       "asset": "skin-naimao.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naimao.tar.gz",
-      "size": 1850899,
-      "sha256": "f0dd516f0ebbcee07c0943e3dbf4267a55138ddb04253fd4322ef075527fd01b",
+      "size": 1851002,
+      "sha256": "bc204b9590eae6ed69506efc2607f4701f5d829179e0ec44e07058de12d42306",
       "theme": {
         "shadowRgb": "46,30,18",
         "boardSide": "#3d2c22",
@@ -726,6 +803,17 @@
           "#fde047"
         ]
       },
+      "food": {
+        "favorites": [
+          "fish",
+          "milk_tea"
+        ],
+        "reactions": [
+          "喵呜小鱼干!",
+          "本喵很满意",
+          "呼噜呼噜~"
+        ]
+      },
       "palette": {
         "ink": "#4a1f2d",
         "deep": "#d69216",
@@ -754,7 +842,7 @@
       "categoryName": "奶龙家族",
       "order": 9,
       "renderer": "sprite",
-      "version": "2e9310f908",
+      "version": "67afc516f5",
       "frames": [
         "cover",
         "happy",
@@ -764,8 +852,8 @@
       ],
       "asset": "skin-naizhu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naizhu.tar.gz",
-      "size": 1642724,
-      "sha256": "2a840afe74b624da40b2dff9f4ec452e800af090898bc603ed42a4328dad56bb",
+      "size": 1642846,
+      "sha256": "7ff9130f820ee4f11bc8e945b8454468d2a7abe210a1aad41f9bdf36c55bbb73",
       "theme": {
         "shadowRgb": "52,28,32",
         "boardSide": "#472c32",
@@ -816,6 +904,18 @@
           "#fde047"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "cake",
+          "watermelon"
+        ],
+        "reactions": [
+          "哼哧太香啦!",
+          "还能吃十顿!",
+          "圆润度+1"
+        ]
+      },
       "palette": {
         "ink": "#4a1525",
         "deep": "#d69216",
@@ -844,7 +944,7 @@
       "categoryName": "奶龙家族",
       "order": 10,
       "renderer": "sprite",
-      "version": "bb73c8dfa4",
+      "version": "95b2a978f9",
       "frames": [
         "happy",
         "idle",
@@ -853,8 +953,8 @@
       ],
       "asset": "skin-naiji.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiji.tar.gz",
-      "size": 1062521,
-      "sha256": "5246b52a4d97bb7bf2e5d1397b5df118e348cd4fba91ee5d297011d57f903341",
+      "size": 1062608,
+      "sha256": "cf6a9bb5ac5701704d72298728d41a6a2fab58fa3468df5c0574f5f39afc73cf",
       "theme": {
         "shadowRgb": "52,26,18",
         "boardSide": "#452922",
@@ -905,6 +1005,17 @@
           "#f87171"
         ]
       },
+      "food": {
+        "favorites": [
+          "watermelon",
+          "cake"
+        ],
+        "reactions": [
+          "咯咯哒好吃!",
+          "吃饱不咕咕",
+          "红冠发亮!"
+        ]
+      },
       "palette": {
         "ink": "#4a170c",
         "deep": "#d69216",
@@ -933,15 +1044,15 @@
       "categoryName": "奶龙家族",
       "order": 11,
       "renderer": "sprite",
-      "version": "11dbfa232b",
+      "version": "010fbfbe51",
       "frames": [
         "happy",
         "idle"
       ],
       "asset": "skin-naihou.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naihou.tar.gz",
-      "size": 801369,
-      "sha256": "d5a02f9e5067680554a7dae901319596a88d8c39dd9303fb47adc88c0d906565",
+      "size": 801459,
+      "sha256": "8fffe820faeb06ac4912f1e9e76bf262221917d35941b27d6d9366c7bc0bb4a5",
       "theme": {
         "shadowRgb": "48,32,14",
         "boardSide": "#422e1c",
@@ -992,6 +1103,17 @@
           "#fb923c"
         ]
       },
+      "food": {
+        "favorites": [
+          "watermelon",
+          "milk_tea"
+        ],
+        "reactions": [
+          "吗喽吃爽了!",
+          "吱吱真甜",
+          "再来一口!"
+        ]
+      },
       "palette": {
         "ink": "#452108",
         "deep": "#d69216",
@@ -1020,14 +1142,14 @@
       "categoryName": "奶龙家族",
       "order": 12,
       "renderer": "sprite",
-      "version": "87847eed7b",
+      "version": "3c419be15c",
       "frames": [
         "idle"
       ],
       "asset": "skin-naiqie.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiqie.tar.gz",
-      "size": 312388,
-      "sha256": "87067f2507960851ed633f34edc34c1ae9be5a0d56d5cdc71c48a8cf6c34a059",
+      "size": 312469,
+      "sha256": "a44535c45d29ba92db0d2dda56ef36a3e621bc37cc24789db066f5af8afc064c",
       "theme": {
         "shadowRgb": "20,36,48",
         "boardSide": "#1e3242",
@@ -1078,6 +1200,17 @@
           "#fde047"
         ]
       },
+      "food": {
+        "favorites": [
+          "fish",
+          "watermelon"
+        ],
+        "reactions": [
+          "冰冰凉好鲜!",
+          "拍拍鳍吃饱",
+          "小鱼干绝配"
+        ]
+      },
       "palette": {
         "ink": "#0f273d",
         "deep": "#d69216",
@@ -1106,14 +1239,14 @@
       "categoryName": "奶龙家族",
       "order": 13,
       "renderer": "sprite",
-      "version": "427f491948",
+      "version": "28118fa060",
       "frames": [
         "idle"
       ],
       "asset": "skin-naiyu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naiyu.tar.gz",
-      "size": 292791,
-      "sha256": "cbefd08d73d4f571fab7797e6095736c2b7bbeb3f97e762f3d47ca8a89af12fc",
+      "size": 292879,
+      "sha256": "b7feb839d71449789e10dc81c3011f1dc654e05d652721875781e57ef6d2c1f5",
       "theme": {
         "shadowRgb": "16,42,46",
         "boardSide": "#1a3b40",
@@ -1164,6 +1297,17 @@
           "#fde047"
         ]
       },
+      "food": {
+        "favorites": [
+          "cake",
+          "watermelon"
+        ],
+        "reactions": [
+          "咕噜咕噜香~",
+          "摸鱼干饭两不误",
+          "吐个饱泡!"
+        ]
+      },
       "palette": {
         "ink": "#0d3036",
         "deep": "#d69216",
@@ -1192,7 +1336,7 @@
       "categoryName": "奶龙家族",
       "order": 14,
       "renderer": "sprite",
-      "version": "2caa5d7132",
+      "version": "7e1ef52407",
       "frames": [
         "cover",
         "happy",
@@ -1202,8 +1346,8 @@
       ],
       "asset": "skin-naidoufu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-naidoufu.tar.gz",
-      "size": 2018366,
-      "sha256": "8df43fac5302f7ed4c045cffa2c3edaeac7b13fd127f018226a55dbfa9d1d48f",
+      "size": 2018438,
+      "sha256": "c8b1c7fb3c9e933f80816a1a62ee93a65af20875defd5cffb9a47c6b6c851be4",
       "theme": {
         "shadowRgb": "46,38,18",
         "boardSide": "#4a402a",
@@ -1254,6 +1398,17 @@
           "#bef264"
         ]
       },
+      "food": {
+        "favorites": [
+          "milk_tea",
+          "cake"
+        ],
+        "reactions": [
+          "嫩滑更Q弹了",
+          "甜豆腐上线",
+          "duang~真香"
+        ]
+      },
       "palette": {
         "ink": "#3b2e0c",
         "deep": "#c9a82e",
@@ -1282,7 +1437,7 @@
       "categoryName": "奶龙家族",
       "order": 15,
       "renderer": "sprite",
-      "version": "977b1a54df",
+      "version": "33d1a48aa4",
       "frames": [
         "cover",
         "happy",
@@ -1292,8 +1447,8 @@
       ],
       "asset": "skin-nainong.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nainong.tar.gz",
-      "size": 2017131,
-      "sha256": "c9f6515773566fe24c1100dd833c42250cb0d8485c513c63a2e2a5e32af47eb0",
+      "size": 2017213,
+      "sha256": "244caabfba62f7a579ded89993fe2088b5630f007fff1b885150a4af40a15827",
       "theme": {
         "shadowRgb": "34,42,18",
         "boardSide": "#323d22",
@@ -1344,6 +1499,17 @@
           "#86efac"
         ]
       },
+      "food": {
+        "favorites": [
+          "watermelon",
+          "chicken"
+        ],
+        "reactions": [
+          "劳动后最香!",
+          "丰收大餐~",
+          "吃饱好种地"
+        ]
+      },
       "palette": {
         "ink": "#2e380e",
         "deep": "#c28c18",
@@ -1372,7 +1538,7 @@
       "categoryName": "奶龙家族",
       "order": 16,
       "renderer": "sprite",
-      "version": "dc82c728f8",
+      "version": "fcabce8b6e",
       "frames": [
         "cover",
         "happy",
@@ -1383,8 +1549,8 @@
       ],
       "asset": "skin-nailongWorker.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailongWorker.tar.gz",
-      "size": 2046477,
-      "sha256": "df9b00013e666ce10c293972b2d3d7645af00b152ad83af645273cd7c34554f9",
+      "size": 2046570,
+      "sha256": "468b2803b1e6486b2fc3bc14c94b39bede6a2fbf1b0c742b662cbe86d6e520c4",
       "theme": {
         "shadowRgb": "24,28,36",
         "boardSide": "#2b303a",
@@ -1435,6 +1601,17 @@
           "#93c5fd"
         ]
       },
+      "food": {
+        "favorites": [
+          "milk_tea",
+          "chicken"
+        ],
+        "reactions": [
+          "续命奶茶!",
+          "加班燃料+1",
+          "摸鱼干饭爽"
+        ]
+      },
       "palette": {
         "ink": "#334155",
         "deep": "#c98b18",
@@ -1463,7 +1640,7 @@
       "categoryName": "奶龙家族",
       "order": 17,
       "renderer": "sprite",
-      "version": "6dc4117b98",
+      "version": "6cd5654ec2",
       "frames": [
         "cover",
         "happy",
@@ -1474,8 +1651,8 @@
       ],
       "asset": "skin-nailongSmug.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailongSmug.tar.gz",
-      "size": 2005131,
-      "sha256": "a11e211fd7a953158b9828cc81b400c2d4b90f8aed7bc0824c4b40dc8199cd21",
+      "size": 2005211,
+      "sha256": "92f4940611ef7e8b6af07fc0ee90b053c5c60180b151396af8df6669a83fa37f",
       "theme": {
         "shadowRgb": "22,16,32",
         "boardSide": "#1c1824",
@@ -1526,6 +1703,17 @@
           "#c084fc"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "cake"
+        ],
+        "reactions": [
+          "桀桀真不错",
+          "有点意思~",
+          "算你识相!"
+        ]
+      },
       "palette": {
         "ink": "#2e1065",
         "deep": "#d69216",
@@ -1554,7 +1742,7 @@
       "categoryName": "奶龙家族",
       "order": 18,
       "renderer": "sprite",
-      "version": "54ccfcf365",
+      "version": "b6033f6510",
       "frames": [
         "cover",
         "happy",
@@ -1565,8 +1753,8 @@
       ],
       "asset": "skin-nailongCool.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-nailongCool.tar.gz",
-      "size": 2443862,
-      "sha256": "889e7cac5ce227c88a7d9a3281a57ca198d875436b40596eb24dd55e23805c44",
+      "size": 2443934,
+      "sha256": "cca341669f38e9d3786c6001040e3bbb1a5cd7b60508ab2f98dbb1ea623405ab",
       "theme": {
         "shadowRgb": "12,18,24",
         "boardSide": "#141920",
@@ -1617,6 +1805,17 @@
           "#38bdf8"
         ]
       },
+      "food": {
+        "favorites": [
+          "milk_tea",
+          "chicken"
+        ],
+        "reactions": [
+          "能量拉满666",
+          "吃饱带飞!",
+          "酷炫加餐"
+        ]
+      },
       "palette": {
         "ink": "#0f172a",
         "deep": "#d69216",
@@ -1645,7 +1844,7 @@
       "categoryName": "奶龙家族",
       "order": 19,
       "renderer": "sprite",
-      "version": "cb29437d8d",
+      "version": "4b936b3432",
       "frames": [
         "cover",
         "happy",
@@ -1656,8 +1855,8 @@
       ],
       "asset": "skin-baobaolong.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-baobaolong.tar.gz",
-      "size": 2037824,
-      "sha256": "e98f627aa441ac52674bb6298db7fdf67b0c160f6fcff417465fc1a8d1d344c2",
+      "size": 2037910,
+      "sha256": "379a6fb21eb1031a1085673be6cc46a4ddb3ff880c4dc6be9bc37e98105942fc",
       "theme": {
         "shadowRgb": "18,32,54",
         "boardSide": "#1e324a",
@@ -1708,6 +1907,17 @@
           "#ff8aa8"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "cake"
+        ],
+        "reactions": [
+          "哼…勉强好吃!",
+          "本大王赏脸",
+          "再贡一份!"
+        ]
+      },
       "palette": {
         "ink": "#1e3a5f",
         "deep": "#2563eb",
@@ -1736,7 +1946,7 @@
       "categoryName": "黄色宇宙",
       "order": 1,
       "renderer": "sprite",
-      "version": "2947538c00",
+      "version": "71ad957705",
       "frames": [
         "cover",
         "happy",
@@ -1746,8 +1956,8 @@
       ],
       "asset": "skin-meituan.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-meituan.tar.gz",
-      "size": 1192275,
-      "sha256": "fc1a39fa12d4109dd94f35fa3db4f0d48da54249dfda26df4ec57a310aae6023",
+      "size": 1192371,
+      "sha256": "550dcf20ee9f803f5f10d5a61443f16b1da0490d54035446c4860ccb033a1bff",
       "theme": {
         "shadowRgb": "24,22,10",
         "boardSide": "#1c1912",
@@ -1798,6 +2008,17 @@
           "#fef08a"
         ]
       },
+      "food": {
+        "favorites": [
+          "chicken",
+          "milk_tea"
+        ],
+        "reactions": [
+          "免配送费!",
+          "准时送达嘴里",
+          "目移偷吃…"
+        ]
+      },
       "palette": {
         "ink": "#1c1917",
         "deep": "#ca8a04",
@@ -1826,7 +2047,7 @@
       "categoryName": "黄色宇宙",
       "order": 2,
       "renderer": "sprite",
-      "version": "a0d9bb21b9",
+      "version": "76abf7ea29",
       "frames": [
         "cover",
         "happy",
@@ -1836,8 +2057,8 @@
       ],
       "asset": "skin-niulai.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/latest/download/skin-niulai.tar.gz",
-      "size": 1503613,
-      "sha256": "edde9ea31f5359a66d35cf1118bf4aee5cd1f23f282ab5ad073b95164f9de4a9",
+      "size": 1503713,
+      "sha256": "c4c792e01ab706fdbd1248de4c05d3cfdf00497cff2a66868e050e3a5d2c434b",
       "theme": {
         "shadowRgb": "38,28,16",
         "boardSide": "#362a1f",
@@ -1888,6 +2109,17 @@
           "#fdba74"
         ]
       },
+      "food": {
+        "favorites": [
+          "watermelon",
+          "cake"
+        ],
+        "reactions": [
+          "……真香",
+          "牛来吃饱了",
+          "淡定满意"
+        ]
+      },
       "palette": {
         "ink": "#3b2209",
         "deep": "#b45309",
@@ -1923,6 +2155,17 @@
       "size": 0,
       "sha256": null,
       "theme": null,
+      "food": {
+        "favorites": [
+          "chicken",
+          "cake"
+        ],
+        "reactions": [
+          "暖烘烘真香!",
+          "火焰升级~",
+          "啊呜好吃!"
+        ]
+      },
       "palette": {
         "ink": "#4d2d45",
         "deep": "#b35648",
@@ -1958,6 +2201,17 @@
       "size": 0,
       "sha256": null,
       "theme": null,
+      "food": {
+        "favorites": [
+          "watermelon",
+          "milk_tea"
+        ],
+        "reactions": [
+          "清甜爽口~",
+          "叶子都精神了",
+          "森系大餐!"
+        ]
+      },
       "palette": {
         "ink": "#253a39",
         "deep": "#46796a",
@@ -1993,6 +2247,17 @@
       "size": 0,
       "sha256": null,
       "theme": null,
+      "food": {
+        "favorites": [
+          "cake",
+          "milk_tea"
+        ],
+        "reactions": [
+          "星光甜点~",
+          "软绵绵好吃",
+          "月光加餐!"
+        ]
+      },
       "palette": {
         "ink": "#37314d",
         "deep": "#5c62a0",

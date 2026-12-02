@@ -73,5 +73,16 @@
     "ears": "flame",
     "spines": 3,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "chicken",
+      "watermelon"
+    ],
+    "reactions": [
+      "哈哈哈真香!",
+      "忍者也要干饭",
+      "笑饱了!"
+    ]
   }
 }

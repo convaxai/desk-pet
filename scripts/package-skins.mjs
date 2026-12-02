@@ -115,6 +115,7 @@ for (const folder of spriteDirs) {
     size: archiveSize,
     sha256: archiveSha,
     theme: meta.theme,
+    food: meta.food || null,
     palette: meta.palette,
     shape: meta.shape,
   })
@@ -148,6 +149,7 @@ for (const builtin of builtinSkins) {
     size: 0,
     sha256: null,
     theme: builtin.theme || null,
+    food: builtin.food || null,
     palette: builtin.palette,
     shape: builtin.shape,
   })

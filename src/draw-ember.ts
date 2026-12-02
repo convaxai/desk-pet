@@ -1,5 +1,5 @@
 import { armRig, blend, shoulderFor } from './arm-rig'
-import { drawKeyBubbles, drawPrivacyShield } from './draw-sprite'
+import { drawFeedOverlay, drawKeyBubbles, drawPrivacyShield } from './draw-sprite'
 import { glide, smooth, strikeCurve, type EmberPose } from './ember-motion'
 import { keyScene, type KeyScene, type Point } from './keyboard'
 
@@ -261,6 +261,7 @@ export function drawEmber(ctx: CanvasRenderingContext2D, pose: EmberPose, full: 
   for (const hand of arms) paw(ctx,hand.tip,hand.angle)
   drawKeyBubbles(ctx, pose)
   drawPrivacyShield(ctx, board, pose)
+  drawFeedOverlay(ctx, pose)
   signals(ctx,pose)
   return true
 }

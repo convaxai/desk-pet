@@ -43,6 +43,16 @@ export interface KeyBubble {
   age: number
 }
 
+export interface FeedPose {
+  foodId: string
+  emoji: string
+  age: number
+  favorite: boolean
+  bonus: boolean
+  stuffed: boolean
+  reaction: string
+}
+
 export interface EmberPose {
   breathe: number
   headX: number
@@ -60,13 +70,25 @@ export interface EmberPose {
   bubble: number
   spark: number
   keyBubbles: KeyBubble[]
+  feed: FeedPose | null
+  hungry: boolean
 }
 
 interface Stroke { hit: number; at: number }
 interface KeyPose { hit: number; age: number; pressure: number }
 interface KeyBubbleRecord { label: string; x: number; y: number; at: number }
+interface FeedRecord {
+  foodId: string
+  emoji: string
+  at: number
+  favorite: boolean
+  bonus: boolean
+  stuffed: boolean
+  reaction: string
+}
 
 const KEY_BUBBLE_LIFE = 0.78
+const FEED_DURATION = 2.45
 
 export class EmberMotion {
   private eyes = [new Spring(), new Spring()]
@@ -91,6 +113,8 @@ export class EmberMotion {
   private pendingUntil = off
   private pendingKey: string | undefined
   private keyBubbles: KeyBubbleRecord[] = []
+  private feedRecord: FeedRecord | null = null
+  private hungerLevel = 85
   private clock = 0
   private sequence = 0
   private covered = false
@@ -102,6 +126,7 @@ export class EmberMotion {
     this.pendingUntil = off
     this.pendingKey = undefined
     this.keyBubbles = []
+    if (covered || immediate) this.feedRecord = null
     this.strikes = []
     this.lastStroke = off
     this.sequence = this.touches = this.hotStreak = 0
@@ -133,6 +158,24 @@ export class EmberMotion {
     this.touched = this.lastAction = this.clock
     this.touchBias = Math.max(-1, Math.min(1, (x - 166) / 48))
     if (this.touches === 3) this.ember()
+  }
+
+  setHunger(hunger: number) {
+    this.hungerLevel = hunger
+  }
+
+  feed(payload: {
+    foodId: string
+    emoji: string
+    favorite: boolean
+    bonus: boolean
+    stuffed: boolean
+    reaction: string
+  }) {
+    if (this.covered) return
+    this.lastAction = this.clock
+    this.feedRecord = { ...payload, at: this.clock }
+    this.sparkAt = this.clock + 1.32
   }
 
   private ember() {
@@ -212,6 +255,21 @@ export class EmberMotion {
     const sleepy = worldIdle > 8.6 ? Math.exp(-Math.pow((worldIdle % 15 - 11.2) / 1.25, 2)) : 0
     const nod = this.head.step(pat * .95 + sleepy * .47 + .22 * pressure, dt, 13)
     const following = this.tail.step(.19 * nod + .12 * pressure + Math.sin(now * 1.4) * .05, dt, 8)
+    if (this.feedRecord && (this.covered || now - this.feedRecord.at >= FEED_DURATION)) {
+      this.feedRecord = null
+    }
+    const feed: FeedPose | null = this.feedRecord
+      ? {
+          foodId: this.feedRecord.foodId,
+          emoji: this.feedRecord.emoji,
+          age: now - this.feedRecord.at,
+          favorite: this.feedRecord.favorite,
+          bonus: this.feedRecord.bonus,
+          stuffed: this.feedRecord.stuffed,
+          reaction: this.feedRecord.reaction,
+        }
+      : null
+    const hungry = !this.covered && !feed && this.hungerLevel < 30 && worldIdle > 10 && ((worldIdle % 28) < 4.5)
     return {
       breathe: Math.sin(now * 1.75), headX: nod * (3.2 + 4.5 * this.touchBias),
       headY: -nod * 9.5, headTilt: nod * (-.12 + this.touchBias * .074),
@@ -222,6 +280,8 @@ export class EmberMotion {
       beat: pressure, strikes, bubble: bubbles ? Math.max(0, 1 - (now - this.bubbleAt) / .65) : 0,
       spark: now - this.sparkAt,
       keyBubbles: this.keyBubbles.map(b => ({ label: b.label, x: b.x, y: b.y, age: now - b.at })),
+      feed,
+      hungry,
     }
   }
 }
@@ -239,5 +299,7 @@ export function practiceEmber(full: boolean, overhead: boolean, letter: string |
     headTilt: 0, tail: 0, lid: Number(covered), cover: Number(covered), reaches: 0,
     mouse: [0, 0], eyes: [0, 0], click: 0, beat: pressure, strikes, bubble: 0, spark: Infinity,
     keyBubbles: [],
+    feed: null,
+    hungry: false,
   }
 }

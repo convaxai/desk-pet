@@ -20,6 +20,7 @@ struct SkinMenuEntry<R: Runtime> {
 
 pub struct Controls<R: Runtime> {
     status: MenuItem<R>,
+    feed_status: MenuItem<R>,
     pause: MenuItem<R>,
     demo: MenuItem<R>,
     cover: MenuItem<R>,
@@ -57,6 +58,7 @@ fn build_menu<R: Runtime>(
 ) -> tauri::Result<(Menu<R>, Controls<R>)> {
     let item = |id, title, enabled| MenuItem::with_id(app, id, title, enabled, None::<&str>);
     let status = item("status", "Desk Pet · 准备中", false)?;
+    let feed_status = item("feed:status", "饱食度 85% · 零食 5 · 投喂 0 次", false)?;
     let pause = item("pause", "暂停桌宠", true)?;
     let demo = item("demo", "打开键位演示", true)?;
     let cover = item("cover", "捂眼", true)?;
@@ -134,6 +136,21 @@ fn build_menu<R: Runtime>(
     dragon_menu.append(&download_all)?;
     dragon_menu.append(&open_skins)?;
 
+    let feed_menu = Submenu::new(app, "🍖 投喂零食", true)?;
+    feed_menu.append(&feed_status)?;
+    let feed_sep = PredefinedMenuItem::separator(app)?;
+    feed_menu.append(&feed_sep)?;
+    for (fid, flabel) in [
+        ("feed:chicken", "🍗 炸鸡腿 (+22)"),
+        ("feed:milk_tea", "🧋 珍珠奶茶 (+18)"),
+        ("feed:cake", "🍰 草莓蛋糕 (+20)"),
+        ("feed:fish", "🐟 香酥小鱼干 (+18)"),
+        ("feed:watermelon", "🍉 冰镇西瓜 (+15)"),
+    ] {
+        let entry = item(fid, flabel, true)?;
+        feed_menu.append(&entry)?;
+    }
+
     let (keyboard, keyboards) = options(
         app,
         "键盘",
@@ -148,6 +165,7 @@ fn build_menu<R: Runtime>(
             &status as &dyn IsMenuItem<R>,
             &pause,
             &cover,
+            &feed_menu,
             &demo,
             &input,
             &settings,
@@ -172,6 +190,7 @@ fn build_menu<R: Runtime>(
         menu,
         Controls {
             status,
+            feed_status,
             pause,
             demo,
             cover,
@@ -243,6 +262,12 @@ impl<R: Runtime> Controls<R> {
         let paused = mode == Mode::Paused;
         let status = warning.unwrap_or_else(|| mode.label());
         let _ = self.status.set_text(status);
+        let _ = self.feed_status.set_text(format!(
+            "饱食度 {}% · 零食 {} · 投喂 {} 次",
+            prefs.hunger.round() as u32,
+            prefs.treats,
+            prefs.feed_count
+        ));
         if let Some(tray) = app.tray_by_id(ID) {
             let _ = tray.set_tooltip(Some(format!("Desk Pet · {status}")));
         }

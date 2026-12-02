@@ -73,5 +73,16 @@
     "ears": "flame",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "fish",
+      "milk_tea"
+    ],
+    "reactions": [
+      "喵呜小鱼干!",
+      "本喵很满意",
+      "呼噜呼噜~"
+    ]
   }
 }

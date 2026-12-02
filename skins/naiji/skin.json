@@ -73,5 +73,16 @@
     "ears": "flame",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "watermelon",
+      "cake"
+    ],
+    "reactions": [
+      "咯咯哒好吃!",
+      "吃饱不咕咕",
+      "红冠发亮!"
+    ]
   }
 }

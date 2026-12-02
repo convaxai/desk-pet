@@ -53,6 +53,8 @@ pub struct SkinRecord {
     #[serde(default)]
     pub theme: Option<Value>,
     #[serde(default)]
+    pub food: Option<Value>,
+    #[serde(default)]
     pub palette: Value,
     #[serde(default)]
     pub shape: Value,
@@ -107,6 +109,7 @@ pub struct SkinClientInfo {
     pub update_available: bool,
     pub remote: bool,
     pub theme: Option<Value>,
+    pub food: Option<Value>,
     pub palette: Value,
     pub shape: Value,
 }
@@ -130,6 +133,8 @@ struct LocalSkinFile {
     renderer: String,
     #[serde(default)]
     theme: Option<Value>,
+    #[serde(default)]
+    food: Option<Value>,
     #[serde(default)]
     palette: Value,
     #[serde(default)]
@@ -262,6 +267,7 @@ impl SkinStore {
                         size: 0,
                         sha256: None,
                         theme: meta.theme,
+                        food: meta.food,
                         palette: meta.palette,
                         shape: meta.shape,
                     });
@@ -331,6 +337,7 @@ impl SkinStore {
                     update_available,
                     remote,
                     theme: skin.theme.clone(),
+                    food: skin.food.clone(),
                     palette: skin.palette.clone(),
                     shape: skin.shape.clone(),
                 }

@@ -73,5 +73,16 @@
     "ears": "leaf",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "watermelon",
+      "cake"
+    ],
+    "reactions": [
+      "……真香",
+      "牛来吃饱了",
+      "淡定满意"
+    ]
   }
 }

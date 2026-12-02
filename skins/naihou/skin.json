@@ -73,5 +73,16 @@
     "ears": "moon",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "watermelon",
+      "milk_tea"
+    ],
+    "reactions": [
+      "吗喽吃爽了!",
+      "吱吱真甜",
+      "再来一口!"
+    ]
   }
 }

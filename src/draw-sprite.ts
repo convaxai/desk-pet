@@ -8,7 +8,7 @@ const starterSources = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 )
 
-const DEFAULT_FRAMES = ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse']
+const DEFAULT_FRAMES = ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse', 'eat']
 const sheets: Record<string, Record<string, HTMLImageElement>> = {}
 const loading: Record<string, Promise<unknown>> = {}
 
@@ -261,9 +261,9 @@ function signals(ctx: CanvasRenderingContext2D, pose: EmberPose, theme: SpriteTh
   ctx.restore()
 }
 
-type FrameKey = 'idle' | 'tap_left' | 'tap_right' | 'happy' | 'cover' | 'mouse'
+type FrameKey = 'idle' | 'tap_left' | 'tap_right' | 'happy' | 'cover' | 'mouse' | 'eat'
 
-function selectPoseFrame(pose: EmberPose): {
+function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
   key: FrameKey; squashX: number; squashY: number; shiftX: number; shiftY: number; tilt: number
 } {
   if (pose.cover > 0.32) {
@@ -275,6 +275,58 @@ function selectPoseFrame(pose: EmberPose): {
       shiftX: 0,
       shiftY: pose.breathe * 0.8,
       tilt: 0,
+    }
+  }
+
+  if (pose.feed) {
+    const { age, stuffed } = pose.feed
+    // Stage 1: Look up-right eagerly as food arcs toward mouth
+    if (age < 0.46) {
+      const p = smooth(age / 0.46)
+      return {
+        key: 'idle',
+        squashX: 1 - 0.02 * p,
+        squashY: 1 + 0.03 * p,
+        shiftX: 4 * p,
+        shiftY: -3.5 * p,
+        tilt: 0.055 * p,
+      }
+    }
+    // Stage 2: Rhythmic chubby chewing squash & head wiggle
+    if (age < 1.38) {
+      const t = age - 0.46
+      const chew = Math.sin(t * 26)
+      const chewAbs = Math.abs(chew)
+      return {
+        key: hasEatFrame ? 'eat' : chew > 0.15 ? 'happy' : 'idle',
+        squashX: 1 + 0.058 * chewAbs,
+        squashY: 1 - 0.05 * chewAbs,
+        shiftX: Math.sin(t * 13) * 2.4,
+        shiftY: 2.2 * chewAbs,
+        tilt: Math.sin(t * 13) * 0.042,
+      }
+    }
+    // Stage 3: Stuffed easter egg or joyful satisfied hop
+    const p = smooth((age - 1.38) / 0.35)
+    if (stuffed) {
+      const burp = Math.sin(Math.min(1, (age - 1.38) / 0.45) * Math.PI)
+      return {
+        key: 'idle',
+        squashX: 1 + 0.085 * p + 0.02 * burp,
+        squashY: 1 - 0.065 * p - 0.015 * burp,
+        shiftX: 0,
+        shiftY: 3.5 * p - 2.0 * burp,
+        tilt: -0.055 * p,
+      }
+    }
+    const hop = Math.sin(Math.min(1, (age - 1.38) / 0.42) * Math.PI)
+    return {
+      key: 'happy',
+      squashX: 1 - 0.03 * hop + 0.025 * p,
+      squashY: 1 + 0.045 * hop - 0.015 * p,
+      shiftX: 0,
+      shiftY: -7.5 * hop - 1.5 * p,
+      tilt: Math.sin((age - 1.38) * 10) * 0.035,
     }
   }
 
@@ -441,6 +493,137 @@ export function drawPrivacyShield(ctx: CanvasRenderingContext2D, board: KeyScene
   ctx.restore()
 }
 
+export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, theme: SpriteTheme = FALLBACK_SKIN.theme!) {
+  if (pose.cover > 0.35) return
+  ctx.save()
+
+  if (pose.feed) {
+    const { age, emoji, foodId, favorite, bonus, stuffed, reaction } = pose.feed
+
+    // Stage 1: Parabolic toss from top-right into pet's mouth
+    if (age < 0.56) {
+      const flyT = Math.min(1, age / 0.46)
+      const ease = smooth(flyT)
+      const sx = 304
+      const sy = 50
+      const ex = 186
+      const ey = 136
+      const fx = sx + (ex - sx) * ease
+      const arc = Math.sin(flyT * Math.PI) * 56
+      const fy = sy + (ey - sy) * ease - arc
+      const shrink = age > 0.46 ? Math.max(0, 1 - (age - 0.46) / 0.1) : 1
+      const scale = (0.75 + 0.45 * Math.sin(flyT * Math.PI * 0.7)) * shrink
+      const spin = (1 - ease) * 1.15
+
+      // Soft air shadow
+      ctx.globalAlpha = 0.25 * shrink
+      oval(ctx, fx, fy + 16, 11 * scale, 4 * scale, 'rgba(15,23,42,0.7)')
+
+      ctx.save()
+      ctx.globalAlpha = shrink
+      ctx.translate(fx, fy)
+      ctx.rotate(spin)
+      ctx.scale(scale, scale)
+      ctx.font = '26px "Apple Color Emoji", "Segoe UI Emoji", system-ui'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(emoji, 0, 0)
+      ctx.restore()
+    }
+
+    // Stage 2: Flying crumbs & cute chew bubble
+    if (age >= 0.45 && age < 1.38) {
+      const t = age - 0.45
+      if (t < 0.55) {
+        const p = t / 0.55
+        ctx.globalAlpha = Math.max(0, 1 - p)
+        const crumbs: [number, number, number][] = [
+          [-26, -18, 2.8], [28, -14, 2.5], [-18, -30, 2.2],
+          [22, -28, 2.6], [-32, 4, 2.1], [34, 6, 2.3],
+        ]
+        for (let i = 0; i < crumbs.length; i++) {
+          const [vx, vy, r] = crumbs[i]
+          const cx = 186 + vx * p
+          const cy = 134 + vy * p + 22 * p * p
+          oval(ctx, cx, cy, r, r, i % 2 ? '#fde047' : '#fb923c')
+        }
+      }
+
+      const chewText = foodId === 'milk_tea' ? '吨吨吨~' : '啊呜！'
+      const alpha = t < 0.1 ? t / 0.1 : t > 0.72 ? Math.max(0, 1 - (t - 0.72) / 0.2) : 1
+      ctx.globalAlpha = alpha
+      ctx.font = '700 11px system-ui'
+      const w = Math.max(54, ctx.measureText(chewText).width + 18)
+      const bx = 250
+      const by = 64 - Math.sin(t * 14) * 2
+      ctx.fillStyle = theme.bubbleBg
+      ctx.beginPath()
+      ctx.roundRect(bx, by, w, 23, 11.5)
+      ctx.fill()
+      ctx.fillStyle = theme.bubbleText
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(chewText, bx + w / 2, by + 12)
+    }
+
+    // Stage 3: Satisfied / Favorite / Stuffed celebration reaction + extra hearts/stars
+    if (age >= 1.32) {
+      const t = age - 1.32
+      const alpha = t < 0.12 ? t / 0.12 : t > 0.85 ? Math.max(0, 1 - (t - 0.85) / 0.28) : 1
+      const label = !stuffed && (favorite || bonus) ? `★ ${reaction}` : reaction
+      ctx.globalAlpha = alpha
+      ctx.font = '700 11px system-ui'
+      const w = Math.max(66, ctx.measureText(label).width + 20)
+      const bx = Math.min(350 - w, 238)
+      const by = 44 - Math.min(8, t * 14)
+      ctx.fillStyle = stuffed ? 'rgba(42, 26, 36, 0.92)' : theme.bubbleBg
+      ctx.strokeStyle = !stuffed && (favorite || bonus) ? '#fde047' : 'rgba(255,255,255,0.18)'
+      ctx.lineWidth = 1.1
+      ctx.beginPath()
+      ctx.roundRect(bx, by, w, 24, 12)
+      ctx.fill()
+      ctx.stroke()
+      ctx.fillStyle = stuffed ? '#fda4af' : theme.bubbleText
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(label, bx + w / 2, by + 12.5)
+
+      if (!stuffed && t < 1.0) {
+        ctx.globalAlpha = Math.min(1, (1.0 - t) * 2.2)
+        const count = favorite || bonus ? 6 : 3
+        for (let i = 0; i < count; i++) {
+          const flight = Math.max(0, t - i * 0.055)
+          if (!flight) continue
+          const side = i % 2 === 0 ? -1 : 1
+          const x = 186 + side * (48 + (i * 11) % 34) + Math.sin(flight * 8 + i) * 4
+          const y = 104 - flight * (48 + i * 7)
+          const size = 8.5 - i * 0.6
+          const color = i % 2 === 0 ? '#ff6b94' : '#fde047'
+          if (i % 2 === 0) heart(ctx, x, y, size, color)
+          else sparkle(ctx, x, y, size, color)
+        }
+      }
+    }
+  } else if (pose.hungry) {
+    const text = '咕噜…有点饿'
+    ctx.globalAlpha = 0.9
+    ctx.font = '600 10.5px system-ui'
+    const w = Math.max(76, ctx.measureText(text).width + 18)
+    const bx = Math.min(350 - w, 246)
+    const by = 46 + Math.sin(pose.breathe * 2) * 1.5
+    ctx.fillStyle = 'rgba(30, 26, 38, 0.86)'
+    ctx.beginPath()
+    ctx.roundRect(bx, by, w, 22, 11)
+    ctx.fill()
+    ctx.fillStyle = '#fde68a'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(text, bx + w / 2, by + 11.5)
+  }
+
+  ctx.restore()
+}
+
 export function drawStatusNotice(ctx: CanvasRenderingContext2D, notice?: string | null) {
   if (!notice) return
   ctx.save()
@@ -448,7 +631,7 @@ export function drawStatusNotice(ctx: CanvasRenderingContext2D, notice?: string 
   const w = Math.min(320, Math.max(100, ctx.measureText(notice).width + 24))
   const h = 22
   const x = (360 - w) / 2
-  const y = 10
+  const y = 38
   ctx.fillStyle = 'rgba(20, 24, 36, 0.86)'
   ctx.strokeStyle = 'rgba(253, 224, 71, 0.5)'
   ctx.lineWidth = 1
@@ -486,7 +669,7 @@ export function drawSpritePet(
   ctx.clearRect(0, 0, 360, 300)
 
   const board = keyScene(full, overhead)
-  const anim = selectPoseFrame(pose)
+  const anim = selectPoseFrame(pose, Boolean(frames.eat))
   const sprite = frames[anim.key] ?? frames.idle
 
   shade(ctx, 186 + anim.shiftX * 0.72, overhead ? 210 : 222, 92, 16, .34, theme.shadowRgb)
@@ -506,6 +689,7 @@ export function drawSpritePet(
 
   drawKeyBubbles(ctx, pose)
   drawPrivacyShield(ctx, board, pose)
+  drawFeedOverlay(ctx, pose, theme)
   signals(ctx, pose, theme)
   drawStatusNotice(ctx, statusNotice)
   return true

@@ -73,5 +73,16 @@
     "ears": "leaf",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "milk_tea",
+      "watermelon"
+    ],
+    "reactions": [
+      "哞~好喝!",
+      "纯牛奶特供",
+      "草香变奶香"
+    ]
   }
 }

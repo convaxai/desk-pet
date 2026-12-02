@@ -1,6 +1,6 @@
 import { drawKeyboard } from './keyboard'
 import { drawEmber } from './draw-ember'
-import { drawSpritePet, drawStatusNotice } from './draw-sprite'
+import { drawFeedOverlay, drawSpritePet, drawStatusNotice } from './draw-sprite'
 import type { EmberPose } from './ember-motion'
 import type { Skin } from './model'
 
@@ -327,5 +327,6 @@ export function drawPet(ctx: CanvasRenderingContext2D, skin: Skin, pose: Pose) {
     paw(ctx, p, pawX, pawY, side * (pose.covered ? 0.38 : 0.16) + reach * 0.4, pose.covered)
   }
   effects(ctx, p, pose)
+  if (pose.ember) drawFeedOverlay(ctx, pose.ember)
   drawStatusNotice(ctx, pose.statusNotice)
 }

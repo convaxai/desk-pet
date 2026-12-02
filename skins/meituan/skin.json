@@ -73,5 +73,16 @@
     "ears": "moon",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "chicken",
+      "milk_tea"
+    ],
+    "reactions": [
+      "免配送费!",
+      "准时送达嘴里",
+      "目移偷吃…"
+    ]
   }
 }

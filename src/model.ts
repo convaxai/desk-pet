@@ -43,6 +43,11 @@ export interface SpriteTheme {
   sparkColors: [string, string]
 }
 
+export interface SkinFood {
+  favorites?: string[]
+  reactions?: string[]
+}
+
 export interface Skin {
   id: string
   name: string
@@ -57,6 +62,7 @@ export interface Skin {
   updateAvailable?: boolean
   remote?: boolean
   theme?: SpriteTheme | null
+  food?: SkinFood | null
   palette: SkinPalette
   shape: SkinShape
 }
@@ -84,6 +90,24 @@ export interface Snapshot {
   keyEcho: boolean
   interactive: boolean
   demoAllowed: boolean
+  hunger: number
+  feedCount: number
+  treats: number
+  keyBeats: number
+}
+
+export interface FeedEvent {
+  epoch: number
+  foodId: string
+  emoji: string
+  label: string
+  favorite: boolean
+  bonus: boolean
+  stuffed: boolean
+  reaction: string
+  hunger: number
+  feedCount: number
+  treats: number
 }
 
 export interface Pulse {

@@ -73,5 +73,16 @@
     "ears": "flame",
     "spines": 3,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "chicken",
+      "cake"
+    ],
+    "reactions": [
+      "桀桀真不错",
+      "有点意思~",
+      "算你识相!"
+    ]
   }
 }

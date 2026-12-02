@@ -73,5 +73,17 @@
     "ears": "leaf",
     "spines": 0,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "chicken",
+      "cake",
+      "watermelon"
+    ],
+    "reactions": [
+      "哼哧太香啦!",
+      "还能吃十顿!",
+      "圆润度+1"
+    ]
   }
 }

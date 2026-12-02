@@ -73,5 +73,16 @@
     "ears": "flame",
     "spines": 3,
     "freckles": 0
+  },
+  "food": {
+    "favorites": [
+      "milk_tea",
+      "chicken"
+    ],
+    "reactions": [
+      "续命奶茶!",
+      "加班燃料+1",
+      "摸鱼干饭爽"
+    ]
   }
 }

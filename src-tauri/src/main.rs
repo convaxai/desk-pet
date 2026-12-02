@@ -6,7 +6,7 @@ mod skins;
 mod state;
 mod tray;
 
-use prefs::{Angle, Keyboard, Position, Prefs};
+use prefs::{Angle, BEATS_PER_TREAT, Keyboard, Position, Prefs, now_unix_secs};
 use serde::Serialize;
 use skins::{SkinClientInfo, SkinRecord, SkinStore};
 use state::Mode;
@@ -38,6 +38,36 @@ struct Snapshot {
     key_echo: bool,
     interactive: bool,
     demo_allowed: bool,
+    hunger: f32,
+    feed_count: u32,
+    treats: u32,
+    key_beats: u32,
+}
+
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct FeedEvent {
+    epoch: u32,
+    food_id: String,
+    emoji: String,
+    label: String,
+    favorite: bool,
+    bonus: bool,
+    stuffed: bool,
+    reaction: String,
+    hunger: f32,
+    feed_count: u32,
+    treats: u32,
+}
+
+fn food_spec(id: &str) -> (&'static str, &'static str, &'static str, f32) {
+    match id {
+        "milk_tea" => ("milk_tea", "🧋", "珍珠奶茶", 18.0),
+        "cake" => ("cake", "🍰", "草莓蛋糕", 20.0),
+        "fish" => ("fish", "🐟", "香酥小鱼干", 18.0),
+        "watermelon" => ("watermelon", "🍉", "冰镇西瓜", 15.0),
+        _ => ("chicken", "🍗", "炸鸡腿", 22.0),
+    }
 }
 
 #[derive(Clone, Serialize)]
@@ -76,6 +106,7 @@ struct Pet {
     drag_origin: Option<Position>,
     save_position_at: Option<Instant>,
     sync_busy: Arc<AtomicBool>,
+    recent_feeds: Vec<Instant>,
 }
 
 struct Service(Mutex<Pet>);
@@ -94,7 +125,80 @@ impl Pet {
             key_echo: self.prefs.key_echo,
             interactive: !self.ignores_cursor,
             demo_allowed: self.mode == Mode::Practice,
+            hunger: self.prefs.hunger,
+            feed_count: self.prefs.feed_count,
+            treats: self.prefs.treats,
+            key_beats: self.prefs.key_beats,
         }
+    }
+
+    fn feed(&mut self, requested_id: &str) {
+        if self.mode == Mode::Paused || self.prefs.covered {
+            return;
+        }
+        let now = Instant::now();
+        self.recent_feeds
+            .retain(|ts| now.duration_since(*ts) < Duration::from_secs(45));
+        let (food_id, emoji, label, base_gain) = food_spec(requested_id);
+
+        let food_meta = self
+            .skins
+            .find(&self.prefs.dragon)
+            .and_then(|s| s.food.as_ref());
+        let favorite = food_meta
+            .and_then(|f| f.get("favorites"))
+            .and_then(|v| v.as_array())
+            .is_some_and(|arr| arr.iter().any(|v| v.as_str() == Some(food_id)));
+
+        let stuffed = self.recent_feeds.len() >= 4
+            || (self.prefs.hunger >= 98.0 && self.recent_feeds.len() >= 2);
+        self.recent_feeds.push(now);
+
+        let bonus = self.prefs.treats > 0 && !stuffed;
+        if bonus {
+            self.prefs.treats -= 1;
+        }
+
+        let multiplier = (if favorite { 1.25 } else { 1.0 }) * (if bonus { 1.3 } else { 1.0 });
+        self.prefs.hunger = (self.prefs.hunger + base_gain * multiplier).min(100.0);
+        self.prefs.last_hunger_ts = now_unix_secs();
+        self.prefs.feed_count = self.prefs.feed_count.saturating_add(1);
+
+        let reaction = if stuffed {
+            "嗝…吃不下啦!".to_string()
+        } else if let Some(list) = food_meta
+            .and_then(|f| f.get("reactions"))
+            .and_then(|v| v.as_array())
+            .filter(|a| !a.is_empty())
+        {
+            let idx = (self.prefs.feed_count as usize) % list.len();
+            list[idx].as_str().unwrap_or("真香~").to_string()
+        } else if favorite {
+            format!("最爱{label}!")
+        } else {
+            ["真香~", "好吃!", "大满足~"][(self.prefs.feed_count as usize) % 3].to_string()
+        };
+
+        self.store(false);
+        self.refresh();
+
+        let _ = self.window.emit_to(
+            EventTarget::webview_window("pet"),
+            "pet:feed",
+            FeedEvent {
+                epoch: self.epoch,
+                food_id: food_id.to_string(),
+                emoji: emoji.to_string(),
+                label: label.to_string(),
+                favorite,
+                bonus,
+                stuffed,
+                reaction,
+                hunger: self.prefs.hunger,
+                feed_count: self.prefs.feed_count,
+                treats: self.prefs.treats,
+            },
+        );
     }
 
     fn refresh(&mut self) {
@@ -227,6 +331,25 @@ impl Pet {
             refresh |= self.warning.is_some();
         }
 
+        if self.prefs.apply_hunger_decay(now_unix_secs()) {
+            self.store(false);
+            refresh = true;
+        }
+
+        if let Some(ref sample) = activity
+            && sample.beat
+        {
+            self.prefs.key_beats += 1;
+            if self.prefs.key_beats >= BEATS_PER_TREAT {
+                self.prefs.key_beats = 0;
+                if self.prefs.treats < 99 {
+                    self.prefs.treats += 1;
+                }
+                self.store(false);
+                refresh = true;
+            }
+        }
+
         if self.mode != previous || refresh {
             self.refresh();
         }
@@ -281,6 +404,10 @@ impl Pet {
     fn menu(&mut self, app: &AppHandle, id: &str) {
         self.warning = None;
         let mut save = true;
+        if let Some(food_id) = id.strip_prefix("feed:") {
+            self.feed(food_id);
+            return;
+        }
         if let Some(skin_id) = id.strip_prefix("skin:") {
             let Some(skin) = self.skins.find(skin_id).cloned() else {
                 return;
@@ -558,6 +685,11 @@ fn practice_allowed(window: WebviewWindow, service: tauri::State<'_, Service>, e
 }
 
 #[tauri::command]
+fn feed_pet(service: tauri::State<'_, Service>, food_id: String) {
+    service.0.lock().unwrap().feed(&food_id);
+}
+
+#[tauri::command]
 fn move_pet(
     window: WebviewWindow,
     service: tauri::State<'_, Service>,
@@ -648,7 +780,8 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             snapshot,
             practice_allowed,
-            move_pet
+            move_pet,
+            feed_pet
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
@@ -740,6 +873,7 @@ fn main() {
                 retry_input_at: Instant::now(),
                 save_position_at: None,
                 sync_busy,
+                recent_feeds: Vec::new(),
             };
             pet.layout();
             app.manage(Service(Mutex::new(pet)));

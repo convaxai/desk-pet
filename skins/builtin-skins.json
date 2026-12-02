@@ -8,11 +8,34 @@
     "order": 1,
     "renderer": "ember",
     "palette": {
-      "ink": "#4d2d45", "deep": "#b35648", "body": "#f39867", "light": "#ffc88a",
-      "belly": "#fff0c6", "blush": "#ef766d", "horn": "#9861a3", "wing": "#f4a1b8",
-      "iris": "#57354f", "key": "#f8d3ab", "accent": "#fbb46f"
+      "ink": "#4d2d45",
+      "deep": "#b35648",
+      "body": "#f39867",
+      "light": "#ffc88a",
+      "belly": "#fff0c6",
+      "blush": "#ef766d",
+      "horn": "#9861a3",
+      "wing": "#f4a1b8",
+      "iris": "#57354f",
+      "key": "#f8d3ab",
+      "accent": "#fbb46f"
     },
-    "shape": { "ears": "flame", "spines": 3, "freckles": 2 }
+    "shape": {
+      "ears": "flame",
+      "spines": 3,
+      "freckles": 2
+    },
+    "food": {
+      "favorites": [
+        "chicken",
+        "cake"
+      ],
+      "reactions": [
+        "暖烘烘真香!",
+        "火焰升级~",
+        "啊呜好吃!"
+      ]
+    }
   },
   {
     "id": "moss",
@@ -23,11 +46,34 @@
     "order": 2,
     "renderer": "vector",
     "palette": {
-      "ink": "#253a39", "deep": "#46796a", "body": "#77ad79", "light": "#b8d389",
-      "belly": "#f0ecc2", "blush": "#eb9c7e", "horn": "#687454", "wing": "#c1d78f",
-      "iris": "#2a4840", "key": "#d2e3ab", "accent": "#dbef93"
+      "ink": "#253a39",
+      "deep": "#46796a",
+      "body": "#77ad79",
+      "light": "#b8d389",
+      "belly": "#f0ecc2",
+      "blush": "#eb9c7e",
+      "horn": "#687454",
+      "wing": "#c1d78f",
+      "iris": "#2a4840",
+      "key": "#d2e3ab",
+      "accent": "#dbef93"
     },
-    "shape": { "ears": "leaf", "spines": 2, "freckles": 3 }
+    "shape": {
+      "ears": "leaf",
+      "spines": 2,
+      "freckles": 3
+    },
+    "food": {
+      "favorites": [
+        "watermelon",
+        "milk_tea"
+      ],
+      "reactions": [
+        "清甜爽口~",
+        "叶子都精神了",
+        "森系大餐!"
+      ]
+    }
   },
   {
     "id": "moon",
@@ -38,10 +84,33 @@
     "order": 3,
     "renderer": "vector",
     "palette": {
-      "ink": "#37314d", "deep": "#5c62a0", "body": "#8e99dc", "light": "#c1caff",
-      "belly": "#e8e4ff", "blush": "#ec9fc5", "horn": "#7774b3", "wing": "#e6b4ee",
-      "iris": "#3b3c6a", "key": "#d6d4fa", "accent": "#c5bbff"
+      "ink": "#37314d",
+      "deep": "#5c62a0",
+      "body": "#8e99dc",
+      "light": "#c1caff",
+      "belly": "#e8e4ff",
+      "blush": "#ec9fc5",
+      "horn": "#7774b3",
+      "wing": "#e6b4ee",
+      "iris": "#3b3c6a",
+      "key": "#d6d4fa",
+      "accent": "#c5bbff"
     },
-    "shape": { "ears": "moon", "spines": 4, "freckles": 1 }
+    "shape": {
+      "ears": "moon",
+      "spines": 4,
+      "freckles": 1
+    },
+    "food": {
+      "favorites": [
+        "cake",
+        "milk_tea"
+      ],
+      "reactions": [
+        "星光甜点~",
+        "软绵绵好吃",
+        "月光加餐!"
+      ]
+    }
   }
 ]

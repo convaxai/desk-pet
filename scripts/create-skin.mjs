@@ -299,6 +299,10 @@ const skinJson = {
     ...themeFields,
     phrases: phrases.length ? phrases : ['哒哒 ♪'],
   },
+  food: {
+    favorites: ['chicken', 'milk_tea'],
+    reactions: ['真香~', '大满足!', '还想吃~'],
+  },
   palette,
   shape: { ears: 'flame', spines: 0, freckles: 0 },
 }

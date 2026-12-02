@@ -4,9 +4,15 @@ import { drawPet } from './draw'
 import { loadEmber } from './draw-ember'
 import { loadSpriteSkin } from './draw-sprite'
 import { EmberMotion } from './ember-motion'
-import { FALLBACK_SKIN, isCovered, resolveSkin, type Pulse, type Snapshot } from './model'
+import { FALLBACK_SKIN, isCovered, resolveSkin, type FeedEvent, type Pulse, type Snapshot } from './model'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#pet')!
+const feedBar = document.querySelector<HTMLDivElement>('#feed-bar')
+const hungerFill = document.querySelector<HTMLDivElement>('#hunger-fill')
+const hungerText = document.querySelector<HTMLSpanElement>('#hunger-text')
+const treatCount = document.querySelector<HTMLSpanElement>('#treat-count')
+const snackButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.snack-btn'))
+
 const emberMotion = new EmberMotion()
 void loadSpriteSkin(FALLBACK_SKIN).catch(() => {})
 const context = canvas.getContext('2d')!
@@ -28,7 +34,16 @@ let bubbleCooldown = 0
 let petting = 0
 let side = -1
 let hit = 0
+let hoverHideTimer: number | undefined
 let press: { pointer: number; x: number; y: number; head: boolean; dragging: boolean } | undefined
+
+const FOOD_LABELS: Record<string, string> = {
+  chicken: '炸鸡腿 (+22)',
+  milk_tea: '珍珠奶茶 (+18)',
+  cake: '草莓蛋糕 (+20)',
+  fish: '香酥小鱼干 (+18)',
+  watermelon: '冰镇西瓜 (+15)',
+}
 
 function resetActivity() {
   gazeX = gazeY = targetX = targetY = pointerTtl = reaching = click = 0
@@ -36,6 +51,75 @@ function resetActivity() {
   side = -1
   hit = 0
 }
+
+function updateFeedUi(next: Snapshot) {
+  const skin = resolveSkin(next)
+  const hunger = Math.max(0, Math.min(100, Math.round(next.hunger ?? 85)))
+  emberMotion.setHunger(hunger)
+  if (hungerFill) {
+    hungerFill.style.width = `${hunger}%`
+    hungerFill.style.backgroundColor = hunger < 25 ? '#fb7185' : hunger < 50 ? '#facc15' : '#4ade80'
+  }
+  if (hungerText) hungerText.textContent = `${hunger}%`
+  if (treatCount) treatCount.textContent = String(next.treats ?? 0)
+  const favorites = new Set(skin.food?.favorites ?? [])
+  for (const btn of snackButtons) {
+    const fid = btn.dataset.food ?? ''
+    const isFav = favorites.has(fid)
+    btn.classList.toggle('fav', isFav)
+    const base = FOOD_LABELS[fid] ?? fid
+    btn.title = isFav ? `${base} ★ 最爱` : base
+  }
+  if (!next.interactive || next.mode === 'paused' || isCovered(next.mode)) {
+    document.body.classList.remove('hover-feed')
+  }
+}
+
+function showFeedBar() {
+  if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
+  if (hoverHideTimer !== undefined) {
+    window.clearTimeout(hoverHideTimer)
+    hoverHideTimer = undefined
+  }
+  document.body.classList.add('hover-feed')
+}
+
+function scheduleHideFeedBar() {
+  if (hoverHideTimer !== undefined) window.clearTimeout(hoverHideTimer)
+  hoverHideTimer = window.setTimeout(() => {
+    document.body.classList.remove('hover-feed')
+    hoverHideTimer = undefined
+  }, 360)
+}
+
+function triggerFeed(foodId: string) {
+  if (!snapshot || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
+  void invoke('feed_pet', { foodId }).catch(() => {})
+}
+
+if (feedBar) {
+  feedBar.addEventListener('pointerdown', e => e.stopPropagation())
+  feedBar.addEventListener('pointerenter', showFeedBar)
+  feedBar.addEventListener('pointerleave', scheduleHideFeedBar)
+}
+for (const btn of snackButtons) {
+  btn.addEventListener('click', event => {
+    event.stopPropagation()
+    const fid = btn.dataset.food
+    if (fid) triggerFeed(fid)
+  })
+}
+document.addEventListener('pointerenter', showFeedBar)
+document.addEventListener('pointermove', showFeedBar)
+document.addEventListener('pointerleave', scheduleHideFeedBar)
+
+canvas.addEventListener('dblclick', event => {
+  if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
+  event.stopPropagation()
+  const skin = resolveSkin(snapshot)
+  const favorite = skin.food?.favorites?.[0] ?? 'chicken'
+  triggerFeed(favorite)
+})
 
 function draw(now: number) {
   frame = 0
@@ -78,13 +162,21 @@ function draw(now: number) {
 
 function apply(next: Snapshot) {
   if (snapshot && next.epoch <= snapshot.epoch) return
-  resetActivity()
-  emberMotion.reset(isCovered(next.mode), next.mode === 'paused')
+  const sameCharacterAndMode = snapshot
+    && snapshot.dragon === next.dragon
+    && snapshot.mode === next.mode
+    && snapshot.keyboard === next.keyboard
+    && snapshot.angle === next.angle
+  if (!sameCharacterAndMode) {
+    resetActivity()
+    emberMotion.reset(isCovered(next.mode), next.mode === 'paused')
+  }
   if (!next.interactive || next.mode === 'paused') press = undefined
   const skin = resolveSkin(next)
   if (skin.renderer === 'sprite') void loadSpriteSkin(skin).catch(() => {})
   else if (skin.renderer === 'ember') void loadEmber().catch(() => {})
   snapshot = next
+  updateFeedUi(next)
   canvas.style.cursor = next.interactive ? 'grab' : 'default'
   canvas.setAttribute('aria-label', skin.name + (isCovered(next.mode) ? '，捂眼中' : '，Desk Pet'))
   if (next.mode === 'paused') {
@@ -189,6 +281,18 @@ canvas.addEventListener('lostpointercapture', () => {
 async function start() {
   await listen<Snapshot>('pet:state', event => apply(event.payload))
   await listen<Pulse>('pet:pulse', event => activity(event.payload))
+  await listen<FeedEvent>('pet:feed', event => {
+    emberMotion.feed(event.payload)
+    if (snapshot) {
+      snapshot = {
+        ...snapshot,
+        hunger: event.payload.hunger,
+        feedCount: event.payload.feedCount,
+        treats: event.payload.treats,
+      }
+      updateFeedUi(snapshot)
+    }
+  })
   apply(await invoke<Snapshot>('snapshot'))
 }
 
