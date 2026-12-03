@@ -76,6 +76,7 @@ export interface EmberPose {
   feed: FeedPose | null
   hungry: boolean
   hungerMood: HungerMood
+  skinny: number
 }
 
 interface Stroke { hit: number; at: number }
@@ -101,6 +102,7 @@ export class EmberMotion {
   private head = new Spring()
   private tail = new Spring()
   private cover = new Spring()
+  private skinnySpring = new Spring()
   private target: Point = [0, 0]
   private moved = off
   private clicked = off
@@ -283,6 +285,14 @@ export class EmberMotion {
       : this.hungerLevel < 55
         ? 'peckish'
         : 'full'
+    const targetSkinny = this.feedRecord && now - this.feedRecord.at > 0.48
+      ? 0
+      : this.hungerLevel >= 60
+        ? 0
+        : this.hungerLevel >= 35
+          ? ((60 - this.hungerLevel) / 25) * 0.35
+          : 0.78 + ((35 - Math.max(0, this.hungerLevel)) / 35) * 0.22
+    const skinny = Math.max(0, Math.min(1.15, this.skinnySpring.step(targetSkinny, dt, 6.2)))
     const hungry = !this.covered && !feed && (
       hungerMood === 'starving'
       || (hungerMood === 'peckish' && worldIdle > 8 && ((worldIdle % 22) < 4.5))
@@ -308,6 +318,7 @@ export class EmberMotion {
       feed,
       hungry,
       hungerMood,
+      skinny,
     }
   }
 }
@@ -328,5 +339,6 @@ export function practiceEmber(full: boolean, overhead: boolean, letter: string |
     feed: null,
     hungry: false,
     hungerMood: 'full',
+    skinny: 0,
   }
 }

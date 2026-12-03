@@ -387,16 +387,16 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     }
   }
 
-  // Expressive droopy starving posture when unfed & inactive for a long time.
+  // Expressive skinny gaunt idle posture when starving.
   if (pose.hungerMood === 'starving') {
     const sigh = pose.breathe
     return {
       key: 'idle',
-      squashX: 1.055 - sigh * 0.014,
-      squashY: 0.91 + sigh * 0.018,
-      shiftX: pose.eyes[0] * 1.4,
-      shiftY: 7.5 - sigh * 1.6,
-      tilt: -0.068 + sigh * 0.016,
+      squashX: 1 - sigh * 0.015,
+      squashY: 1 + sigh * 0.02,
+      shiftX: pose.eyes[0] * 1.2,
+      shiftY: 6 - sigh * 1.4,
+      tilt: -0.055 + sigh * 0.014,
     }
   }
 
@@ -669,11 +669,25 @@ export function drawFeedOverlay(
       }
       ctx.restore()
 
-      // Cute nervous sweat drop on head
-      drawSweatDrop(ctx, 232, 84 + Math.sin(time * 3.1) * 2.4, 5.2)
+      // Cute pale-blue gloom lines ("|||") on forehead + nervous sweat drop
+      ctx.save()
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)'
+      ctx.lineWidth = 1.6
+      ctx.lineCap = 'round'
+      for (let i = 0; i < 3; i++) {
+        const lx = 152 + i * 5.5
+        const ly = 56 + Math.sin(time * 2.2 + i) * 1.2
+        ctx.beginPath()
+        ctx.moveTo(lx, ly)
+        ctx.lineTo(lx - 1.5, ly + 15 + (i % 2) * 3)
+        ctx.stroke()
+      }
+      ctx.restore()
 
-      // Expressive thought bubble with 3D ration icon + "饿扁啦…"
-      const text = '饿扁啦…'
+      drawSweatDrop(ctx, 220, 82 + Math.sin(time * 3.1) * 2.4, 5.2)
+
+      // Expressive thought bubble with 3D ration icon + "饿瘦啦…"
+      const text = '饿瘦啦…'
       ctx.font = '700 10.5px system-ui'
       const iconImg = itemIconImage('chicken')
       const textW = ctx.measureText(text).width
@@ -776,20 +790,30 @@ export function drawSpritePet(
   const anim = selectPoseFrame(pose, Boolean(frames.eat))
   const sprite = frames[anim.key] ?? frames.idle
   const lower = frames.lower
-  const starvingFilter = pose.hungerMood === 'starving' && !pose.feed && pose.cover < 0.35
+  const skinny = pose.cover < 0.35 ? Math.max(0, pose.skinny) : 0
+  // Visibly shrink horizontally down to ~0.65x width when starving (even while typing/moving)
+  // and plump back up with spring bounce after eating!
+  const thinX = 1 - skinny * 0.35
+  const thinY = 1 + skinny * 0.03
+  const shiver = skinny > 0.55 && !pose.feed && (time % 2.8) < 0.45
+    ? Math.sin(time * 42) * 1.4 * skinny
+    : 0
+  const moodFilter = skinny > 0.04
+    ? `saturate(${(1 - skinny * 0.42).toFixed(2)}) brightness(${(1 - skinny * 0.05).toFixed(2)})`
+    : 'none'
 
   const scale = lower ? 0.82 : 0.87
-  const anchorX = 186 + anim.shiftX
-  const anchorY = (overhead ? (lower ? 196 : 205) : (lower ? 206 : 219)) + anim.shiftY
+  const anchorX = 186 + anim.shiftX + shiver
+  const anchorY = (overhead ? (lower ? 202 : 205) : (lower ? 212 : 219)) + anim.shiftY + skinny * 4
 
   // Layer 1 (Back): Ground shadow + full sitting lower body BEHIND the keyboard & mousepad (zero clipping!)
-  shade(ctx, anchorX, lower ? 276 : (overhead ? 210 : 222), 92, 16, .34, theme.shadowRgb)
+  shade(ctx, anchorX, lower ? 276 : (overhead ? 210 : 222), 92 * thinX, 16, .34, theme.shadowRgb)
   if (lower) {
     ctx.save()
-    if (starvingFilter) ctx.filter = 'saturate(0.72) brightness(0.92)'
+    if (moodFilter !== 'none') ctx.filter = moodFilter
     ctx.translate(anchorX, anchorY)
     ctx.rotate(anim.tilt)
-    ctx.scale(scale * anim.squashX, scale * anim.squashY)
+    ctx.scale(scale * anim.squashX * thinX, scale * anim.squashY * thinY)
     ctx.drawImage(lower, -180, -252, 360, 360)
     ctx.restore()
   }
@@ -800,10 +824,10 @@ export function drawSpritePet(
 
   // Layer 3 (Front): Upper body & animated paws resting naturally ON TOP of keyboard & mouse
   ctx.save()
-  if (starvingFilter) ctx.filter = 'saturate(0.72) brightness(0.92)'
+  if (moodFilter !== 'none') ctx.filter = moodFilter
   ctx.translate(anchorX, anchorY)
   ctx.rotate(anim.tilt)
-  ctx.scale(scale * anim.squashX, scale * anim.squashY)
+  ctx.scale(scale * anim.squashX * thinX, scale * anim.squashY * thinY)
   ctx.drawImage(sprite, -180, -252, 360, 300)
   ctx.restore()
 

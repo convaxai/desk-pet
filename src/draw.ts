@@ -305,9 +305,18 @@ export function drawPet(ctx: CanvasRenderingContext2D, skin: Skin, pose: Pose) {
   ctx.lineJoin = 'round'
   ellipse(ctx, 180, 279, pose.full ? 161 : 143, 15, '#21183350')
   const lift = Math.sin(pose.time * 2.8) * 2 - pose.energy * 3 - pose.petting * 2
+  const skinny = !pose.covered ? Math.max(0, pose.ember?.skinny ?? 0) : 0
+  ctx.save()
+  if (skinny > 0.04) {
+    ctx.filter = `saturate(${(1 - skinny * 0.42).toFixed(2)}) brightness(${(1 - skinny * 0.05).toFixed(2)})`
+    ctx.translate(180, 220)
+    ctx.scale(1 - skinny * 0.35, 1 + skinny * 0.03)
+    ctx.translate(-180, -220)
+  }
   drawTail(ctx, skin, Math.sin(pose.time * (2.3 + pose.energy)) * (0.07 + pose.energy * 0.06))
   drawBody(ctx, skin, lift)
   drawFace(ctx, skin, pose, lift)
+  ctx.restore()
   drawKeyboard(ctx, pose.full, pose.overhead, p, pose.beat, pose.hit, pose.letter)
   const mouse = drawMouse(ctx, p, pose)
   for (const side of [-1, 1]) {

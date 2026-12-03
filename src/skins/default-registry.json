@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "repo": "convaxai/desk-pet",
   "tag": "skins-v1",
-  "generatedAt": "2026-12-03T09:58:06.605Z",
+  "generatedAt": "2026-12-03T11:21:34.149Z",
   "categories": [
     {
       "id": "nailong",
@@ -30,7 +30,7 @@
       "categoryName": "奶龙家族",
       "order": 1,
       "renderer": "sprite",
-      "version": "2c56b6e61b",
+      "version": "3bc6d83127",
       "frames": [
         "cover",
         "happy",
@@ -42,8 +42,8 @@
       ],
       "asset": "skin-nailong.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-nailong.tar.gz",
-      "size": 2132979,
-      "sha256": "46ea954c9ab58ecbbae9ad97f374db43709a7009c6cede4d4b53e139681afb83",
+      "size": 2140254,
+      "sha256": "f653ee7f87684226d88c06fec33ff1f2f7eeec502276e0f4ac1b96f2bbd0c0f3",
       "theme": {
         "shadowRgb": "42,28,12",
         "boardSide": "#3b2e22",
@@ -133,7 +133,7 @@
       "categoryName": "奶龙家族",
       "order": 2,
       "renderer": "sprite",
-      "version": "d7dd483d08",
+      "version": "977aa54cea",
       "frames": [
         "cover",
         "happy",
@@ -145,8 +145,8 @@
       ],
       "asset": "skin-naiwa.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naiwa.tar.gz",
-      "size": 2494198,
-      "sha256": "d9c0a20aa405ff4a2b21dd3b039296d415cdfaf55ce08a133aacc83bfb934269",
+      "size": 2503460,
+      "sha256": "2b72a5ee39b549b7c0a4dfb6b2ea6d02b3ccc5b23cc6b496f66075bd0857ebef",
       "theme": {
         "shadowRgb": "28,42,24",
         "boardSide": "#2c3d2d",
@@ -236,7 +236,7 @@
       "categoryName": "奶龙家族",
       "order": 3,
       "renderer": "sprite",
-      "version": "ccd6c8ac15",
+      "version": "b8574c48c8",
       "frames": [
         "cover",
         "happy",
@@ -248,8 +248,8 @@
       ],
       "asset": "skin-naidan.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naidan.tar.gz",
-      "size": 2414205,
-      "sha256": "3975bf38a39a68c6bd027d766a9c64606e8d21e8878833437da3c443b7ae3565",
+      "size": 2415219,
+      "sha256": "ef3c2ee86f24a4cf509bac2003b28c3120022085e15968d81d7662d7251cad71",
       "theme": {
         "shadowRgb": "48,34,14",
         "boardSide": "#4a3824",
@@ -339,7 +339,7 @@
       "categoryName": "奶龙家族",
       "order": 4,
       "renderer": "sprite",
-      "version": "62243aa804",
+      "version": "06dd40fc04",
       "frames": [
         "cover",
         "happy",
@@ -351,8 +351,8 @@
       ],
       "asset": "skin-naishu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naishu.tar.gz",
-      "size": 2321826,
-      "sha256": "a3bf22e0c16be255eeacf0cdc6667099fdb625da1695199bd4f62839cf06d6f8",
+      "size": 2323486,
+      "sha256": "890eb76d0dc0fe0c404bd3a7d5a1194f3e3af7607c91ee03d7f12431f6b8a42f",
       "theme": {
         "shadowRgb": "44,30,18",
         "boardSide": "#3d2e28",
@@ -442,7 +442,7 @@
       "categoryName": "奶龙家族",
       "order": 5,
       "renderer": "sprite",
-      "version": "591e722f9e",
+      "version": "c6ef83a9cc",
       "frames": [
         "cover",
         "happy",
@@ -453,8 +453,8 @@
       ],
       "asset": "skin-daxiao.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-daxiao.tar.gz",
-      "size": 1683650,
-      "sha256": "48159ce09bd0470a2bbd200a51dd27d2a7e422d6461a29fbe43f402a8ffad101",
+      "size": 1690716,
+      "sha256": "009746c1283b75ff8ef92952ff66f1d29e42903b6acb6452cc08c5d2e7f65747",
       "theme": {
         "shadowRgb": "24,26,44",
         "boardSide": "#252940",
@@ -544,7 +544,7 @@
       "categoryName": "奶龙家族",
       "order": 6,
       "renderer": "sprite",
-      "version": "47912bf938",
+      "version": "6484c9494b",
       "frames": [
         "cover",
         "happy",
@@ -555,8 +555,8 @@
       ],
       "asset": "skin-nainiu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-nainiu.tar.gz",
-      "size": 1919382,
-      "sha256": "80ee1543b91ecee917c1c2f408d527cd82cc6a33ca71b5f54202db57ef7be843",
+      "size": 1942428,
+      "sha256": "dfb7004563f3df21d8d2598b72246c763914d210475df2561e14c0a5152260f5",
       "theme": {
         "shadowRgb": "44,30,18",
         "boardSide": "#3d2c20",
@@ -646,7 +646,7 @@
       "categoryName": "奶龙家族",
       "order": 7,
       "renderer": "sprite",
-      "version": "03ca16efb4",
+      "version": "082ea340d8",
       "frames": [
         "cover",
         "happy",
@@ -657,8 +657,8 @@
       ],
       "asset": "skin-naigou.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naigou.tar.gz",
-      "size": 2280294,
-      "sha256": "d984e013719abfc3ed8084c5c67322b503884e3785b724f460b59464665566ca",
+      "size": 2349122,
+      "sha256": "d698818b96fe39d731a4f5d0aa128eaa18b1aeca632a6255e484cbf04d7d13d8",
       "theme": {
         "shadowRgb": "48,32,16",
         "boardSide": "#453122",
@@ -748,7 +748,7 @@
       "categoryName": "奶龙家族",
       "order": 8,
       "renderer": "sprite",
-      "version": "44a88f17ea",
+      "version": "b98881450d",
       "frames": [
         "cover",
         "happy",
@@ -759,8 +759,8 @@
       ],
       "asset": "skin-naimao.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naimao.tar.gz",
-      "size": 2033777,
-      "sha256": "bce0a55968a8bee396e6bd0cb94dbdce9cfae7eb9555091a951cb98f3eca393e",
+      "size": 2041509,
+      "sha256": "9bf93e113a497c78c4095ee228f377e26aedf07f6d4943c07dc78c846d0b348d",
       "theme": {
         "shadowRgb": "46,30,18",
         "boardSide": "#3d2c22",
@@ -850,7 +850,7 @@
       "categoryName": "奶龙家族",
       "order": 9,
       "renderer": "sprite",
-      "version": "4fe7307dc8",
+      "version": "24c2103912",
       "frames": [
         "cover",
         "happy",
@@ -861,8 +861,8 @@
       ],
       "asset": "skin-naizhu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naizhu.tar.gz",
-      "size": 1788455,
-      "sha256": "7888df5d386052819b3001d25806544d69e502f3f1741fec9142dc75e7f552ee",
+      "size": 1796105,
+      "sha256": "43e627568b43239b5cec4c3c1366f9f4447d3c29f0f546c874ad7cd6dca32211",
       "theme": {
         "shadowRgb": "52,28,32",
         "boardSide": "#472c32",
@@ -953,7 +953,7 @@
       "categoryName": "奶龙家族",
       "order": 10,
       "renderer": "sprite",
-      "version": "9bcdffa897",
+      "version": "bab55a769e",
       "frames": [
         "happy",
         "idle",
@@ -963,8 +963,8 @@
       ],
       "asset": "skin-naiji.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naiji.tar.gz",
-      "size": 1234133,
-      "sha256": "87fc26f457a1f281800b2b3c7fd7c50cc79145324b1ef89ac0b245e60bec1efe",
+      "size": 1242490,
+      "sha256": "83b11827215e17bce60da46b2a7d10ae2c157a70b0dbdf960fa4253d12d671be",
       "theme": {
         "shadowRgb": "52,26,18",
         "boardSide": "#452922",
@@ -1054,7 +1054,7 @@
       "categoryName": "奶龙家族",
       "order": 11,
       "renderer": "sprite",
-      "version": "1ed6915b29",
+      "version": "81e29cc4ac",
       "frames": [
         "happy",
         "idle",
@@ -1062,8 +1062,8 @@
       ],
       "asset": "skin-naihou.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naihou.tar.gz",
-      "size": 1022315,
-      "sha256": "f1b5d6dc8e405f40808a7df40fc1e7511ba25127aefc1ea3cac700bbb680e188",
+      "size": 974129,
+      "sha256": "6d72fd8f9774fc15b876205679e121b4a36f6f69ed44d1867c2968e66dac1a6a",
       "theme": {
         "shadowRgb": "48,32,14",
         "boardSide": "#422e1c",
@@ -1153,15 +1153,15 @@
       "categoryName": "奶龙家族",
       "order": 12,
       "renderer": "sprite",
-      "version": "25a116675a",
+      "version": "0123fe32e0",
       "frames": [
         "idle",
         "lower"
       ],
       "asset": "skin-naiqie.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naiqie.tar.gz",
-      "size": 478843,
-      "sha256": "3f356d7d479a9f40581a391ee4461f68938205d3afe0a5daf3fee9b0c4365cc7",
+      "size": 487213,
+      "sha256": "88e1bea997869a2d8960da08898c572636431ecce1dbe89196bb4c19fda49ca3",
       "theme": {
         "shadowRgb": "20,36,48",
         "boardSide": "#1e3242",
@@ -1251,15 +1251,15 @@
       "categoryName": "奶龙家族",
       "order": 13,
       "renderer": "sprite",
-      "version": "c3757ea826",
+      "version": "9f284c9ecf",
       "frames": [
         "idle",
         "lower"
       ],
       "asset": "skin-naiyu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naiyu.tar.gz",
-      "size": 417504,
-      "sha256": "70460e0557fd198987e065881fd9b68729396689b633ba55491d5905b0ba7bb1",
+      "size": 425685,
+      "sha256": "b8c3ea02f63196f41c58eb4b189a93d7aea03875b4ef1e542d79fc82dafeff95",
       "theme": {
         "shadowRgb": "16,42,46",
         "boardSide": "#1a3b40",
@@ -1349,7 +1349,7 @@
       "categoryName": "奶龙家族",
       "order": 14,
       "renderer": "sprite",
-      "version": "fbf91da1cc",
+      "version": "ba411c1336",
       "frames": [
         "cover",
         "happy",
@@ -1360,8 +1360,8 @@
       ],
       "asset": "skin-naidoufu.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-naidoufu.tar.gz",
-      "size": 2140949,
-      "sha256": "b407323d0e5d66d73095118853ad75d9dfd28162c7e1321a6f40067f9f24e1a6",
+      "size": 2188723,
+      "sha256": "26e2c92403f20ca4940ead33e8c75437556e250a4a8196ae9a43a4f072208830",
       "theme": {
         "shadowRgb": "46,38,18",
         "boardSide": "#4a402a",
@@ -1451,7 +1451,7 @@
       "categoryName": "奶龙家族",
       "order": 15,
       "renderer": "sprite",
-      "version": "6a57564e20",
+      "version": "8fd9da084b",
       "frames": [
         "cover",
         "happy",
@@ -1462,8 +1462,8 @@
       ],
       "asset": "skin-nainong.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-nainong.tar.gz",
-      "size": 2199489,
-      "sha256": "be8ce8891e6ba50533fe565c5892eb8def51a90d420a0970b3fdc61c97eb7006",
+      "size": 2206904,
+      "sha256": "24b034a343329e55b84ef08e4370132ab7f5284179a2626d1347732283f44d91",
       "theme": {
         "shadowRgb": "34,42,18",
         "boardSide": "#323d22",
@@ -1553,7 +1553,7 @@
       "categoryName": "奶龙家族",
       "order": 16,
       "renderer": "sprite",
-      "version": "7f92208ede",
+      "version": "5fa9b593d4",
       "frames": [
         "cover",
         "happy",
@@ -1565,8 +1565,8 @@
       ],
       "asset": "skin-nailongWorker.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-nailongWorker.tar.gz",
-      "size": 2201748,
-      "sha256": "bcae696f7dcb6478143e257200f11ed1580ff89498ea2c01df8b5224a489860d",
+      "size": 2209513,
+      "sha256": "70814e3bdf81fbf3f48d05cb774e197d87fc63f38072325336f676b30cd925db",
       "theme": {
         "shadowRgb": "24,28,36",
         "boardSide": "#2b303a",
@@ -1656,7 +1656,7 @@
       "categoryName": "奶龙家族",
       "order": 17,
       "renderer": "sprite",
-      "version": "d3084c44e8",
+      "version": "22ac3124ff",
       "frames": [
         "cover",
         "happy",
@@ -1668,8 +1668,8 @@
       ],
       "asset": "skin-nailongSmug.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-nailongSmug.tar.gz",
-      "size": 2169103,
-      "sha256": "495e670f3be38fbb12897f2752ed8e62aaff534c79705ef906d816b534ba8fa1",
+      "size": 2176604,
+      "sha256": "74a1b9f485c0272b5896479114d43aed72854c0477f93efa1b5141fa437f42cc",
       "theme": {
         "shadowRgb": "22,16,32",
         "boardSide": "#1c1824",
@@ -1759,7 +1759,7 @@
       "categoryName": "奶龙家族",
       "order": 18,
       "renderer": "sprite",
-      "version": "72d130b197",
+      "version": "efda6bf500",
       "frames": [
         "cover",
         "happy",
@@ -1771,8 +1771,8 @@
       ],
       "asset": "skin-nailongCool.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-nailongCool.tar.gz",
-      "size": 2620944,
-      "sha256": "2ff72713a0a2168cdbfdb5b35c4c5b9b60a39da05c3a2be46845cadda57dca20",
+      "size": 2628893,
+      "sha256": "f3db66d8b6d968474344eac4535fb801cf3ce5850ae0c84dd25ffdb7f12c7892",
       "theme": {
         "shadowRgb": "12,18,24",
         "boardSide": "#141920",
@@ -1862,7 +1862,7 @@
       "categoryName": "奶龙家族",
       "order": 19,
       "renderer": "sprite",
-      "version": "9ddd5b73a9",
+      "version": "419d368729",
       "frames": [
         "cover",
         "happy",
@@ -1874,8 +1874,8 @@
       ],
       "asset": "skin-baobaolong.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-baobaolong.tar.gz",
-      "size": 2226732,
-      "sha256": "b745d9af5cc6561f82c39e3aa8d54aa8f1e672936afbbfb6123d8d2b13396324",
+      "size": 2234291,
+      "sha256": "85df6574514044f39251fa23fa1c87f8a7375e1c296ee44d59394c477ae1902a",
       "theme": {
         "shadowRgb": "18,32,54",
         "boardSide": "#1e324a",
@@ -1965,7 +1965,7 @@
       "categoryName": "黄色宇宙",
       "order": 1,
       "renderer": "sprite",
-      "version": "f97950a335",
+      "version": "9ff2779742",
       "frames": [
         "cover",
         "happy",
@@ -1976,8 +1976,8 @@
       ],
       "asset": "skin-meituan.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-meituan.tar.gz",
-      "size": 1306502,
-      "sha256": "b5b5be7e370c4b49c1d0a88bd82ddc7120cdae93cbea802af6ed480244f9e238",
+      "size": 1359799,
+      "sha256": "b6856fa508daeda9af3ce86ba5ea55170bb3533f532ba886ee564d0c851aa57b",
       "theme": {
         "shadowRgb": "24,22,10",
         "boardSide": "#1c1912",
@@ -2067,7 +2067,7 @@
       "categoryName": "黄色宇宙",
       "order": 2,
       "renderer": "sprite",
-      "version": "a7d440fdc0",
+      "version": "411d1f7853",
       "frames": [
         "cover",
         "happy",
@@ -2078,8 +2078,8 @@
       ],
       "asset": "skin-niulai.tar.gz",
       "downloadUrl": "https://github.com/convaxai/desk-pet/releases/download/skins-v1/skin-niulai.tar.gz",
-      "size": 1649563,
-      "sha256": "3fb81077f4c50038a48e83632f3238a7f1a09dd72f28183d48183166de8765a6",
+      "size": 1656665,
+      "sha256": "6ada830b36cadc2f287a961cfc3d35a24de881f53f90bd49531e83818af338c0",
       "theme": {
         "shadowRgb": "38,28,16",
         "boardSide": "#362a1f",
