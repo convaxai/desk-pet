@@ -33,6 +33,12 @@ Every Desk Pet sprite character MUST have **all 9 consistent frames** on a flat 
 | 8 | `thin.png` | `864×864` (1:1) | **Real re-drawn skinny/starving full-body version** — gaunt sunken cheeks, slim limbs, deflated belly, watery pleading eyes (NEVER fake horizontal scaling!) |
 | 9 | `fat.png` | `864×864` (1:1) | **Real re-drawn chubby/overfed full-body version** — giant spherical round belly, extra puffy rosy cheeks, cute double chin, blissful crescent eyes |
 
+### Optional Full-Body Action Sub-Frames (`thin_*` / `fat_*`)
+To make typing and mouse-reaching animations show dedicated arm poses while skinny or fat (in addition to Desk Pet's built-in non-snapping `thin` / `fat` tap & mouse-lean animation), you can also supply `864×864` full-body variants:
+- `thin_tap_left.png`, `thin_tap_right.png`, `thin_mouse.png`, `thin_happy.png`
+- `fat_tap_left.png`, `fat_tap_right.png`, `fat_mouse.png`, `fat_happy.png`
+Pass them via `--thin-tap-left`, `--thin-tap-right`, `--thin-mouse`, `--fat-tap-left`, `--fat-tap-right`, `--fat-mouse` to `scripts/create-skin.mjs`.
+
 ### Prompt Templates
 
 1. **`idle` (Base Reference, 4:3 on `#0044FF`)**:

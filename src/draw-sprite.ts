@@ -9,7 +9,11 @@ const starterSources = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 )
 
-const DEFAULT_FRAMES = ['idle', 'lower', 'tap_left', 'tap_right', 'mouse', 'happy', 'cover', 'thin', 'fat']
+const DEFAULT_FRAMES = [
+  'idle', 'lower', 'tap_left', 'tap_right', 'mouse', 'happy', 'cover',
+  'thin', 'thin_tap_left', 'thin_tap_right', 'thin_mouse', 'thin_happy', 'thin_cover',
+  'fat', 'fat_tap_left', 'fat_tap_right', 'fat_mouse', 'fat_happy', 'fat_cover',
+]
 const sheets: Record<string, Record<string, HTMLImageElement>> = {}
 const loading: Record<string, Promise<unknown>> = {}
 
@@ -47,7 +51,12 @@ export function loadSpriteSkin(skin: Skin = FALLBACK_SKIN): Promise<unknown> {
   const key = cacheKey(skin)
   loading[key] ??= (async () => {
     const baseFrames = skin.frames?.length ? skin.frames : DEFAULT_FRAMES
-    const frameNames = Array.from(new Set([...baseFrames, 'lower', 'mouse', 'thin', 'fat']))
+    const frameNames = Array.from(new Set([
+      ...baseFrames,
+      'lower', 'mouse', 'thin', 'fat',
+      'thin_tap_left', 'thin_tap_right', 'thin_mouse', 'thin_happy', 'thin_cover',
+      'fat_tap_left', 'fat_tap_right', 'fat_mouse', 'fat_happy', 'fat_cover',
+    ]))
     const loaded: Record<string, HTMLImageElement> = {}
     await Promise.all(frameNames.map(async frame => {
       let url: string | undefined
@@ -263,7 +272,42 @@ function signals(ctx: CanvasRenderingContext2D, pose: EmberPose, theme: SpriteTh
   ctx.restore()
 }
 
-type FrameKey = 'idle' | 'tap_left' | 'tap_right' | 'happy' | 'cover' | 'mouse' | 'eat' | 'thin' | 'fat'
+type FrameKey =
+  | 'idle' | 'tap_left' | 'tap_right' | 'happy' | 'cover' | 'mouse' | 'eat'
+  | 'thin' | 'thin_tap_left' | 'thin_tap_right' | 'thin_mouse' | 'thin_happy' | 'thin_cover'
+  | 'fat' | 'fat_tap_left' | 'fat_tap_right' | 'fat_mouse' | 'fat_happy' | 'fat_cover'
+
+function isFullBodyFrame(key: FrameKey): boolean {
+  return key.startsWith('thin') || key.startsWith('fat')
+}
+
+function resolveBodyAction(
+  pose: EmberPose,
+  frames: Record<string, HTMLImageElement>,
+  action: 'idle' | 'tap_left' | 'tap_right' | 'mouse' | 'happy' | 'cover',
+): { key: FrameKey; fullBody: boolean; dedicated: boolean } {
+  if (pose.bodyShape === 'thin' && frames.thin) {
+    if (action === 'idle') return { key: 'thin', fullBody: true, dedicated: true }
+    const variant = `thin_${action}` as FrameKey
+    if (frames[variant]) return { key: variant, fullBody: true, dedicated: true }
+    if (action === 'cover' && frames.cover) return { key: 'cover', fullBody: false, dedicated: true }
+    // Never snap back to normal body weight when typing / moving mouse while skinny!
+    return { key: 'thin', fullBody: true, dedicated: false }
+  }
+  if (pose.bodyShape === 'fat' && frames.fat) {
+    if (action === 'idle') return { key: 'fat', fullBody: true, dedicated: true }
+    const variant = `fat_${action}` as FrameKey
+    if (frames[variant]) return { key: variant, fullBody: true, dedicated: true }
+    if (action === 'cover' && frames.cover) return { key: 'cover', fullBody: false, dedicated: true }
+    // Never snap back to normal body weight when typing / moving mouse while fat!
+    return { key: 'fat', fullBody: true, dedicated: false }
+  }
+  return {
+    key: (frames[action] ? action : 'idle') as FrameKey,
+    fullBody: false,
+    dedicated: Boolean(frames[action]),
+  }
+}
 
 function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElement>): {
   key: FrameKey; fullBody: boolean; squashX: number; squashY: number; shiftX: number; shiftY: number; tilt: number
@@ -271,9 +315,10 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
   const hasEatFrame = Boolean(frames.eat)
   if (pose.cover > 0.32) {
     const ease = smooth(pose.cover)
+    const pick = resolveBodyAction(pose, frames, 'cover')
     return {
-      key: 'cover',
-      fullBody: false,
+      key: pick.key,
+      fullBody: pick.fullBody,
       squashX: 1 + (1 - ease) * 0.02,
       squashY: 1 - (1 - ease) * 0.02 + pose.breathe * 0.01,
       shiftX: 0,
@@ -284,11 +329,13 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
 
   if (pose.feed) {
     const { age, stuffed } = pose.feed
+    const idlePick = resolveBodyAction(pose, frames, 'idle')
+    const happyPick = resolveBodyAction(pose, frames, 'happy')
     if (age < 0.46) {
       const p = smooth(age / 0.46)
       return {
-        key: 'idle',
-        fullBody: false,
+        key: idlePick.key,
+        fullBody: idlePick.fullBody,
         squashX: 1 - 0.02 * p,
         squashY: 1 + 0.03 * p,
         shiftX: 4 * p,
@@ -300,9 +347,12 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
       const t = age - 0.46
       const chew = Math.sin(t * 26)
       const chewAbs = Math.abs(chew)
+      const key = hasEatFrame && pose.bodyShape === 'normal'
+        ? 'eat'
+        : chew > 0.15 ? happyPick.key : idlePick.key
       return {
-        key: hasEatFrame ? 'eat' : chew > 0.15 ? 'happy' : 'idle',
-        fullBody: false,
+        key,
+        fullBody: isFullBodyFrame(key),
         squashX: 1 + 0.058 * chewAbs,
         squashY: 1 - 0.05 * chewAbs,
         shiftX: Math.sin(t * 13) * 2.4,
@@ -314,8 +364,8 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
     if (stuffed) {
       const burp = Math.sin(Math.min(1, (age - 1.38) / 0.45) * Math.PI)
       return {
-        key: pose.bodyShape === 'fat' && frames.fat ? 'fat' : 'idle',
-        fullBody: Boolean(pose.bodyShape === 'fat' && frames.fat),
+        key: idlePick.key,
+        fullBody: idlePick.fullBody,
         squashX: 1 + 0.04 * p + 0.02 * burp,
         squashY: 1 - 0.03 * p - 0.015 * burp,
         shiftX: 0,
@@ -325,8 +375,8 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
     }
     const hop = Math.sin(Math.min(1, (age - 1.38) / 0.42) * Math.PI)
     return {
-      key: 'happy',
-      fullBody: false,
+      key: happyPick.key,
+      fullBody: happyPick.fullBody,
       squashX: 1 - 0.03 * hop + 0.025 * p,
       squashY: 1 + 0.045 * hop - 0.015 * p,
       shiftX: 0,
@@ -335,16 +385,17 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
     }
   }
 
-  // Only show the happy smile sprite on an explicit head pat (never on idle blink or drowsy nod).
+  // Only show happy smile on an explicit head pat (never on idle blink or drowsy nod).
   if (pose.pat > 0.22) {
     const bounce = smooth(pose.pat)
+    const pick = resolveBodyAction(pose, frames, 'happy')
     return {
-      key: 'happy',
-      fullBody: false,
-      squashX: 1 + bounce * 0.032,
-      squashY: 1 - bounce * 0.02 + pose.breathe * 0.01,
+      key: pick.key,
+      fullBody: pick.fullBody,
+      squashX: 1 + bounce * 0.035,
+      squashY: 1 - bounce * 0.022 + pose.breathe * 0.01,
       shiftX: pose.headX * 0.35,
-      shiftY: -bounce * 3.2,
+      shiftY: -bounce * 4.2,
       tilt: pose.headTilt * 0.45,
     }
   }
@@ -359,45 +410,52 @@ function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElemen
     const useLeft = leftActive && (!rightActive || leftAge <= rightAge)
     const age = useLeft ? leftAge : rightAge
     const curve = strikeCurve(age)
+    const tapPick = resolveBodyAction(pose, frames, useLeft ? 'tap_left' : 'tap_right')
+    const idlePick = resolveBodyAction(pose, frames, 'idle')
     if (age < 0.155) {
+      // Extra lively alternating drum bounce when using full-body thin/fat base frame without dedicated arm-lift frame
+      const amp = tapPick.dedicated ? 1 : 1.75
       return {
-        key: useLeft ? 'tap_left' : 'tap_right',
-        fullBody: false,
-        squashX: 0.985,
-        squashY: 1.028,
-        shiftX: useLeft ? -3.4 : 3.4,
-        shiftY: -2.6 * Math.sin(Math.PI * age / 0.155),
-        tilt: useLeft ? -0.036 : 0.036,
+        key: tapPick.key,
+        fullBody: tapPick.fullBody,
+        squashX: 1 - 0.018 * amp,
+        squashY: 1 + 0.028 * amp,
+        shiftX: (useLeft ? -3.4 : 3.4) * amp,
+        shiftY: -2.8 * amp * Math.sin(Math.PI * age / 0.155),
+        tilt: (useLeft ? -0.038 : 0.038) * amp,
       }
     }
     const press = curve.pressure
     return {
-      key: 'idle',
-      fullBody: false,
-      squashX: 1 + press * 0.032,
-      squashY: 1 - press * 0.036,
-      shiftX: useLeft ? -1.8 * press : 1.8 * press,
-      shiftY: 2.6 * press,
-      tilt: useLeft ? -0.022 * press : 0.022 * press,
+      key: idlePick.key,
+      fullBody: idlePick.fullBody,
+      squashX: 1 + press * 0.035,
+      squashY: 1 - press * 0.04,
+      shiftX: useLeft ? -2.2 * press : 2.2 * press,
+      shiftY: 3.0 * press,
+      tilt: useLeft ? -0.026 * press : 0.026 * press,
     }
   }
 
-  // Unified mouse-arm reach & smooth left body glide across all skins.
+  // Unified mouse-arm reach & smooth left body glide across all skins and all body shapes!
   if (pose.reaches > 0.01) {
     const r = smooth(pose.reaches)
     const press = pose.click
+    const mousePick = resolveBodyAction(pose, frames, 'mouse')
+    const idlePick = resolveBodyAction(pose, frames, 'idle')
+    const activePick = r > 0.18 ? mousePick : idlePick
     return {
-      key: r > 0.18 && frames.mouse ? 'mouse' : 'idle',
-      fullBody: false,
-      squashX: 1 + press * 0.028 - pose.breathe * 0.006,
-      squashY: 1 - press * 0.032 + pose.breathe * 0.01,
+      key: activePick.key,
+      fullBody: activePick.fullBody,
+      squashX: 1 + press * 0.03 - pose.breathe * 0.006,
+      squashY: 1 - press * 0.035 + pose.breathe * 0.01,
       shiftX: -24 * r + pose.mouse[0] * 12 * r,
       shiftY: 6.5 * r + pose.mouse[1] * 5 * r + press * 3.0 - pose.breathe * 0.7 * (1 - r),
-      tilt: (-0.065 + pose.mouse[0] * 0.045) * r,
+      tilt: (-0.07 + pose.mouse[0] * 0.045) * r,
     }
   }
 
-  // Real re-drawn skinny artwork when hungry/starving (zero fake scaleX squeezing!).
+  // Real re-drawn skinny artwork when hungry/starving.
   if (pose.bodyShape === 'thin' && frames.thin) {
     const sigh = pose.breathe
     return {
@@ -810,9 +868,14 @@ export function drawSpritePet(
   // Layer 3 (Front): Upper body & animated paws resting naturally ON TOP of keyboard & mouse
   ctx.save()
   if (anim.fullBody) {
-    // Keep upper body & front paws cleanly above keyboard front while lower legs stay behind keyboard!
+    // Keep upper body & front paws cleanly above keyboard front (and allow mouse paw to reach mouse pad)
+    // while lower belly & sitting legs stay cleanly behind keyboard & mousepad!
+    const cutY = overhead ? 210 : 222
     ctx.beginPath()
-    ctx.rect(0, 0, 360, overhead ? 208 : 218)
+    ctx.rect(0, 0, 360, cutY)
+    if (pose.reaches > 0.12) {
+      ctx.rect(0, cutY, 102, 42)
+    }
     ctx.clip()
     ctx.translate(anchorX, anchorY)
     ctx.rotate(anim.tilt)

@@ -51,7 +51,15 @@ const frameInputs = {
   happy: flag('happy'),
   cover: flag('cover'),
   thin: flag('thin'),
+  thin_tap_left: flag('thin-tap-left'),
+  thin_tap_right: flag('thin-tap-right'),
+  thin_mouse: flag('thin-mouse'),
+  thin_happy: flag('thin-happy'),
   fat: flag('fat'),
+  fat_tap_left: flag('fat-tap-left'),
+  fat_tap_right: flag('fat-tap-right'),
+  fat_mouse: flag('fat-mouse'),
+  fat_happy: flag('fat-happy'),
 }
 
 if (!id || !name || !frameInputs.idle) {
@@ -297,7 +305,10 @@ if "lower" in entries:
     lower_img.save(out_dir / "lower.png", optimize=True)
     print("Saved aligned lower.png (864x864)")
 
-for frame in ("thin", "fat"):
+for frame in (
+    "thin", "thin_tap_left", "thin_tap_right", "thin_mouse", "thin_happy",
+    "fat", "fat_tap_left", "fat_tap_right", "fat_mouse", "fat_happy",
+):
     if frame not in entries:
         continue
     full_img = to_rgba(entries[frame]).resize((864, 864), Image.Resampling.LANCZOS)
