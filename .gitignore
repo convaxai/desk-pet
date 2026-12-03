@@ -6,3 +6,7 @@
 /src-tauri/gen/
 .DS_Store
 /src-tauri/.xwin/
+
+# Python
+__pycache__/
+*.pyc
