@@ -2,8 +2,8 @@ use crate::prefs::Position;
 use block2::RcBlock;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{
-    NSEvent, NSScreen, NSWindow, NSWindowCollectionBehavior as Behavior, NSWorkspace,
-    NSWorkspaceDidWakeNotification, NSWorkspaceWillSleepNotification,
+    NSApplication, NSEvent, NSScreen, NSWindow, NSWindowCollectionBehavior as Behavior,
+    NSWorkspace, NSWorkspaceDidWakeNotification, NSWorkspaceWillSleepNotification,
 };
 use objc2_foundation::{NSNotification, NSOperationQueue, NSString, NSURL};
 use std::ptr::NonNull;
@@ -43,6 +43,19 @@ pub fn cursor_inside(window: &WebviewWindow) -> bool {
 
 pub fn order_front(window: &WebviewWindow) {
     with_window(window, NSWindow::orderFrontRegardless);
+}
+
+pub fn activate_window(window: &WebviewWindow) {
+    let _ = window.show();
+    let _ = window.unminimize();
+    with_window(window, |native| {
+        if let Some(main) = MainThreadMarker::new() {
+            #[allow(deprecated)]
+            NSApplication::sharedApplication(main).activateIgnoringOtherApps(true);
+        }
+        native.makeKeyAndOrderFront(None);
+    });
+    let _ = window.set_focus();
 }
 
 pub fn position(window: &WebviewWindow) -> Option<Position> {

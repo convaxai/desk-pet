@@ -14,6 +14,7 @@ const hungerFill = document.querySelector<HTMLDivElement>('#hunger-fill')
 const hungerText = document.querySelector<HTMLSpanElement>('#hunger-text')
 const tokenCount = document.querySelector<HTMLSpanElement>('#token-count')
 const comboTag = document.querySelector<HTMLSpanElement>('#combo-tag')
+const btnAuth = document.querySelector<HTMLButtonElement>('#btn-auth')
 const btnShop = document.querySelector<HTMLButtonElement>('#btn-shop')
 
 const emberMotion = new EmberMotion()
@@ -103,6 +104,11 @@ function updateHotbarUi(next: Snapshot) {
     hotbarSlotsEl.style.display = visibleCount > 0 ? 'flex' : 'none'
   }
 
+  if (btnAuth) {
+    const needsAuth = next.mode === 'needsPermission' || next.mode === 'unavailable'
+    btnAuth.classList.toggle('visible', needsAuth)
+  }
+
   if (!next.interactive || next.mode === 'paused' || isCovered(next.mode)) {
     document.body.classList.remove('dock-open')
   }
@@ -127,6 +133,10 @@ function triggerFeed(foodId: string) {
 if (sideDock) {
   sideDock.addEventListener('pointerdown', e => e.stopPropagation())
 }
+btnAuth?.addEventListener('click', e => {
+  e.stopPropagation()
+  void invoke('open_input_settings').catch(() => {})
+})
 btnShop?.addEventListener('click', e => {
   e.stopPropagation()
   openShop('shop')

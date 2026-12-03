@@ -154,8 +154,7 @@ impl Pet {
     }
 
     fn open_shop(&self, tab: &str) {
-        let _ = self.shop.show();
-        let _ = self.shop.set_focus();
+        platform::activate_window(&self.shop);
         let _ = self
             .window
             .emit_to(EventTarget::webview_window("shop"), "shop:tab", tab);
@@ -593,7 +592,7 @@ impl Pet {
     fn set_demo(&mut self, open: bool) {
         if open {
             self.demo_open = self.demo.show().is_ok();
-            let _ = self.demo.set_focus();
+            platform::activate_window(&self.demo);
         } else {
             self.demo_open = false;
             let _ = self.demo.hide();
@@ -904,6 +903,12 @@ fn open_shop(service: tauri::State<'_, Service>, tab: Option<String>) {
 }
 
 #[tauri::command]
+fn open_input_settings() {
+    platform::request_permission();
+    platform::open_input_settings();
+}
+
+#[tauri::command]
 fn feed_pet(service: tauri::State<'_, Service>, food_id: String) -> Result<Snapshot, String> {
     service.0.lock().unwrap().feed(&food_id)
 }
@@ -1032,6 +1037,7 @@ fn main() {
             practice_allowed,
             move_pet,
             open_shop,
+            open_input_settings,
             feed_pet,
             buy_food,
             set_hotbar_slot,

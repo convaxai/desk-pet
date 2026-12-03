@@ -216,6 +216,33 @@
     .shop-btn:active {
       transform: scale(0.94);
     }
+    .auth-btn {
+      display: none;
+      width: 44px;
+      max-width: 100%;
+      padding: 5px 0;
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 10px;
+      background: rgba(249, 115, 22, 0.22);
+      color: #fed7aa;
+      font-size: 10.5px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 110ms ease, background-color 110ms ease;
+    }
+    .auth-btn.visible {
+      display: flex;
+    }
+    .auth-btn:hover {
+      transform: scale(1.06);
+      background: rgba(249, 115, 22, 0.36);
+    }
+    .auth-btn:active {
+      transform: scale(0.94);
+    }
   </style>
 </head>
 <body>
@@ -233,6 +260,7 @@
         <span class="combo-tag" id="combo-tag">×2</span>
       </div>
       <div class="slots" id="hotbar-slots"></div>
+      <button class="auth-btn" id="btn-auth" title="开启系统「输入监控」授权，以响应敲键盘与鼠标互动">🔑授权</button>
       <button class="shop-btn" id="btn-shop" title="打开商店、背包与装扮">🛒商店</button>
     </div>
   </div>

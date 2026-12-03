@@ -9,6 +9,10 @@ pub fn cursor_inside(_: &WebviewWindow) -> bool {
 pub fn order_front(window: &WebviewWindow) {
     let _ = window.show();
 }
+pub fn activate_window(window: &WebviewWindow) {
+    let _ = window.show();
+    let _ = window.set_focus();
+}
 pub fn position(window: &WebviewWindow) -> Option<Position> {
     let point = window.outer_position().ok()?;
     Some(Position {

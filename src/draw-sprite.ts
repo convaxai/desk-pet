@@ -332,15 +332,16 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     }
   }
 
-  const isHappy = pose.headY < -2.4 || pose.lid > 0.72
+  // Only show the happy smile sprite on an explicit head pat (never on idle blink or drowsy nod).
+  const isHappy = pose.pat > 0.22
   if (isHappy) {
-    const bounce = Math.min(1, Math.max(0, -pose.headY / 9.5))
+    const bounce = smooth(pose.pat)
     return {
       key: 'happy',
-      squashX: 1 + bounce * 0.035,
+      squashX: 1 + bounce * 0.032,
       squashY: 1 - bounce * 0.02 + pose.breathe * 0.01,
       shiftX: pose.headX * 0.35,
-      shiftY: -bounce * 3.5,
+      shiftY: -bounce * 3.2,
       tilt: pose.headTilt * 0.45,
     }
   }

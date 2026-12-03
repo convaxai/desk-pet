@@ -60,6 +60,7 @@ export interface EmberPose {
   headTilt: number
   tail: number
   lid: number
+  pat: number
   cover: number
   reaches: number
   mouse: Point
@@ -250,7 +251,7 @@ export class EmberMotion {
       if (now - this.nextBlink > .19) this.nextBlink = now + 2.6 + Math.random() * 3.8
     }
     const sincePat = now - this.touched
-    const pat = sincePat < .38 ? smooth(sincePat / .26) : 1 - smooth((sincePat - .38) / .56)
+    const pat = sincePat < .72 ? smooth(sincePat / .22) : 1 - smooth((sincePat - .72) / .45)
     const worldIdle = now - this.lastAction
     const sleepy = worldIdle > 8.6 ? Math.exp(-Math.pow((worldIdle % 15 - 11.2) / 1.25, 2)) : 0
     const nod = this.head.step(pat * .95 + sleepy * .47 + .22 * pressure, dt, 13)
@@ -275,6 +276,7 @@ export class EmberMotion {
       headY: -nod * 9.5, headTilt: nod * (-.12 + this.touchBias * .074),
       tail: following + Math.max(0, 1 - (now - this.sparkAt) / 1.15) * Math.sin(now * 24) * .17,
       lid: Math.max(blink, sleepy * .72, pat, this.covered ? 1 : cover),
+      pat,
       cover, reaches: reach * (1 - .66 * mouseHandTravel), mouse, eyes: gaze,
       click: Math.max(0, 1 - (now - this.clicked) / .24),
       beat: pressure, strikes, bubble: bubbles ? Math.max(0, 1 - (now - this.bubbleAt) / .65) : 0,
@@ -296,7 +298,7 @@ export function practiceEmber(full: boolean, overhead: boolean, letter: string |
   if (key) strikes[Number(key.center[0] >= scene.split)] = { hit: key.id, age, pressure }
   return {
     breathe: 0, headX: 0, headY: key ? pressure * 2.4 : 0,
-    headTilt: 0, tail: 0, lid: Number(covered), cover: Number(covered), reaches: 0,
+    headTilt: 0, tail: 0, lid: Number(covered), pat: 0, cover: Number(covered), reaches: 0,
     mouse: [0, 0], eyes: [0, 0], click: 0, beat: pressure, strikes, bubble: 0, spark: Infinity,
     keyBubbles: [],
     feed: null,
