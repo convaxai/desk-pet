@@ -19,7 +19,7 @@ ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 libc = "0.2"
-objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["NSWindow", "NSResponder", "NSView", "NSScreen", "NSWorkspace", "objc2-core-foundation"] }
+objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["NSEvent", "NSWindow", "NSResponder", "NSView", "NSScreen", "NSWorkspace", "objc2-core-foundation"] }
 block2 = "=0.6.2"
 objc2 = "=0.6.5"
 objc2-core-foundation = { version = "=0.3.2", default-features = false, features = ["CFMachPort", "CFRunLoop", "CFString"] }

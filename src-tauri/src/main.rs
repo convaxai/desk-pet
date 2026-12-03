@@ -119,6 +119,8 @@ struct Pet {
     combo: u32,
     last_beat_at: Option<Instant>,
     token_frac: f32,
+    hovered: bool,
+    hover_leave_at: Option<Instant>,
 }
 
 struct Service(Mutex<Pet>);
@@ -513,6 +515,38 @@ impl Pet {
 
         if self.mode != previous || refresh {
             self.refresh();
+        }
+
+        // Native cursor-in-window check works even when the pet window is NOT focused!
+        let can_hover = self.visible && !self.ignores_cursor && !self.prefs.covered;
+        let inside = can_hover && platform::cursor_inside(&self.window);
+        if inside {
+            self.hover_leave_at = None;
+            if !self.hovered {
+                self.hovered = true;
+                let _ = self
+                    .window
+                    .emit_to(EventTarget::webview_window("pet"), "pet:hover", true);
+            }
+        } else if self.hovered {
+            if !can_hover {
+                self.hovered = false;
+                self.hover_leave_at = None;
+                let _ = self
+                    .window
+                    .emit_to(EventTarget::webview_window("pet"), "pet:hover", false);
+            } else {
+                let deadline = *self
+                    .hover_leave_at
+                    .get_or_insert_with(|| now + Duration::from_millis(260));
+                if now >= deadline {
+                    self.hovered = false;
+                    self.hover_leave_at = None;
+                    let _ =
+                        self.window
+                            .emit_to(EventTarget::webview_window("pet"), "pet:hover", false);
+                }
+            }
         }
         if let Some(activity) = activity {
             let direction = activity
@@ -1108,6 +1142,8 @@ fn main() {
                 combo: 0,
                 last_beat_at: None,
                 token_frac: 0.0,
+                hovered: false,
+                hover_leave_at: None,
             };
             pet.layout();
             app.manage(Service(Mutex::new(pet)));

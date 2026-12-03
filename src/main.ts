@@ -7,13 +7,12 @@ import { EmberMotion } from './ember-motion'
 import { FALLBACK_SKIN, isCovered, resolveSkin, type FeedEvent, type Pulse, type Snapshot } from './model'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#pet')!
-const hotbarEl = document.querySelector<HTMLDivElement>('#hotbar')
+const sideDock = document.querySelector<HTMLDivElement>('#side-dock')
 const hungerFill = document.querySelector<HTMLDivElement>('#hunger-fill')
 const hungerText = document.querySelector<HTMLSpanElement>('#hunger-text')
 const tokenCount = document.querySelector<HTMLSpanElement>('#token-count')
 const comboTag = document.querySelector<HTMLSpanElement>('#combo-tag')
 const slotButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.slot-btn'))
-const btnBag = document.querySelector<HTMLButtonElement>('#btn-bag')
 const btnShop = document.querySelector<HTMLButtonElement>('#btn-shop')
 
 const emberMotion = new EmberMotion()
@@ -37,7 +36,6 @@ let bubbleCooldown = 0
 let petting = 0
 let side = -1
 let hit = 0
-let hoverHideTimer: number | undefined
 let press: { pointer: number; x: number; y: number; head: boolean; dragging: boolean } | undefined
 
 function resetActivity() {
@@ -47,11 +45,16 @@ function resetActivity() {
   hit = 0
 }
 
+function setDockVisible(visible: boolean) {
+  const allowed = Boolean(snapshot?.interactive && snapshot.mode !== 'paused' && !isCovered(snapshot.mode))
+  document.body.classList.toggle('dock-open', visible && allowed)
+}
+
 function updateTokenUi(tokens: number, combo: number, multiplier: number) {
   if (tokenCount) tokenCount.textContent = String(tokens)
   if (comboTag) {
     if (combo >= 10 && multiplier > 1) {
-      comboTag.textContent = `×${multiplier}`
+      comboTag.textContent = `连击 ×${multiplier}`
       comboTag.classList.add('active')
     } else {
       comboTag.classList.remove('active')
@@ -83,7 +86,7 @@ function updateHotbarUi(next: Snapshot) {
       btn.classList.add('empty')
       btn.dataset.food = ''
       btn.innerHTML = '+'
-      btn.title = '空快捷槽（点击从背包放入食物）'
+      btn.title = '空位，点击从背包放入零食'
       return
     }
     const qty = inv[food.id] ?? 0
@@ -93,38 +96,13 @@ function updateHotbarUi(next: Snapshot) {
     if (isFav) btn.classList.add('fav')
     btn.innerHTML = `${food.emoji}<span class="slot-qty">${qty}</span>`
     btn.title = qty > 0
-      ? `${food.name} (+${food.hunger} 饱食 · 剩余 ${qty})${isFav ? ' ★ 最爱' : ''}`
-      : `${food.name} 已吃完（点击去商店购买）`
+      ? `${food.name}（饱食 +${food.hunger} · 剩余 ${qty}）${isFav ? ' ★ 最爱' : ''}`
+      : `${food.name}已吃完，点击去商店购买`
   })
 
   if (!next.interactive || next.mode === 'paused' || isCovered(next.mode)) {
-    document.body.classList.remove('hover-hotbar')
+    document.body.classList.remove('dock-open')
   }
-}
-
-function showHotbar() {
-  if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
-  if (hoverHideTimer !== undefined) {
-    window.clearTimeout(hoverHideTimer)
-    hoverHideTimer = undefined
-  }
-  document.body.classList.add('hover-hotbar')
-}
-
-function hideHotbarNow() {
-  if (hoverHideTimer !== undefined) {
-    window.clearTimeout(hoverHideTimer)
-    hoverHideTimer = undefined
-  }
-  document.body.classList.remove('hover-hotbar')
-}
-
-function scheduleHideHotbar() {
-  if (hoverHideTimer !== undefined) window.clearTimeout(hoverHideTimer)
-  hoverHideTimer = window.setTimeout(() => {
-    document.body.classList.remove('hover-hotbar')
-    hoverHideTimer = undefined
-  }, 220)
 }
 
 function openShop(tab: 'bag' | 'shop' | 'wardrobe') {
@@ -143,10 +121,8 @@ function triggerFeed(foodId: string) {
     .catch(() => openShop('shop'))
 }
 
-if (hotbarEl) {
-  hotbarEl.addEventListener('pointerdown', e => e.stopPropagation())
-  hotbarEl.addEventListener('mouseenter', showHotbar)
-  hotbarEl.addEventListener('mouseleave', scheduleHideHotbar)
+if (sideDock) {
+  sideDock.addEventListener('pointerdown', e => e.stopPropagation())
 }
 for (const btn of slotButtons) {
   btn.addEventListener('click', event => {
@@ -159,14 +135,10 @@ for (const btn of slotButtons) {
     triggerFeed(fid)
   })
 }
-btnBag?.addEventListener('click', e => { e.stopPropagation(); openShop('bag') })
-btnShop?.addEventListener('click', e => { e.stopPropagation(); openShop('shop') })
-
-// Strict hover-only reveal: appears only while mouse is inside the pet window.
-document.documentElement.addEventListener('mouseenter', showHotbar)
-document.documentElement.addEventListener('mousemove', showHotbar)
-document.documentElement.addEventListener('mouseleave', scheduleHideHotbar)
-window.addEventListener('blur', hideHotbarNow)
+btnShop?.addEventListener('click', e => {
+  e.stopPropagation()
+  openShop('shop')
+})
 
 canvas.addEventListener('dblclick', event => {
   if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
@@ -351,6 +323,7 @@ canvas.addEventListener('lostpointercapture', () => {
 async function start() {
   await listen<Snapshot>('pet:state', event => apply(event.payload))
   await listen<Pulse>('pet:pulse', event => activity(event.payload))
+  await listen<boolean>('pet:hover', event => setDockVisible(event.payload))
   await listen<FeedEvent>('pet:feed', event => {
     emberMotion.feed(event.payload)
     if (snapshot) {

@@ -2,7 +2,7 @@ use crate::prefs::Position;
 use block2::RcBlock;
 use objc2::MainThreadMarker;
 use objc2_app_kit::{
-    NSScreen, NSWindow, NSWindowCollectionBehavior as Behavior, NSWorkspace,
+    NSEvent, NSScreen, NSWindow, NSWindowCollectionBehavior as Behavior, NSWorkspace,
     NSWorkspaceDidWakeNotification, NSWorkspaceWillSleepNotification,
 };
 use objc2_foundation::{NSNotification, NSOperationQueue, NSString, NSURL};
@@ -22,10 +22,23 @@ fn with_window<T>(window: &WebviewWindow, f: impl FnOnce(&NSWindow) -> T) -> Opt
 pub fn configure(window: &WebviewWindow) {
     with_window(window, |native| {
         native.setHidesOnDeactivate(false);
+        native.setAcceptsMouseMovedEvents(true);
         native.setCollectionBehavior(
             Behavior::CanJoinAllSpaces | Behavior::FullScreenAuxiliary | Behavior::IgnoresCycle,
         );
     });
+}
+
+pub fn cursor_inside(window: &WebviewWindow) -> bool {
+    with_window(window, |native| {
+        let pt = NSEvent::mouseLocation();
+        let frame = native.frame();
+        pt.x >= frame.origin.x
+            && pt.x <= frame.origin.x + frame.size.width
+            && pt.y >= frame.origin.y
+            && pt.y <= frame.origin.y + frame.size.height
+    })
+    .unwrap_or(false)
 }
 
 pub fn order_front(window: &WebviewWindow) {
@@ -47,7 +60,7 @@ pub fn layout(window: &WebviewWindow, position: Option<Position>, scale: u16) {
         let main = MainThreadMarker::new().expect("AppKit layout runs on the main thread");
         let screens = NSScreen::screens(main).to_vec();
         let mut frame = native.frame();
-        frame.size.width = 360.0 * f64::from(scale) / 100.0;
+        frame.size.width = 428.0 * f64::from(scale) / 100.0;
         frame.size.height = 300.0 * f64::from(scale) / 100.0;
         let visible = position
             .and_then(|point| {

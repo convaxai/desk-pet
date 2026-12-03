@@ -14,7 +14,7 @@
     "windows": [{
       "label": "pet",
       "title": "Desk Pet",
-      "width": 360,
+      "width": 428,
       "height": 300,
       "transparent": true,
       "backgroundColor": "#00000000",

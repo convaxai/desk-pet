@@ -22,7 +22,7 @@ pub struct OutfitCatalogItem {
     pub desc: &'static str,
 }
 
-pub const HOTBAR_SLOTS: usize = 4;
+pub const HOTBAR_SLOTS: usize = 3;
 
 pub const FOOD_CATALOG: &[FoodCatalogItem] = &[
     FoodCatalogItem {

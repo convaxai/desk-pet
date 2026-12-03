@@ -9,6 +9,21 @@ pub use privacy::{context_epoch, privacy, probe};
 
 pub fn configure(_: &WebviewWindow) {}
 
+pub fn cursor_inside(window: &WebviewWindow) -> bool {
+    use windows::Win32::{Foundation::POINT, UI::WindowsAndMessaging::GetCursorPos};
+    let mut pt = POINT::default();
+    if unsafe { GetCursorPos(&mut pt) }.is_err() {
+        return false;
+    }
+    let (Ok(pos), Ok(size)) = (window.outer_position(), window.outer_size()) else {
+        return false;
+    };
+    pt.x >= pos.x
+        && pt.x <= pos.x + size.width as i32
+        && pt.y >= pos.y
+        && pt.y <= pos.y + size.height as i32
+}
+
 pub fn order_front(window: &WebviewWindow) {
     let _ = window.show();
 }
@@ -33,7 +48,7 @@ fn distance(monitor: &Monitor, point: Position) -> f64 {
 
 pub fn layout(window: &WebviewWindow, point: Option<Position>, scale: u16) {
     let ratio = f64::from(scale) / 100.0;
-    let width = 360.0 * ratio;
+    let width = 428.0 * ratio;
     let height = 300.0 * ratio;
     let monitor = point
         .and_then(|origin| {

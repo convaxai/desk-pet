@@ -131,7 +131,7 @@ fn build_menu<R: Runtime>(
     }
 
     let skin_sep = PredefinedMenuItem::separator(app)?;
-    let sync_skins = item("skins:sync", "🔄 刷新并同步角色库 (GitHub)", true)?;
+    let sync_skins = item("skins:sync", "🔄 检查并更新角色", true)?;
     let download_all = item("skins:downloadAll", "⬇️ 下载全部远程角色", true)?;
     let open_skins = item("skins:openDir", "📂 打开本地角色目录", true)?;
     dragon_menu.append(&skin_sep)?;

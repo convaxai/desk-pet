@@ -66,7 +66,6 @@ fn default_hotbar() -> Vec<Option<String>> {
         Some("chicken".into()),
         Some("milk_tea".into()),
         Some("watermelon".into()),
-        None,
     ]
 }
 

@@ -3,6 +3,9 @@ use crate::prefs::Position;
 use tauri::{LogicalSize, PhysicalPosition, WebviewWindow};
 
 pub fn configure(_: &WebviewWindow) {}
+pub fn cursor_inside(_: &WebviewWindow) -> bool {
+    false
+}
 pub fn order_front(window: &WebviewWindow) {
     let _ = window.show();
 }
@@ -15,7 +18,7 @@ pub fn position(window: &WebviewWindow) -> Option<Position> {
 }
 pub fn layout(window: &WebviewWindow, point: Option<Position>, scale: u16) {
     let size = f64::from(scale) / 100.0;
-    let _ = window.set_size(LogicalSize::new(360.0 * size, 300.0 * size));
+    let _ = window.set_size(LogicalSize::new(428.0 * size, 300.0 * size));
     if let Some(point) = point {
         let _ = window.set_position(PhysicalPosition::new(point.x as i32, point.y as i32));
     }

@@ -62,21 +62,21 @@ function renderHotbar() {
     const fid = state!.hotbar?.[idx] ?? null
     const food = fid ? foodMap.get(fid) : undefined
     if (!food) {
-      el.innerHTML = `<span style="color:#64748b;font-size:11px">槽位 ${idx + 1}</span>`
+      el.innerHTML = `<span style="color:#64748b;font-size:11px">第 ${idx + 1} 格</span>`
       return
     }
     const qty = inv[food.id] ?? 0
-    el.innerHTML = `<span>${food.emoji}</span><span style="font-size:11px;font-weight:700">×${qty}</span>`
+    el.innerHTML = `<span style="font-size:17px">${food.emoji}</span><span style="font-size:11.5px;font-weight:700">×${qty}</span>`
     const clr = document.createElement('button')
     clr.className = 'clear'
     clr.textContent = '×'
-    clr.title = '从快捷栏移出'
+    clr.title = '移出快捷栏'
     clr.addEventListener('click', async e => {
       e.stopPropagation()
       try {
         state = await invoke<Snapshot>('set_hotbar_slot', { slot: idx, foodId: null })
         render()
-        showToast(`已清空槽位 ${idx + 1}`)
+        showToast(`已清空第 ${idx + 1} 格`)
       } catch (err) {
         showToast(String(err))
       }
@@ -110,9 +110,9 @@ function renderBag() {
             ${food.name}
             <span class="badge">库存 ${qty}</span>
             ${isFav ? '<span class="badge">★ 最爱</span>' : ''}
-            ${barIdx >= 0 ? `<span class="badge slot">快捷栏 #${barIdx + 1}</span>` : ''}
+            ${barIdx >= 0 ? `<span class="badge slot">快捷栏 第${barIdx + 1}格</span>` : ''}
           </div>
-          <div class="item-desc">饱食 +${food.hunger} · 选中上方槽位后可放入 Hover 快捷栏</div>
+          <div class="item-desc">饱食 +${food.hunger} · 选中上方格子后可放进侧边快捷栏</div>
         </div>
       </div>
       <div class="actions"></div>
@@ -135,13 +135,13 @@ function renderBag() {
 
     const pinBtn = document.createElement('button')
     pinBtn.className = 'btn'
-    pinBtn.textContent = barIdx === selectedSlot ? '已在此槽' : `放槽位 ${selectedSlot + 1}`
+    pinBtn.textContent = barIdx === selectedSlot ? `已在第 ${selectedSlot + 1} 格` : `放到第 ${selectedSlot + 1} 格`
     pinBtn.disabled = barIdx === selectedSlot
     pinBtn.addEventListener('click', async () => {
       try {
         state = await invoke<Snapshot>('set_hotbar_slot', { slot: selectedSlot, foodId: food.id })
         render()
-        showToast(`已将 ${food.name} 放入快捷栏槽位 ${selectedSlot + 1}`)
+        showToast(`已将 ${food.name} 放到侧边快捷栏第 ${selectedSlot + 1} 格`)
       } catch (err) {
         showToast(String(err))
       }
