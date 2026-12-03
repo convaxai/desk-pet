@@ -1,6 +1,7 @@
 import { blend } from './arm-rig'
 import { drawEquippedOutfits, type EquippedOutfits } from './draw-outfits'
 import { smooth, strikeCurve, type EmberPose } from './ember-motion'
+import { itemIconImage } from './item-icons'
 import { keyScene, type KeyScene, type Point } from './keyboard'
 import { FALLBACK_SKIN, type Skin, type SpriteTheme } from './model'
 
@@ -525,10 +526,15 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
       ctx.translate(fx, fy)
       ctx.rotate(spin)
       ctx.scale(scale, scale)
-      ctx.font = '26px "Apple Color Emoji", "Segoe UI Emoji", system-ui'
-      ctx.textAlign = 'center'
-      ctx.textBaseline = 'middle'
-      ctx.fillText(emoji, 0, 0)
+      const iconImg = itemIconImage(foodId)
+      if (iconImg) {
+        ctx.drawImage(iconImg, -19, -19, 38, 38)
+      } else {
+        ctx.font = '26px "Apple Color Emoji", "Segoe UI Emoji", system-ui'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.fillText(emoji, 0, 0)
+      }
       ctx.restore()
     }
 

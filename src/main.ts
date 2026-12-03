@@ -4,15 +4,16 @@ import { drawPet } from './draw'
 import { loadEmber } from './draw-ember'
 import { loadSpriteSkin } from './draw-sprite'
 import { EmberMotion } from './ember-motion'
+import { itemIconHtml } from './item-icons'
 import { FALLBACK_SKIN, isCovered, resolveSkin, type FeedEvent, type Pulse, type Snapshot } from './model'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#pet')!
 const sideDock = document.querySelector<HTMLDivElement>('#side-dock')
+const hotbarSlotsEl = document.querySelector<HTMLDivElement>('#hotbar-slots')
 const hungerFill = document.querySelector<HTMLDivElement>('#hunger-fill')
 const hungerText = document.querySelector<HTMLSpanElement>('#hunger-text')
 const tokenCount = document.querySelector<HTMLSpanElement>('#token-count')
 const comboTag = document.querySelector<HTMLSpanElement>('#combo-tag')
-const slotButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.slot-btn'))
 const btnShop = document.querySelector<HTMLButtonElement>('#btn-shop')
 
 const emberMotion = new EmberMotion()
@@ -78,27 +79,29 @@ function updateHotbarUi(next: Snapshot) {
   const hotbar = next.hotbar ?? []
   const inv = next.inventory ?? {}
 
-  slotButtons.forEach((btn, idx) => {
-    const foodId = hotbar[idx] ?? null
-    const food = foodId ? foodMap.get(foodId) : undefined
-    btn.classList.remove('empty', 'depleted', 'fav')
-    if (!food) {
-      btn.classList.add('empty')
-      btn.dataset.food = ''
-      btn.innerHTML = '+'
-      btn.title = '空位，点击从背包放入零食'
-      return
+  if (hotbarSlotsEl) {
+    hotbarSlotsEl.innerHTML = ''
+    let visibleCount = 0
+    for (const foodId of hotbar) {
+      if (!foodId) continue
+      const food = foodMap.get(foodId)
+      const qty = inv[foodId] ?? 0
+      // Only show items that actually exist in inventory (qty > 0); hide empty/depleted slots.
+      if (!food || qty <= 0) continue
+      visibleCount += 1
+      const isFav = favorites.has(food.id)
+      const btn = document.createElement('button')
+      btn.className = isFav ? 'slot-btn fav' : 'slot-btn'
+      btn.innerHTML = `${itemIconHtml(food.id, food.emoji, food.name)}<span class="slot-qty">${qty}</span>`
+      btn.title = `${food.name}（饱食 +${food.hunger} · 剩余 ${qty}）${isFav ? ' ★ 最爱' : ''}`
+      btn.addEventListener('click', event => {
+        event.stopPropagation()
+        triggerFeed(food.id)
+      })
+      hotbarSlotsEl.appendChild(btn)
     }
-    const qty = inv[food.id] ?? 0
-    const isFav = favorites.has(food.id)
-    btn.dataset.food = food.id
-    if (qty === 0) btn.classList.add('depleted')
-    if (isFav) btn.classList.add('fav')
-    btn.innerHTML = `${food.emoji}<span class="slot-qty">${qty}</span>`
-    btn.title = qty > 0
-      ? `${food.name}（饱食 +${food.hunger} · 剩余 ${qty}）${isFav ? ' ★ 最爱' : ''}`
-      : `${food.name}已吃完，点击去商店购买`
-  })
+    hotbarSlotsEl.style.display = visibleCount > 0 ? 'flex' : 'none'
+  }
 
   if (!next.interactive || next.mode === 'paused' || isCovered(next.mode)) {
     document.body.classList.remove('dock-open')
@@ -123,17 +126,6 @@ function triggerFeed(foodId: string) {
 
 if (sideDock) {
   sideDock.addEventListener('pointerdown', e => e.stopPropagation())
-}
-for (const btn of slotButtons) {
-  btn.addEventListener('click', event => {
-    event.stopPropagation()
-    const fid = btn.dataset.food
-    if (!fid) {
-      openShop('bag')
-      return
-    }
-    triggerFeed(fid)
-  })
 }
 btnShop?.addEventListener('click', e => {
   e.stopPropagation()

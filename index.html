@@ -122,13 +122,13 @@
     }
     .slot-btn {
       position: relative;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       max-width: 100%;
       aspect-ratio: 1;
       border: 1.5px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.1);
       color: rgba(255, 255, 255, 0.5);
       font-size: 24px;
       line-height: 1;
@@ -138,6 +138,13 @@
       padding: 0;
       cursor: pointer;
       transition: transform 110ms ease, background-color 110ms ease, border-color 110ms ease;
+    }
+    .slot-btn .item-icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
     }
     .slot-btn:hover {
       transform: scale(1.09);
@@ -225,11 +232,7 @@
         </div>
         <span class="combo-tag" id="combo-tag">×2</span>
       </div>
-      <div class="slots" id="hotbar-slots">
-        <button class="slot-btn empty" data-slot="0" title="点击放入零食">+</button>
-        <button class="slot-btn empty" data-slot="1" title="点击放入零食">+</button>
-        <button class="slot-btn empty" data-slot="2" title="点击放入零食">+</button>
-      </div>
+      <div class="slots" id="hotbar-slots"></div>
       <button class="shop-btn" id="btn-shop" title="打开商店、背包与装扮">🛒商店</button>
     </div>
   </div>

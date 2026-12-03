@@ -1,3 +1,5 @@
+import { itemIconImage } from './item-icons'
+
 export type EquippedOutfits = Record<string, string>
 
 function star4(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
@@ -296,6 +298,28 @@ function drawAura(ctx: CanvasRenderingContext2D, id: string, time: number) {
   }
 }
 
+const SPRITE_OUTFIT_LAYOUT: Record<string, { x: number; y: number; w: number; h: number; rot?: number }> = {
+  bow:     { x: 0,  y: -68,  w: 58,  h: 58 },
+  scarf:   { x: 0,  y: -62,  w: 102, h: 86 },
+  shades:  { x: 0,  y: -138, w: 108, h: 60 },
+  tophat:  { x: 6,  y: -206, w: 86,  h: 86, rot: 0.08 },
+  headset: { x: 0,  y: -158, w: 146, h: 142 },
+  crown:   { x: 0,  y: -202, w: 70,  h: 70, rot: -0.04 },
+  halo:    { x: 0,  y: -218, w: 86,  h: 56 },
+}
+
+function drawOutfitSprite(ctx: CanvasRenderingContext2D, id: string, floatY = 0): boolean {
+  const layout = SPRITE_OUTFIT_LAYOUT[id]
+  const img = itemIconImage(id)
+  if (!layout || !img) return false
+  ctx.save()
+  ctx.translate(layout.x, layout.y + floatY)
+  if (layout.rot) ctx.rotate(layout.rot)
+  ctx.drawImage(img, -layout.w / 2, -layout.h / 2, layout.w, layout.h)
+  ctx.restore()
+  return true
+}
+
 export function drawEquippedOutfits(
   ctx: CanvasRenderingContext2D,
   equipped: EquippedOutfits | undefined,
@@ -303,8 +327,15 @@ export function drawEquippedOutfits(
   covered = false,
 ) {
   if (!equipped) return
-  if (equipped.collar) drawCollar(ctx, equipped.collar)
-  if (equipped.eyewear && !covered) drawEyewear(ctx, equipped.eyewear)
-  if (equipped.headwear) drawHeadwear(ctx, equipped.headwear)
-  if (equipped.aura) drawAura(ctx, equipped.aura, time)
+  if (equipped.collar && !drawOutfitSprite(ctx, equipped.collar)) drawCollar(ctx, equipped.collar)
+  if (equipped.eyewear && !covered && !drawOutfitSprite(ctx, equipped.eyewear)) drawEyewear(ctx, equipped.eyewear)
+  if (equipped.headwear && !drawOutfitSprite(ctx, equipped.headwear)) drawHeadwear(ctx, equipped.headwear)
+  if (equipped.aura) {
+    if (equipped.aura === 'halo') {
+      const floatY = Math.sin(time * 3.1) * 3.5
+      if (!drawOutfitSprite(ctx, 'halo', floatY)) drawAura(ctx, 'halo', time)
+    } else {
+      drawAura(ctx, equipped.aura, time)
+    }
+  }
 }

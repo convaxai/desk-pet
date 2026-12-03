@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
+import { itemIconHtml } from './item-icons'
 import { resolveSkin, type Snapshot } from './model'
 
 const petTitle = document.querySelector<HTMLDivElement>('#pet-title')!
@@ -66,7 +67,7 @@ function renderHotbar() {
       return
     }
     const qty = inv[food.id] ?? 0
-    el.innerHTML = `<span style="font-size:17px">${food.emoji}</span><span style="font-size:11.5px;font-weight:700">×${qty}</span>`
+    el.innerHTML = `${itemIconHtml(food.id, food.emoji, food.name)}<span style="font-size:11.5px;font-weight:700">×${qty}</span>`
     const clr = document.createElement('button')
     clr.className = 'clear'
     clr.textContent = '×'
@@ -104,7 +105,7 @@ function renderBag() {
     card.className = 'card'
     card.innerHTML = `
       <div class="card-left">
-        <div class="icon-box">${food.emoji}</div>
+        <div class="icon-box">${itemIconHtml(food.id, food.emoji, food.name)}</div>
         <div>
           <div class="item-name">
             ${food.name}
@@ -166,7 +167,7 @@ function renderFoodShop() {
     card.className = 'card'
     card.innerHTML = `
       <div class="card-left">
-        <div class="icon-box">${food.emoji}</div>
+        <div class="icon-box">${itemIconHtml(food.id, food.emoji, food.name)}</div>
         <div>
           <div class="item-name">
             ${food.name}
@@ -227,7 +228,7 @@ function renderWardrobe() {
     card.className = 'card'
     card.innerHTML = `
       <div class="card-left">
-        <div class="icon-box">${outfit.emoji}</div>
+        <div class="icon-box">${itemIconHtml(outfit.id, outfit.emoji, outfit.name)}</div>
         <div>
           <div class="item-name">
             ${outfit.name}
