@@ -44,15 +44,18 @@ const installLocal = hasFlag('install-local')
 
 const frameInputs = {
   idle: flag('idle'),
+  lower: flag('lower'),
   tap_left: flag('tap-left'),
   tap_right: flag('tap-right'),
+  mouse: flag('mouse'),
   happy: flag('happy'),
   cover: flag('cover'),
-  mouse: flag('mouse'),
+  thin: flag('thin'),
+  fat: flag('fat'),
 }
 
 if (!id || !name || !frameInputs.idle) {
-  console.error('Usage: node scripts/create-skin.mjs --id <id> --name <displayName> --idle <imagePath> [--tap-left ...] [--happy ...] [--cover ...] [--mouse ...] [--category ...] [--category-name ...] [--theme warm|forest|ocean|pastel|dark] [--phrases "a,b,c"] [--install-local]')
+  console.error('Usage: node scripts/create-skin.mjs --id <id> --name <displayName> --idle <imagePath> --lower <fullSittingPath> --tap-left <path> --tap-right <path> --mouse <path> --happy <path> --cover <path> --thin <path> --fat <path> [--category ...] [--category-name ...] [--theme warm|forest|ocean|pastel|dark] [--phrases "a,b,c"] [--install-local]')
   process.exit(1)
 }
 if (!/^[a-zA-Z0-9_-]+$/.test(id)) {
@@ -209,63 +212,104 @@ const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '
 const skinDir = path.join(repoRoot, 'skins', id)
 fs.mkdirSync(skinDir, { recursive: true })
 
-// Extract / chroma-key / resize frames via Python PIL helper (auto-mirrors tap_left -> tap_right)
+// Extract / chroma-key / resize all 9 unified frames via Python PIL helper
 const pyScript = `
-import os, sys, subprocess
+import os, sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
 repo = Path(sys.argv[1])
 out_dir = Path(sys.argv[2])
-entries = [arg.split("=", 1) for arg in sys.argv[3:]]
-extract_args = []
-tmp_files = []
+entries = dict(arg.split("=", 1) for arg in sys.argv[3:])
+sys.path.insert(0, str(repo / "art"))
+from extract_skin import chroma_key_auto, fit_to_pet_canvas
 
 def has_transparency(img):
     if img.mode != "RGBA":
         return False
-    extrema = img.getchannel("A").getextrema()
-    return extrema[0] < 250
+    return img.getchannel("A").getextrema()[0] < 250
 
-def fit_rgba(rgba):
-    w, h = rgba.size
-    crop_w = int(round(h * (864 / 720)))
-    if crop_w <= w:
-        left = (w - crop_w) // 2
-        rgba = rgba.crop((left, 0, left + crop_w, h))
-    return rgba.resize((864, 720), Image.Resampling.LANCZOS)
+def to_rgba(path_str):
+    im = Image.open(path_str)
+    return im.convert("RGBA") if has_transparency(im) else chroma_key_auto(im)
 
-tap_left_src = None
-has_tap_right = any(k == "tap_right" for k, _ in entries)
+def find_belly_cut_y(idle_rgba):
+    a = idle_rgba.getchannel("A")
+    ys = []
+    for x in range(350, 514, 4):
+        for y in range(700, 420, -1):
+            if a.getpixel((x, y)) > 128:
+                ys.append(y)
+                break
+    ys.sort()
+    return ys[len(ys) // 2] if ys else 600
 
-for frame, src in entries:
-    if frame == "tap_left":
-        tap_left_src = src
-    im = Image.open(src)
-    if has_transparency(im):
-        fitted = fit_rgba(im.convert("RGBA"))
-        fitted.save(out_dir / f"{frame}.png", optimize=True)
-        print(f"Copied transparent PNG {frame}.png")
+def align_and_feather_lower(raw_rgba, idle_rgba):
+    keyed = raw_rgba.resize((864, 864), Image.Resampling.LANCZOS)
+    kb = keyed.getchannel("A").crop((0, 0, 864, 460)).point(lambda v: 255 if v > 128 else 0).getbbox()
+    ib = idle_rgba.getchannel("A").crop((0, 0, 864, 460)).point(lambda v: 255 if v > 128 else 0).getbbox()
+    if kb and ib:
+        kw, iw = max(1, kb[2] - kb[0]), max(1, ib[2] - ib[0])
+        scale = max(0.85, min(1.15, iw / kw))
+        kcx, ktop = (kb[0] + kb[2]) / 2.0, kb[1]
+        icx, itop = (ib[0] + ib[2]) / 2.0, ib[1]
+        resized = keyed.resize((int(round(864 * scale)), int(round(864 * scale))), Image.Resampling.LANCZOS)
+        aligned = Image.new("RGBA", (864, 864), (0, 0, 0, 0))
+        aligned.paste(resized, (int(round(icx - kcx * scale)), int(round(itop - ktop * scale))))
     else:
-        extract_args.append(f"{frame}={src}")
+        aligned = keyed
+    cut_y = find_belly_cut_y(idle_rgba)
+    y_full = max(480, cut_y - 10)
+    y_start = max(460, y_full - 16)
+    span = max(1, y_full - y_start)
+    px = aligned.load()
+    for y in range(864):
+        if y < y_start:
+            for x in range(864):
+                px[x, y] = (0, 0, 0, 0)
+        elif y < y_full:
+            f = (y - y_start) / span
+            for x in range(864):
+                r, g, b, a = px[x, y]
+                if a:
+                    px[x, y] = (r, g, b, int(a * f))
+    return aligned
 
-if tap_left_src and not has_tap_right:
-    im = Image.open(tap_left_src)
-    mirrored = ImageOps.mirror(im)
-    if has_transparency(mirrored):
-        fit_rgba(mirrored.convert("RGBA")).save(out_dir / "tap_right.png", optimize=True)
-        print("Mirrored transparent PNG tap_right.png")
-    else:
-        tmp = out_dir / ".tmp_tap_right_mirror.jpg"
-        mirrored.convert("RGB").save(tmp, quality=95)
-        tmp_files.append(tmp)
-        extract_args.append(f"tap_right={tmp}")
+# Process idle first so lower can align against it
+idle_rgba = fit_to_pet_canvas(to_rgba(entries["idle"]))
+idle_rgba.save(out_dir / "idle.png", optimize=True)
+print("Saved idle.png (864x720)")
 
-if extract_args:
-    subprocess.run([sys.executable, str(repo / "art/extract_skin.py"), str(out_dir), *extract_args], check=True)
+for frame in ("tap_left", "tap_right", "mouse", "happy", "cover"):
+    if frame not in entries:
+        continue
+    out_img = fit_to_pet_canvas(to_rgba(entries[frame]))
+    out_img.save(out_dir / f"{frame}.png", optimize=True)
+    print(f"Saved {frame}.png (864x720)")
 
-for tmp in tmp_files:
-    tmp.unlink(missing_ok=True)
+if "tap_left" in entries and "tap_right" not in entries:
+    mirrored = ImageOps.mirror(Image.open(out_dir / "tap_left.png"))
+    mirrored.save(out_dir / "tap_right.png", optimize=True)
+    print("Mirrored tap_right.png (864x720)")
+
+if "lower" in entries:
+    lower_img = align_and_feather_lower(to_rgba(entries["lower"]), idle_rgba)
+    lower_img.save(out_dir / "lower.png", optimize=True)
+    print("Saved aligned lower.png (864x864)")
+
+for frame in ("thin", "fat"):
+    if frame not in entries:
+        continue
+    full_img = to_rgba(entries[frame]).resize((864, 864), Image.Resampling.LANCZOS)
+    full_img.save(out_dir / f"{frame}.png", optimize=True)
+    print(f"Saved {frame}.png (864x864)")
+
+required = ["idle", "lower", "tap_left", "tap_right", "mouse", "happy", "cover", "thin", "fat"]
+missing = [f for f in required if not (out_dir / f"{f}.png").exists()]
+if missing:
+    print(f"WARNING: Missing unified standard frames: {', '.join(missing)}")
+else:
+    print("All 9 unified standard frames verified!")
 `
 
 const frameArgs = Object.entries(frameInputs)

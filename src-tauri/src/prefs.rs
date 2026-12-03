@@ -45,7 +45,7 @@ fn default_skins_repo() -> String {
 }
 
 fn default_hunger() -> f32 {
-    85.0
+    55.0
 }
 
 fn default_rations() -> u32 {
@@ -140,8 +140,9 @@ impl Prefs {
         prefs
     }
 
-    /// Decay hunger over wall-clock time (~12 points/hour) when not actively fed, so extended
-    /// inactivity visibly transitions the pet into its expressive hungry state.
+    /// Continuous fullness decay over wall-clock time:
+    /// - Overfed (> 75): burns faster (~18 pts/hour) so staying fat requires sustained feeding.
+    /// - Normal/Hungry (<= 75): decays smoothly (~10 pts/hour) into `thin` (< 30) when neglected.
     pub fn apply_hunger_decay(&mut self, now_secs: u64) -> bool {
         if now_secs <= self.last_hunger_ts {
             self.last_hunger_ts = now_secs;
@@ -151,10 +152,25 @@ impl Prefs {
         if elapsed < 30 {
             return false;
         }
-        let drop = (elapsed as f32) * (12.0 / 3600.0);
-        let next = (self.hunger - drop).max(0.0);
-        let changed = (next - self.hunger).abs() >= 0.5;
-        self.hunger = next;
+        let mut remaining_secs = elapsed as f32;
+        let mut current = self.hunger;
+        if current > 75.0 {
+            let fast_rate = 18.0 / 3600.0;
+            let secs_to_75 = (current - 75.0) / fast_rate;
+            if remaining_secs <= secs_to_75 {
+                current -= remaining_secs * fast_rate;
+                remaining_secs = 0.0;
+            } else {
+                current = 75.0;
+                remaining_secs -= secs_to_75;
+            }
+        }
+        if remaining_secs > 0.0 {
+            let normal_rate = 10.0 / 3600.0;
+            current = (current - remaining_secs * normal_rate).max(0.0);
+        }
+        let changed = (current - self.hunger).abs() >= 0.4;
+        self.hunger = current;
         self.last_hunger_ts = now_secs;
         changed
     }

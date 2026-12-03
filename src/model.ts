@@ -130,7 +130,7 @@ export const FALLBACK_SKIN: Skin = {
   categoryName: '奶龙家族',
   renderer: 'sprite',
   version: 'builtin',
-  frames: ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse', 'lower'],
+  frames: ['idle', 'lower', 'tap_left', 'tap_right', 'mouse', 'happy', 'cover', 'thin', 'fat'],
   installed: true,
   remote: false,
   theme: {

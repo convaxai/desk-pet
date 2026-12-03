@@ -53,7 +53,7 @@ export interface FeedPose {
   reaction: string
 }
 
-export type HungerMood = 'full' | 'peckish' | 'starving'
+export type BodyShape = 'thin' | 'normal' | 'fat'
 
 export interface EmberPose {
   breathe: number
@@ -75,8 +75,7 @@ export interface EmberPose {
   keyBubbles: KeyBubble[]
   feed: FeedPose | null
   hungry: boolean
-  hungerMood: HungerMood
-  skinny: number
+  bodyShape: BodyShape
 }
 
 interface Stroke { hit: number; at: number }
@@ -102,7 +101,6 @@ export class EmberMotion {
   private head = new Spring()
   private tail = new Spring()
   private cover = new Spring()
-  private skinnySpring = new Spring()
   private target: Point = [0, 0]
   private moved = off
   private clicked = off
@@ -121,7 +119,7 @@ export class EmberMotion {
   private pendingKey: string | undefined
   private keyBubbles: KeyBubbleRecord[] = []
   private feedRecord: FeedRecord | null = null
-  private hungerLevel = 85
+  private hungerLevel = 55
   private clock = 0
   private sequence = 0
   private covered = false
@@ -280,25 +278,17 @@ export class EmberMotion {
           reaction: this.feedRecord.reaction,
         }
       : null
-    const hungerMood: HungerMood = this.hungerLevel < 35
-      ? 'starving'
-      : this.hungerLevel < 55
-        ? 'peckish'
-        : 'full'
-    const targetSkinny = this.feedRecord && now - this.feedRecord.at > 0.48
-      ? 0
-      : this.hungerLevel >= 60
-        ? 0
-        : this.hungerLevel >= 35
-          ? ((60 - this.hungerLevel) / 25) * 0.35
-          : 0.78 + ((35 - Math.max(0, this.hungerLevel)) / 35) * 0.22
-    const skinny = Math.max(0, Math.min(1.15, this.skinnySpring.step(targetSkinny, dt, 6.2)))
+    const bodyShape: BodyShape = this.hungerLevel < 30
+      ? 'thin'
+      : this.hungerLevel >= 88
+        ? 'fat'
+        : 'normal'
     const hungry = !this.covered && !feed && (
-      hungerMood === 'starving'
-      || (hungerMood === 'peckish' && worldIdle > 8 && ((worldIdle % 22) < 4.5))
+      bodyShape === 'thin'
+      || (this.hungerLevel < 44 && worldIdle > 10 && ((worldIdle % 24) < 4.5))
     )
     return {
-      breathe: Math.sin(now * (hungerMood === 'starving' ? 1.15 : 1.75)),
+      breathe: Math.sin(now * (bodyShape === 'thin' ? 1.2 : bodyShape === 'fat' ? 1.45 : 1.75)),
       headX: nod * (3.2 + 4.5 * this.touchBias),
       headY: -nod * 9.5,
       headTilt: nod * (-.12 + this.touchBias * .074),
@@ -317,8 +307,7 @@ export class EmberMotion {
       keyBubbles: this.keyBubbles.map(b => ({ label: b.label, x: b.x, y: b.y, age: now - b.at })),
       feed,
       hungry,
-      hungerMood,
-      skinny,
+      bodyShape,
     }
   }
 }
@@ -338,7 +327,6 @@ export function practiceEmber(full: boolean, overhead: boolean, letter: string |
     keyBubbles: [],
     feed: null,
     hungry: false,
-    hungerMood: 'full',
-    skinny: 0,
+    bodyShape: 'normal',
   }
 }

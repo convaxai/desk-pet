@@ -8,8 +8,8 @@ mod state;
 mod tray;
 
 use economy::{
-    AUTO_FEED_THRESHOLD, KEYS_PER_RATION, MAX_RATIONS, RATION_EMOJI, RATION_HUNGER, RATION_ID,
-    RATION_NAME, STARVING_THRESHOLD,
+    AUTO_FEED_THRESHOLD, BodyShape, KEYS_PER_RATION, MAX_RATIONS, RATION_EMOJI, RATION_ID,
+    RATION_NAME, body_shape, ration_fullness_gain,
 };
 use prefs::{Angle, Keyboard, Prefs, now_unix_secs};
 use serde::Serialize;
@@ -153,14 +153,20 @@ impl Pet {
             self.last_auto_feed_at = Some(now);
         }
 
-        let was_starving = self.prefs.hunger < STARVING_THRESHOLD;
-        self.prefs.hunger = (self.prefs.hunger + RATION_HUNGER).min(100.0);
+        let prev_shape = body_shape(self.prefs.hunger);
+        let gain = ration_fullness_gain(self.prefs.hunger);
+        self.prefs.hunger = (self.prefs.hunger + gain).min(100.0);
+        let next_shape = body_shape(self.prefs.hunger);
         self.prefs.last_hunger_ts = now_unix_secs();
         self.prefs.feed_count = self.prefs.feed_count.saturating_add(1);
 
-        let reaction = if stuffed {
-            "嗝…吃饱啦!".to_string()
-        } else if was_starving {
+        let became_fat = prev_shape != BodyShape::Fat && next_shape == BodyShape::Fat;
+        let recovered_from_thin = prev_shape == BodyShape::Thin && next_shape != BodyShape::Thin;
+        let reaction = if became_fat {
+            "吃成小胖墩啦~!".to_string()
+        } else if stuffed {
+            "嗝…圆滚滚啦!".to_string()
+        } else if recovered_from_thin {
             "满血复活~!".to_string()
         } else if let Some(list) = self
             .skins
@@ -187,8 +193,8 @@ impl Pet {
                 food_id: RATION_ID.to_string(),
                 emoji: RATION_EMOJI.to_string(),
                 label: RATION_NAME.to_string(),
-                favorite: was_starving,
-                bonus: was_starving,
+                favorite: recovered_from_thin || became_fat,
+                bonus: recovered_from_thin || became_fat,
                 stuffed,
                 auto,
                 reaction,
@@ -465,12 +471,12 @@ impl Pet {
             self.refresh();
             return;
         }
-        if id == "previewHungry" {
-            if self.prefs.hunger < STARVING_THRESHOLD {
-                self.prefs.hunger = 85.0;
-            } else {
-                self.prefs.hunger = 15.0;
-            }
+        if let Some(shape) = id.strip_prefix("body:") {
+            self.prefs.hunger = match shape {
+                "thin" => 15.0,
+                "fat" => 94.0,
+                _ => 55.0,
+            };
             self.prefs.last_hunger_ts = now_unix_secs();
             self.store(false);
             self.refresh();

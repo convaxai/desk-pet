@@ -9,7 +9,7 @@ const starterSources = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 )
 
-const DEFAULT_FRAMES = ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse', 'eat', 'lower']
+const DEFAULT_FRAMES = ['idle', 'lower', 'tap_left', 'tap_right', 'mouse', 'happy', 'cover', 'thin', 'fat']
 const sheets: Record<string, Record<string, HTMLImageElement>> = {}
 const loading: Record<string, Promise<unknown>> = {}
 
@@ -47,7 +47,7 @@ export function loadSpriteSkin(skin: Skin = FALLBACK_SKIN): Promise<unknown> {
   const key = cacheKey(skin)
   loading[key] ??= (async () => {
     const baseFrames = skin.frames?.length ? skin.frames : DEFAULT_FRAMES
-    const frameNames = Array.from(new Set([...baseFrames, 'lower']))
+    const frameNames = Array.from(new Set([...baseFrames, 'lower', 'mouse', 'thin', 'fat']))
     const loaded: Record<string, HTMLImageElement> = {}
     await Promise.all(frameNames.map(async frame => {
       let url: string | undefined
@@ -263,15 +263,17 @@ function signals(ctx: CanvasRenderingContext2D, pose: EmberPose, theme: SpriteTh
   ctx.restore()
 }
 
-type FrameKey = 'idle' | 'tap_left' | 'tap_right' | 'happy' | 'cover' | 'mouse' | 'eat'
+type FrameKey = 'idle' | 'tap_left' | 'tap_right' | 'happy' | 'cover' | 'mouse' | 'eat' | 'thin' | 'fat'
 
-function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
-  key: FrameKey; squashX: number; squashY: number; shiftX: number; shiftY: number; tilt: number
+function selectPoseFrame(pose: EmberPose, frames: Record<string, HTMLImageElement>): {
+  key: FrameKey; fullBody: boolean; squashX: number; squashY: number; shiftX: number; shiftY: number; tilt: number
 } {
+  const hasEatFrame = Boolean(frames.eat)
   if (pose.cover > 0.32) {
     const ease = smooth(pose.cover)
     return {
       key: 'cover',
+      fullBody: false,
       squashX: 1 + (1 - ease) * 0.02,
       squashY: 1 - (1 - ease) * 0.02 + pose.breathe * 0.01,
       shiftX: 0,
@@ -286,6 +288,7 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
       const p = smooth(age / 0.46)
       return {
         key: 'idle',
+        fullBody: false,
         squashX: 1 - 0.02 * p,
         squashY: 1 + 0.03 * p,
         shiftX: 4 * p,
@@ -299,6 +302,7 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
       const chewAbs = Math.abs(chew)
       return {
         key: hasEatFrame ? 'eat' : chew > 0.15 ? 'happy' : 'idle',
+        fullBody: false,
         squashX: 1 + 0.058 * chewAbs,
         squashY: 1 - 0.05 * chewAbs,
         shiftX: Math.sin(t * 13) * 2.4,
@@ -310,17 +314,19 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     if (stuffed) {
       const burp = Math.sin(Math.min(1, (age - 1.38) / 0.45) * Math.PI)
       return {
-        key: 'idle',
-        squashX: 1 + 0.085 * p + 0.02 * burp,
-        squashY: 1 - 0.065 * p - 0.015 * burp,
+        key: pose.bodyShape === 'fat' && frames.fat ? 'fat' : 'idle',
+        fullBody: Boolean(pose.bodyShape === 'fat' && frames.fat),
+        squashX: 1 + 0.04 * p + 0.02 * burp,
+        squashY: 1 - 0.03 * p - 0.015 * burp,
         shiftX: 0,
-        shiftY: 3.5 * p - 2.0 * burp,
-        tilt: -0.055 * p,
+        shiftY: 2.5 * p - 2.0 * burp,
+        tilt: -0.04 * p,
       }
     }
     const hop = Math.sin(Math.min(1, (age - 1.38) / 0.42) * Math.PI)
     return {
       key: 'happy',
+      fullBody: false,
       squashX: 1 - 0.03 * hop + 0.025 * p,
       squashY: 1 + 0.045 * hop - 0.015 * p,
       shiftX: 0,
@@ -334,6 +340,7 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     const bounce = smooth(pose.pat)
     return {
       key: 'happy',
+      fullBody: false,
       squashX: 1 + bounce * 0.032,
       squashY: 1 - bounce * 0.02 + pose.breathe * 0.01,
       shiftX: pose.headX * 0.35,
@@ -355,6 +362,7 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     if (age < 0.155) {
       return {
         key: useLeft ? 'tap_left' : 'tap_right',
+        fullBody: false,
         squashX: 0.985,
         squashY: 1.028,
         shiftX: useLeft ? -3.4 : 3.4,
@@ -365,6 +373,7 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     const press = curve.pressure
     return {
       key: 'idle',
+      fullBody: false,
       squashX: 1 + press * 0.032,
       squashY: 1 - press * 0.036,
       shiftX: useLeft ? -1.8 * press : 1.8 * press,
@@ -373,35 +382,52 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     }
   }
 
-  // Smooth continuous body glide & lean toward the left mouse pad while keeping lower body grounded behind desk.
+  // Unified mouse-arm reach & smooth left body glide across all skins.
   if (pose.reaches > 0.01) {
     const r = smooth(pose.reaches)
     const press = pose.click
     return {
-      key: r > 0.22 ? 'mouse' : 'idle',
+      key: r > 0.18 && frames.mouse ? 'mouse' : 'idle',
+      fullBody: false,
       squashX: 1 + press * 0.028 - pose.breathe * 0.006,
       squashY: 1 - press * 0.032 + pose.breathe * 0.01,
-      shiftX: -20 * r + pose.mouse[0] * 10 * r,
+      shiftX: -24 * r + pose.mouse[0] * 12 * r,
       shiftY: 6.5 * r + pose.mouse[1] * 5 * r + press * 3.0 - pose.breathe * 0.7 * (1 - r),
-      tilt: (-0.055 + pose.mouse[0] * 0.04) * r,
+      tilt: (-0.065 + pose.mouse[0] * 0.045) * r,
     }
   }
 
-  // Expressive skinny gaunt idle posture when starving.
-  if (pose.hungerMood === 'starving') {
+  // Real re-drawn skinny artwork when hungry/starving (zero fake scaleX squeezing!).
+  if (pose.bodyShape === 'thin' && frames.thin) {
     const sigh = pose.breathe
     return {
-      key: 'idle',
-      squashX: 1 - sigh * 0.015,
-      squashY: 1 + sigh * 0.02,
-      shiftX: pose.eyes[0] * 1.2,
-      shiftY: 6 - sigh * 1.4,
-      tilt: -0.055 + sigh * 0.014,
+      key: 'thin',
+      fullBody: true,
+      squashX: 1 - sigh * 0.012,
+      squashY: 1 + sigh * 0.016,
+      shiftX: pose.eyes[0] * 1.4,
+      shiftY: 3 - sigh * 1.2,
+      tilt: -0.03 + sigh * 0.012,
+    }
+  }
+
+  // Real re-drawn chubby/overfed artwork when fat.
+  if (pose.bodyShape === 'fat' && frames.fat) {
+    const puff = pose.breathe
+    return {
+      key: 'fat',
+      fullBody: true,
+      squashX: 1 + puff * 0.014,
+      squashY: 1 - puff * 0.01,
+      shiftX: pose.eyes[0] * 1.6,
+      shiftY: 2 - puff * 0.8,
+      tilt: pose.eyes[0] * 0.012,
     }
   }
 
   return {
     key: 'idle',
+    fullBody: false,
     squashX: 1 - pose.breathe * 0.008,
     squashY: 1 + pose.breathe * 0.012,
     shiftX: pose.eyes[0] * 2.2,
@@ -502,26 +528,6 @@ export function drawPrivacyShield(ctx: CanvasRenderingContext2D, board: KeyScene
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText('🔒 密码输入中 · 已隐藏按键', cx, cy + 0.5)
-  ctx.restore()
-}
-
-function drawSweatDrop(ctx: CanvasRenderingContext2D, x: number, y: number, s: number) {
-  ctx.save()
-  ctx.translate(x, y)
-  ctx.beginPath()
-  ctx.moveTo(0, -s * 1.4)
-  ctx.bezierCurveTo(s * 0.9, -s * 0.2, s * 0.95, s * 0.9, 0, s)
-  ctx.bezierCurveTo(-s * 0.95, s * 0.9, -s * 0.9, -s * 0.2, 0, -s * 1.4)
-  ctx.closePath()
-  const g = ctx.createLinearGradient(0, -s * 1.2, 0, s)
-  g.addColorStop(0, '#e0f2fe')
-  g.addColorStop(1, '#38bdf8')
-  ctx.fillStyle = g
-  ctx.fill()
-  ctx.strokeStyle = 'rgba(2, 132, 199, 0.65)'
-  ctx.lineWidth = 1
-  ctx.stroke()
-  oval(ctx, -s * 0.24, -s * 0.1, s * 0.18, s * 0.34, 'rgba(255,255,255,0.85)')
   ctx.restore()
 }
 
@@ -646,7 +652,7 @@ export function drawFeedOverlay(
       }
     }
   } else if (pose.hungry) {
-    const isStarving = pose.hungerMood === 'starving'
+    const isStarving = pose.bodyShape === 'thin'
     const bob = Math.sin(time * 2.6) * 2.2
 
     if (isStarving) {
@@ -657,7 +663,7 @@ export function drawFeedOverlay(
       ctx.lineWidth = 2
       ctx.lineCap = 'round'
       for (const dir of [-1, 1]) {
-        const cx = 186 + dir * 56
+        const cx = 186 + dir * 50
         const cy = 178
         for (let ring = 0; ring < 2; ring++) {
           const r = 7 + ring * 5 + rumble * 2.5
@@ -668,23 +674,6 @@ export function drawFeedOverlay(
         }
       }
       ctx.restore()
-
-      // Cute pale-blue gloom lines ("|||") on forehead + nervous sweat drop
-      ctx.save()
-      ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)'
-      ctx.lineWidth = 1.6
-      ctx.lineCap = 'round'
-      for (let i = 0; i < 3; i++) {
-        const lx = 152 + i * 5.5
-        const ly = 56 + Math.sin(time * 2.2 + i) * 1.2
-        ctx.beginPath()
-        ctx.moveTo(lx, ly)
-        ctx.lineTo(lx - 1.5, ly + 15 + (i % 2) * 3)
-        ctx.stroke()
-      }
-      ctx.restore()
-
-      drawSweatDrop(ctx, 220, 82 + Math.sin(time * 3.1) * 2.4, 5.2)
 
       // Expressive thought bubble with 3D ration icon + "饿瘦啦…"
       const text = '饿瘦啦…'
@@ -787,33 +776,29 @@ export function drawSpritePet(
   ctx.clearRect(0, 0, 360, 300)
 
   const board = keyScene(full, overhead)
-  const anim = selectPoseFrame(pose, Boolean(frames.eat))
+  const anim = selectPoseFrame(pose, frames)
   const sprite = frames[anim.key] ?? frames.idle
   const lower = frames.lower
-  const skinny = pose.cover < 0.35 ? Math.max(0, pose.skinny) : 0
-  // Visibly shrink horizontally down to ~0.65x width when starving (even while typing/moving)
-  // and plump back up with spring bounce after eating!
-  const thinX = 1 - skinny * 0.35
-  const thinY = 1 + skinny * 0.03
-  const shiver = skinny > 0.55 && !pose.feed && (time % 2.8) < 0.45
-    ? Math.sin(time * 42) * 1.4 * skinny
-    : 0
-  const moodFilter = skinny > 0.04
-    ? `saturate(${(1 - skinny * 0.42).toFixed(2)}) brightness(${(1 - skinny * 0.05).toFixed(2)})`
-    : 'none'
 
-  const scale = lower ? 0.82 : 0.87
-  const anchorX = 186 + anim.shiftX + shiver
-  const anchorY = (overhead ? (lower ? 202 : 205) : (lower ? 212 : 219)) + anim.shiftY + skinny * 4
+  const scale = lower || anim.fullBody ? 0.82 : 0.87
+  const anchorX = 186 + anim.shiftX
+  const anchorY = (overhead ? (lower || anim.fullBody ? 202 : 205) : (lower || anim.fullBody ? 212 : 219)) + anim.shiftY
 
-  // Layer 1 (Back): Ground shadow + full sitting lower body BEHIND the keyboard & mousepad (zero clipping!)
-  shade(ctx, anchorX, lower ? 276 : (overhead ? 210 : 222), 92 * thinX, 16, .34, theme.shadowRgb)
-  if (lower) {
+  // Layer 1 (Back): Ground shadow + lower sitting body BEHIND keyboard & mousepad (zero clipping!)
+  shade(ctx, anchorX, lower || anim.fullBody ? 276 : (overhead ? 210 : 222), anim.key === 'fat' ? 108 : anim.key === 'thin' ? 76 : 92, 16, .34, theme.shadowRgb)
+  if (anim.fullBody) {
+    // Real re-drawn full-body thin.png or fat.png (864x864) behind desk props
     ctx.save()
-    if (moodFilter !== 'none') ctx.filter = moodFilter
     ctx.translate(anchorX, anchorY)
     ctx.rotate(anim.tilt)
-    ctx.scale(scale * anim.squashX * thinX, scale * anim.squashY * thinY)
+    ctx.scale(scale * anim.squashX, scale * anim.squashY)
+    ctx.drawImage(sprite, -180, -252, 360, 360)
+    ctx.restore()
+  } else if (lower) {
+    ctx.save()
+    ctx.translate(anchorX, anchorY)
+    ctx.rotate(anim.tilt)
+    ctx.scale(scale * anim.squashX, scale * anim.squashY)
     ctx.drawImage(lower, -180, -252, 360, 360)
     ctx.restore()
   }
@@ -824,11 +809,21 @@ export function drawSpritePet(
 
   // Layer 3 (Front): Upper body & animated paws resting naturally ON TOP of keyboard & mouse
   ctx.save()
-  if (moodFilter !== 'none') ctx.filter = moodFilter
-  ctx.translate(anchorX, anchorY)
-  ctx.rotate(anim.tilt)
-  ctx.scale(scale * anim.squashX * thinX, scale * anim.squashY * thinY)
-  ctx.drawImage(sprite, -180, -252, 360, 300)
+  if (anim.fullBody) {
+    // Keep upper body & front paws cleanly above keyboard front while lower legs stay behind keyboard!
+    ctx.beginPath()
+    ctx.rect(0, 0, 360, overhead ? 208 : 218)
+    ctx.clip()
+    ctx.translate(anchorX, anchorY)
+    ctx.rotate(anim.tilt)
+    ctx.scale(scale * anim.squashX, scale * anim.squashY)
+    ctx.drawImage(sprite, -180, -252, 360, 360)
+  } else {
+    ctx.translate(anchorX, anchorY)
+    ctx.rotate(anim.tilt)
+    ctx.scale(scale * anim.squashX, scale * anim.squashY)
+    ctx.drawImage(sprite, -180, -252, 360, 300)
+  }
   ctx.restore()
 
   drawKeyBubbles(ctx, pose)

@@ -72,6 +72,11 @@ for (const folder of spriteDirs) {
   if (!pngs.includes('idle.png')) {
     throw new Error(`Skin "${id}" is missing required idle.png`)
   }
+  const standardFrames = ['idle', 'lower', 'tap_left', 'tap_right', 'mouse', 'happy', 'cover', 'thin', 'fat']
+  const missingStandard = standardFrames.filter(f => !pngs.includes(`${f}.png`))
+  if (missingStandard.length > 0) {
+    console.warn(`WARN: Skin "${id}" is missing unified frames: ${missingStandard.join(', ')}`)
+  }
 
   const packFiles = ['skin.json', ...pngs]
   const version = contentVersion(dir, packFiles)

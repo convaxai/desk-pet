@@ -1,5 +1,5 @@
 use crate::{
-    economy::{RATION_EMOJI, RATION_NAME, STARVING_THRESHOLD, hunger_status_label},
+    economy::{BodyShape, RATION_EMOJI, RATION_NAME, body_shape, hunger_status_label},
     prefs::{Angle, Keyboard, Prefs, SCALES},
     skins::SkinStore,
     state::Mode,
@@ -24,7 +24,7 @@ pub struct Controls<R: Runtime> {
     feed_status: MenuItem<R>,
     feed_now: MenuItem<R>,
     auto_feed: MenuItem<R>,
-    preview_hungry: MenuItem<R>,
+    body_previews: Vec<MenuItem<R>>,
     pause: MenuItem<R>,
     demo: MenuItem<R>,
     cover: MenuItem<R>,
@@ -70,8 +70,16 @@ fn build_menu<R: Runtime>(
         true,
         None::<&str>,
     )?;
-    let auto_feed = item("autoFeed", "自动投喂（敲字自动攒口粮）", true)?;
-    let preview_hungry = item("previewHungry", "😋 切换饥饿状态体验", true)?;
+    let auto_feed = item("autoFeed", "自动投喂（仅维持正常体型）", true)?;
+    let (body_preview_menu, body_previews) = options(
+        app,
+        "体型预览",
+        &[
+            ("body:thin", "🥺 饿瘦状态"),
+            ("body:normal", "😊 正常体型"),
+            ("body:fat", "🐷 吃胖状态"),
+        ],
+    )?;
     let pause = item("pause", "暂停桌宠", true)?;
     let demo = item("demo", "打开键位演示", true)?;
     let cover = item("cover", "捂眼", true)?;
@@ -165,7 +173,7 @@ fn build_menu<R: Runtime>(
             &feed_status,
             &feed_now,
             &auto_feed,
-            &preview_hungry,
+            &body_preview_menu,
             &line0,
             &pause,
             &cover,
@@ -196,7 +204,7 @@ fn build_menu<R: Runtime>(
             feed_status,
             feed_now,
             auto_feed,
-            preview_hungry,
+            body_previews,
             pause,
             demo,
             cover,
@@ -280,15 +288,17 @@ impl<R: Runtime> Controls<R> {
         mark(
             &self.auto_feed,
             prefs.auto_feed,
-            "自动投喂（敲字自动攒口粮）",
+            "自动投喂（仅维持正常体型）",
         );
-        let _ = self
-            .preview_hungry
-            .set_text(if prefs.hunger < STARVING_THRESHOLD {
-                "✨ 恢复元气状态"
-            } else {
-                "😋 试看饥饿萎靡状态"
-            });
+        mark_all(
+            &self.body_previews,
+            &["🥺 饿瘦状态", "😊 正常体型", "🐷 吃胖状态"],
+            match body_shape(prefs.hunger) {
+                BodyShape::Thin => 0,
+                BodyShape::Normal => 1,
+                BodyShape::Fat => 2,
+            },
+        );
         if let Some(tray) = app.tray_by_id(ID) {
             let _ = tray.set_tooltip(Some(format!("Desk Pet · {status}")));
         }
