@@ -53,6 +53,8 @@ export interface FeedPose {
   reaction: string
 }
 
+export type HungerMood = 'full' | 'peckish' | 'starving'
+
 export interface EmberPose {
   breathe: number
   headX: number
@@ -73,6 +75,7 @@ export interface EmberPose {
   keyBubbles: KeyBubble[]
   feed: FeedPose | null
   hungry: boolean
+  hungerMood: HungerMood
 }
 
 interface Stroke { hit: number; at: number }
@@ -111,6 +114,7 @@ export class EmberMotion {
   private nextBlink = 3
   private strikes: [Stroke?, Stroke?] = []
   private lastStroke = off
+  private lastHand = -1
   private pendingUntil = off
   private pendingKey: string | undefined
   private keyBubbles: KeyBubbleRecord[] = []
@@ -130,6 +134,7 @@ export class EmberMotion {
     if (covered || immediate) this.feedRecord = null
     this.strikes = []
     this.lastStroke = off
+    this.lastHand = -1
     this.sequence = this.touches = this.hotStreak = 0
     this.touchBias = 0
     this.lastAction = this.clock
@@ -188,7 +193,6 @@ export class EmberMotion {
     this.hotStreak = this.clock - this.lastBeat < .43 ? this.hotStreak + 1 : 1
     if (this.hotStreak === 7) this.ember()
     this.lastAction = this.lastBeat = this.clock
-    // A single fresh beat can be coalesced while the hand is on its way to a key.
     this.pendingUntil = this.clock + .23
     if (key) {
       this.pendingKey = key
@@ -197,7 +201,6 @@ export class EmberMotion {
         const target = findKeyByLabel(scene, key)
         const baseX = target ? target.center[0] : 208
         const baseY = target ? target.center[1] - 4 : (overhead ? 222 : 234)
-        // Slight horizontal offset if the same spot was just tapped so repeated letters stay readable.
         const recentSame = this.keyBubbles.filter(b => this.clock - b.at < 0.25 && Math.abs(b.x - baseX) < 10).length
         const jitter = recentSame ? ((recentSame % 2 ? 1 : -1) * Math.min(18, recentSame * 7)) : 0
         this.keyBubbles.push({
@@ -221,13 +224,19 @@ export class EmberMotion {
     const cover = this.cover.step(Number(this.covered), dt, this.covered ? 15 : 11)
     const scene = keyScene(full, overhead)
     const matched = this.pendingKey ? findKeyByLabel(scene, this.pendingKey) : undefined
-    const hand = matched ? Number(matched.center[0] >= scene.split) : this.sequence % 2
+    let hand = matched ? Number(matched.center[0] >= scene.split) : this.sequence % 2
+    // During continuous typing, force lively left-right hand alternation even for left-heavy words
+    // or repeated Space/Backspace keys so both paws visibly drum the keyboard!
+    if (this.lastHand >= 0 && hand === this.lastHand && now - this.lastStroke < 0.48) {
+      hand = 1 - this.lastHand
+    }
     const lastForHand = this.strikes[hand]?.at ?? off
-    if (this.pendingUntil >= now && now - lastForHand >= .22 && now - this.lastStroke >= .11) {
+    if (this.pendingUntil >= now && now - lastForHand >= .12 && now - this.lastStroke >= .065) {
       const side = hand ? 1 : -1
       const hitId = matched ? matched.id : strokeKey(scene, side, this.sequence).id
       this.strikes[hand] = { hit: hitId, at: now }
       this.lastStroke = now
+      this.lastHand = hand
       this.sequence += 1
       this.pendingUntil = off
       this.pendingKey = undefined
@@ -242,8 +251,7 @@ export class EmberMotion {
       return { age, hit: stroke?.hit ?? -1, pressure: strikeCurve(age).pressure }
     }
     const strikes: [KeyPose, KeyPose] = [sample(0), sample(1)]
-    const pressure = Math.max(strikes[0].pressure,strikes[1].pressure)
-    // Viewer's left hand (index 0, pet's right hand) operates the mouse on viewer's left.
+    const pressure = Math.max(strikes[0].pressure, strikes[1].pressure)
     const mouseHandTravel = strikeCurve(strikes[0].age).travel
     let blink = 0
     if (now >= this.nextBlink) {
@@ -270,20 +278,36 @@ export class EmberMotion {
           reaction: this.feedRecord.reaction,
         }
       : null
-    const hungry = !this.covered && !feed && this.hungerLevel < 30 && worldIdle > 10 && ((worldIdle % 28) < 4.5)
+    const hungerMood: HungerMood = this.hungerLevel < 35
+      ? 'starving'
+      : this.hungerLevel < 55
+        ? 'peckish'
+        : 'full'
+    const hungry = !this.covered && !feed && (
+      hungerMood === 'starving'
+      || (hungerMood === 'peckish' && worldIdle > 8 && ((worldIdle % 22) < 4.5))
+    )
     return {
-      breathe: Math.sin(now * 1.75), headX: nod * (3.2 + 4.5 * this.touchBias),
-      headY: -nod * 9.5, headTilt: nod * (-.12 + this.touchBias * .074),
+      breathe: Math.sin(now * (hungerMood === 'starving' ? 1.15 : 1.75)),
+      headX: nod * (3.2 + 4.5 * this.touchBias),
+      headY: -nod * 9.5,
+      headTilt: nod * (-.12 + this.touchBias * .074),
       tail: following + Math.max(0, 1 - (now - this.sparkAt) / 1.15) * Math.sin(now * 24) * .17,
       lid: Math.max(blink, sleepy * .72, pat, this.covered ? 1 : cover),
       pat,
-      cover, reaches: reach * (1 - .66 * mouseHandTravel), mouse, eyes: gaze,
+      cover,
+      reaches: reach * (1 - .66 * mouseHandTravel),
+      mouse,
+      eyes: gaze,
       click: Math.max(0, 1 - (now - this.clicked) / .24),
-      beat: pressure, strikes, bubble: bubbles ? Math.max(0, 1 - (now - this.bubbleAt) / .65) : 0,
+      beat: pressure,
+      strikes,
+      bubble: bubbles ? Math.max(0, 1 - (now - this.bubbleAt) / .65) : 0,
       spark: now - this.sparkAt,
       keyBubbles: this.keyBubbles.map(b => ({ label: b.label, x: b.x, y: b.y, age: now - b.at })),
       feed,
       hungry,
+      hungerMood,
     }
   }
 }
@@ -303,5 +327,6 @@ export function practiceEmber(full: boolean, overhead: boolean, letter: string |
     keyBubbles: [],
     feed: null,
     hungry: false,
+    hungerMood: 'full',
   }
 }

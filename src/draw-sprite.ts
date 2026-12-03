@@ -1,5 +1,4 @@
 import { blend } from './arm-rig'
-import { drawEquippedOutfits, type EquippedOutfits } from './draw-outfits'
 import { smooth, strikeCurve, type EmberPose } from './ember-motion'
 import { itemIconImage } from './item-icons'
 import { keyScene, type KeyScene, type Point } from './keyboard'
@@ -10,7 +9,7 @@ const starterSources = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 )
 
-const DEFAULT_FRAMES = ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse', 'eat']
+const DEFAULT_FRAMES = ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse', 'eat', 'lower']
 const sheets: Record<string, Record<string, HTMLImageElement>> = {}
 const loading: Record<string, Promise<unknown>> = {}
 
@@ -47,7 +46,8 @@ async function decodeImage(url: string): Promise<HTMLImageElement | undefined> {
 export function loadSpriteSkin(skin: Skin = FALLBACK_SKIN): Promise<unknown> {
   const key = cacheKey(skin)
   loading[key] ??= (async () => {
-    const frameNames = skin.frames?.length ? skin.frames : DEFAULT_FRAMES
+    const baseFrames = skin.frames?.length ? skin.frames : DEFAULT_FRAMES
+    const frameNames = Array.from(new Set([...baseFrames, 'lower']))
     const loaded: Record<string, HTMLImageElement> = {}
     await Promise.all(frameNames.map(async frame => {
       let url: string | undefined
@@ -229,7 +229,7 @@ function signals(ctx: CanvasRenderingContext2D, pose: EmberPose, theme: SpriteTh
   lastBubbleUp = up
 
   ctx.save()
-  if (pose.bubble > .005 && theme.phrases.length > 0) {
+  if (pose.bubble > .005 && theme.phrases.length > 0 && !pose.feed) {
     const text = theme.phrases[bubbleCounter % theme.phrases.length]
     ctx.globalAlpha = smooth(pose.bubble / .21)
     ctx.font = '600 11px system-ui'
@@ -282,7 +282,6 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
 
   if (pose.feed) {
     const { age, stuffed } = pose.feed
-    // Stage 1: Look up-right eagerly as food arcs toward mouth
     if (age < 0.46) {
       const p = smooth(age / 0.46)
       return {
@@ -294,7 +293,6 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
         tilt: 0.055 * p,
       }
     }
-    // Stage 2: Rhythmic chubby chewing squash & head wiggle
     if (age < 1.38) {
       const t = age - 0.46
       const chew = Math.sin(t * 26)
@@ -308,7 +306,6 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
         tilt: Math.sin(t * 13) * 0.042,
       }
     }
-    // Stage 3: Stuffed easter egg or joyful satisfied hop
     const p = smooth((age - 1.38) / 0.35)
     if (stuffed) {
       const burp = Math.sin(Math.min(1, (age - 1.38) / 0.45) * Math.PI)
@@ -333,8 +330,7 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
   }
 
   // Only show the happy smile sprite on an explicit head pat (never on idle blink or drowsy nod).
-  const isHappy = pose.pat > 0.22
-  if (isHappy) {
+  if (pose.pat > 0.22) {
     const bounce = smooth(pose.pat)
     return {
       key: 'happy',
@@ -356,14 +352,14 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
     const useLeft = leftActive && (!rightActive || leftAge <= rightAge)
     const age = useLeft ? leftAge : rightAge
     const curve = strikeCurve(age)
-    if (age < 0.115) {
+    if (age < 0.155) {
       return {
         key: useLeft ? 'tap_left' : 'tap_right',
         squashX: 0.985,
-        squashY: 1.025,
-        shiftX: useLeft ? -2.2 : 2.2,
-        shiftY: -2.0 * Math.sin(Math.PI * age / 0.115),
-        tilt: useLeft ? -0.028 : 0.028,
+        squashY: 1.028,
+        shiftX: useLeft ? -3.4 : 3.4,
+        shiftY: -2.6 * Math.sin(Math.PI * age / 0.155),
+        tilt: useLeft ? -0.036 : 0.036,
       }
     }
     const press = curve.pressure
@@ -371,13 +367,13 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
       key: 'idle',
       squashX: 1 + press * 0.032,
       squashY: 1 - press * 0.036,
-      shiftX: useLeft ? -1.4 * press : 1.4 * press,
+      shiftX: useLeft ? -1.8 * press : 1.8 * press,
       shiftY: 2.6 * press,
-      tilt: useLeft ? -0.018 * press : 0.018 * press,
+      tilt: useLeft ? -0.022 * press : 0.022 * press,
     }
   }
 
-  // Smooth continuous body glide & lean toward the left mouse pad whenever the pointer is active.
+  // Smooth continuous body glide & lean toward the left mouse pad while keeping lower body grounded behind desk.
   if (pose.reaches > 0.01) {
     const r = smooth(pose.reaches)
     const press = pose.click
@@ -385,9 +381,22 @@ function selectPoseFrame(pose: EmberPose, hasEatFrame = false): {
       key: r > 0.22 ? 'mouse' : 'idle',
       squashX: 1 + press * 0.028 - pose.breathe * 0.006,
       squashY: 1 - press * 0.032 + pose.breathe * 0.01,
-      shiftX: -38 * r + pose.mouse[0] * 14 * r,
-      shiftY: 5 * r + pose.mouse[1] * 7 * r + press * 3.0 - pose.breathe * 0.7 * (1 - r),
-      tilt: (-0.125 + pose.mouse[0] * 0.065) * r,
+      shiftX: -20 * r + pose.mouse[0] * 10 * r,
+      shiftY: 6.5 * r + pose.mouse[1] * 5 * r + press * 3.0 - pose.breathe * 0.7 * (1 - r),
+      tilt: (-0.055 + pose.mouse[0] * 0.04) * r,
+    }
+  }
+
+  // Expressive droopy starving posture when unfed & inactive for a long time.
+  if (pose.hungerMood === 'starving') {
+    const sigh = pose.breathe
+    return {
+      key: 'idle',
+      squashX: 1.055 - sigh * 0.014,
+      squashY: 0.91 + sigh * 0.018,
+      shiftX: pose.eyes[0] * 1.4,
+      shiftY: 7.5 - sigh * 1.6,
+      tilt: -0.068 + sigh * 0.016,
     }
   }
 
@@ -496,29 +505,53 @@ export function drawPrivacyShield(ctx: CanvasRenderingContext2D, board: KeyScene
   ctx.restore()
 }
 
-export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, theme: SpriteTheme = FALLBACK_SKIN.theme!) {
+function drawSweatDrop(ctx: CanvasRenderingContext2D, x: number, y: number, s: number) {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.beginPath()
+  ctx.moveTo(0, -s * 1.4)
+  ctx.bezierCurveTo(s * 0.9, -s * 0.2, s * 0.95, s * 0.9, 0, s)
+  ctx.bezierCurveTo(-s * 0.95, s * 0.9, -s * 0.9, -s * 0.2, 0, -s * 1.4)
+  ctx.closePath()
+  const g = ctx.createLinearGradient(0, -s * 1.2, 0, s)
+  g.addColorStop(0, '#e0f2fe')
+  g.addColorStop(1, '#38bdf8')
+  ctx.fillStyle = g
+  ctx.fill()
+  ctx.strokeStyle = 'rgba(2, 132, 199, 0.65)'
+  ctx.lineWidth = 1
+  ctx.stroke()
+  oval(ctx, -s * 0.24, -s * 0.1, s * 0.18, s * 0.34, 'rgba(255,255,255,0.85)')
+  ctx.restore()
+}
+
+export function drawFeedOverlay(
+  ctx: CanvasRenderingContext2D,
+  pose: EmberPose,
+  theme: SpriteTheme = FALLBACK_SKIN.theme!,
+  time = 0,
+) {
   if (pose.cover > 0.35) return
   ctx.save()
 
   if (pose.feed) {
     const { age, emoji, foodId, favorite, bonus, stuffed, reaction } = pose.feed
 
-    // Stage 1: Parabolic toss from top-right into pet's mouth
+    // Stage 1: Parabolic toss from right into pet's mouth
     if (age < 0.56) {
       const flyT = Math.min(1, age / 0.46)
       const ease = smooth(flyT)
       const sx = 304
       const sy = 50
       const ex = 186
-      const ey = 136
+      const ey = 132
       const fx = sx + (ex - sx) * ease
       const arc = Math.sin(flyT * Math.PI) * 56
       const fy = sy + (ey - sy) * ease - arc
       const shrink = age > 0.46 ? Math.max(0, 1 - (age - 0.46) / 0.1) : 1
-      const scale = (0.75 + 0.45 * Math.sin(flyT * Math.PI * 0.7)) * shrink
+      const scale = (0.78 + 0.45 * Math.sin(flyT * Math.PI * 0.7)) * shrink
       const spin = (1 - ease) * 1.15
 
-      // Soft air shadow
       ctx.globalAlpha = 0.25 * shrink
       oval(ctx, fx, fy + 16, 11 * scale, 4 * scale, 'rgba(15,23,42,0.7)')
 
@@ -529,7 +562,7 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
       ctx.scale(scale, scale)
       const iconImg = itemIconImage(foodId)
       if (iconImg) {
-        ctx.drawImage(iconImg, -19, -19, 38, 38)
+        ctx.drawImage(iconImg, -20, -20, 40, 40)
       } else {
         ctx.font = '26px "Apple Color Emoji", "Segoe UI Emoji", system-ui'
         ctx.textAlign = 'center'
@@ -552,18 +585,18 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
         for (let i = 0; i < crumbs.length; i++) {
           const [vx, vy, r] = crumbs[i]
           const cx = 186 + vx * p
-          const cy = 134 + vy * p + 22 * p * p
+          const cy = 130 + vy * p + 22 * p * p
           oval(ctx, cx, cy, r, r, i % 2 ? '#fde047' : '#fb923c')
         }
       }
 
-      const chewText = foodId === 'milk_tea' ? '吨吨吨~' : '啊呜！'
+      const chewText = '啊呜！'
       const alpha = t < 0.1 ? t / 0.1 : t > 0.72 ? Math.max(0, 1 - (t - 0.72) / 0.2) : 1
       ctx.globalAlpha = alpha
       ctx.font = '700 11px system-ui'
       const w = Math.max(54, ctx.measureText(chewText).width + 18)
       const bx = 250
-      const by = 64 - Math.sin(t * 14) * 2
+      const by = 60 - Math.sin(t * 14) * 2
       ctx.fillStyle = theme.bubbleBg
       ctx.beginPath()
       ctx.roundRect(bx, by, w, 23, 11.5)
@@ -574,7 +607,7 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
       ctx.fillText(chewText, bx + w / 2, by + 12)
     }
 
-    // Stage 3: Satisfied / Favorite / Stuffed celebration reaction + extra hearts/stars
+    // Stage 3: Satisfied celebration reaction + hearts/stars
     if (age >= 1.32) {
       const t = age - 1.32
       const alpha = t < 0.12 ? t / 0.12 : t > 0.85 ? Math.max(0, 1 - (t - 0.85) / 0.28) : 1
@@ -583,7 +616,7 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
       ctx.font = '700 11px system-ui'
       const w = Math.max(66, ctx.measureText(label).width + 20)
       const bx = Math.min(350 - w, 238)
-      const by = 44 - Math.min(8, t * 14)
+      const by = 42 - Math.min(8, t * 14)
       ctx.fillStyle = stuffed ? 'rgba(42, 26, 36, 0.92)' : theme.bubbleBg
       ctx.strokeStyle = !stuffed && (favorite || bonus) ? '#fde047' : 'rgba(255,255,255,0.18)'
       ctx.lineWidth = 1.1
@@ -604,7 +637,7 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
           if (!flight) continue
           const side = i % 2 === 0 ? -1 : 1
           const x = 186 + side * (48 + (i * 11) % 34) + Math.sin(flight * 8 + i) * 4
-          const y = 104 - flight * (48 + i * 7)
+          const y = 100 - flight * (48 + i * 7)
           const size = 8.5 - i * 0.6
           const color = i % 2 === 0 ? '#ff6b94' : '#fde047'
           if (i % 2 === 0) heart(ctx, x, y, size, color)
@@ -613,20 +646,82 @@ export function drawFeedOverlay(ctx: CanvasRenderingContext2D, pose: EmberPose, 
       }
     }
   } else if (pose.hungry) {
-    const text = '咕噜…有点饿'
-    ctx.globalAlpha = 0.9
-    ctx.font = '600 10.5px system-ui'
-    const w = Math.max(76, ctx.measureText(text).width + 18)
-    const bx = Math.min(350 - w, 246)
-    const by = 46 + Math.sin(pose.breathe * 2) * 1.5
-    ctx.fillStyle = 'rgba(30, 26, 38, 0.86)'
-    ctx.beginPath()
-    ctx.roundRect(bx, by, w, 22, 11)
-    ctx.fill()
-    ctx.fillStyle = '#fde68a'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    ctx.fillText(text, bx + w / 2, by + 11.5)
+    const isStarving = pose.hungerMood === 'starving'
+    const bob = Math.sin(time * 2.6) * 2.2
+
+    if (isStarving) {
+      // Animated rumbling belly sound waves on left/right sides of torso
+      const rumble = 0.45 + 0.55 * Math.abs(Math.sin(time * 5.2))
+      ctx.save()
+      ctx.strokeStyle = `rgba(251, 146, 60, ${0.78 * rumble})`
+      ctx.lineWidth = 2
+      ctx.lineCap = 'round'
+      for (const dir of [-1, 1]) {
+        const cx = 186 + dir * 56
+        const cy = 178
+        for (let ring = 0; ring < 2; ring++) {
+          const r = 7 + ring * 5 + rumble * 2.5
+          ctx.beginPath()
+          if (dir < 0) ctx.arc(cx, cy, r, Math.PI * 0.72, Math.PI * 1.28)
+          else ctx.arc(cx, cy, r, -Math.PI * 0.28, Math.PI * 0.28)
+          ctx.stroke()
+        }
+      }
+      ctx.restore()
+
+      // Cute nervous sweat drop on head
+      drawSweatDrop(ctx, 232, 84 + Math.sin(time * 3.1) * 2.4, 5.2)
+
+      // Expressive thought bubble with 3D ration icon + "饿扁啦…"
+      const text = '饿扁啦…'
+      ctx.font = '700 10.5px system-ui'
+      const iconImg = itemIconImage('chicken')
+      const textW = ctx.measureText(text).width
+      const w = Math.max(82, textW + (iconImg ? 36 : 22))
+      const h = 28
+      const bx = Math.min(350 - w, 240)
+      const by = 32 + bob
+
+      // Little thought-bubble trailing dots
+      ctx.fillStyle = 'rgba(28, 22, 34, 0.9)'
+      oval(ctx, bx + 4, by + h + 6, 4.2, 3.6, 'rgba(28, 22, 34, 0.9)')
+      oval(ctx, bx - 4, by + h + 13, 2.8, 2.4, 'rgba(28, 22, 34, 0.82)')
+
+      ctx.strokeStyle = 'rgba(251, 146, 60, 0.65)'
+      ctx.lineWidth = 1.2
+      ctx.beginPath()
+      ctx.roundRect(bx, by, w, h, 14)
+      ctx.fill()
+      ctx.stroke()
+
+      if (iconImg) {
+        ctx.drawImage(iconImg, bx + 7, by + 4, 20, 20)
+        ctx.fillStyle = '#fed7aa'
+        ctx.textAlign = 'left'
+        ctx.textBaseline = 'middle'
+        ctx.fillText(text, bx + 30, by + h / 2 + 0.5)
+      } else {
+        ctx.fillStyle = '#fed7aa'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.fillText(`🍗 ${text}`, bx + w / 2, by + h / 2 + 0.5)
+      }
+    } else {
+      const text = '咕噜…有点饿'
+      ctx.globalAlpha = 0.9
+      ctx.font = '600 10.5px system-ui'
+      const w = Math.max(78, ctx.measureText(text).width + 18)
+      const bx = Math.min(350 - w, 246)
+      const by = 44 + bob
+      ctx.fillStyle = 'rgba(30, 26, 38, 0.86)'
+      ctx.beginPath()
+      ctx.roundRect(bx, by, w, 22, 11)
+      ctx.fill()
+      ctx.fillStyle = '#fde68a'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(text, bx + w / 2, by + 11.5)
+    }
   }
 
   ctx.restore()
@@ -662,7 +757,6 @@ export function drawSpritePet(
   letter: string | undefined,
   skin: Skin = FALLBACK_SKIN,
   statusNotice?: string | null,
-  equippedOutfits?: EquippedOutfits,
   time = 0,
 ) {
   const theme = resolveTheme(skin)
@@ -681,26 +775,41 @@ export function drawSpritePet(
   const board = keyScene(full, overhead)
   const anim = selectPoseFrame(pose, Boolean(frames.eat))
   const sprite = frames[anim.key] ?? frames.idle
+  const lower = frames.lower
+  const starvingFilter = pose.hungerMood === 'starving' && !pose.feed && pose.cover < 0.35
 
-  shade(ctx, 186 + anim.shiftX * 0.72, overhead ? 210 : 222, 92, 16, .34, theme.shadowRgb)
+  const scale = lower ? 0.82 : 0.87
+  const anchorX = 186 + anim.shiftX
+  const anchorY = (overhead ? (lower ? 196 : 205) : (lower ? 206 : 219)) + anim.shiftY
+
+  // Layer 1 (Back): Ground shadow + full sitting lower body BEHIND the keyboard & mousepad (zero clipping!)
+  shade(ctx, anchorX, lower ? 276 : (overhead ? 210 : 222), 92, 16, .34, theme.shadowRgb)
+  if (lower) {
+    ctx.save()
+    if (starvingFilter) ctx.filter = 'saturate(0.72) brightness(0.92)'
+    ctx.translate(anchorX, anchorY)
+    ctx.rotate(anim.tilt)
+    ctx.scale(scale * anim.squashX, scale * anim.squashY)
+    ctx.drawImage(lower, -180, -252, 360, 360)
+    ctx.restore()
+  }
+
+  // Layer 2 (Middle): Keyboard & Mousepad in front of the pet's lower belly & legs
   drawBoard(ctx, board, pose, theme, letter)
   mouseProp(ctx, pose, overhead, theme)
 
-  const scale = 0.87
-  const anchorX = 186 + anim.shiftX
-  const anchorY = (overhead ? 205 : 219) + anim.shiftY
-
+  // Layer 3 (Front): Upper body & animated paws resting naturally ON TOP of keyboard & mouse
   ctx.save()
+  if (starvingFilter) ctx.filter = 'saturate(0.72) brightness(0.92)'
   ctx.translate(anchorX, anchorY)
   ctx.rotate(anim.tilt)
   ctx.scale(scale * anim.squashX, scale * anim.squashY)
   ctx.drawImage(sprite, -180, -252, 360, 300)
-  drawEquippedOutfits(ctx, equippedOutfits, time, pose.cover > 0.35)
   ctx.restore()
 
   drawKeyBubbles(ctx, pose)
   drawPrivacyShield(ctx, board, pose)
-  drawFeedOverlay(ctx, pose, theme)
+  drawFeedOverlay(ctx, pose, theme, time)
   signals(ctx, pose, theme)
   drawStatusNotice(ctx, statusNotice)
   return true

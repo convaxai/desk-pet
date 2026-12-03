@@ -107,17 +107,6 @@ pub fn layout(window: &WebviewWindow, position: Option<Position>, scale: u16) {
     });
 }
 
-pub fn move_by(window: &WebviewWindow, origin: Position, dx: f64, dy: f64, scale: u16, _: bool) {
-    layout(
-        window,
-        Some(Position {
-            x: origin.x + dx,
-            y: origin.y - dy,
-        }),
-        scale,
-    );
-}
-
 pub fn relative_pointer(_: &WebviewWindow, point: Position) -> Option<[f32; 2]> {
     let main = MainThreadMarker::new()?;
     let screens = NSScreen::screens(main);

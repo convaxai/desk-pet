@@ -78,24 +78,6 @@ export type Mode =
   | 'paused'
   | 'practice'
 
-export interface FoodCatalogItem {
-  id: string
-  emoji: string
-  name: string
-  hunger: number
-  price: number
-  desc: string
-}
-
-export interface OutfitCatalogItem {
-  id: string
-  emoji: string
-  name: string
-  slot: string
-  price: number
-  desc: string
-}
-
 export interface Snapshot {
   epoch: number
   mode: Mode
@@ -109,16 +91,9 @@ export interface Snapshot {
   interactive: boolean
   demoAllowed: boolean
   hunger: number
+  rations: number
+  autoFeed: boolean
   feedCount: number
-  tokens: number
-  combo: number
-  comboMultiplier: number
-  inventory: Record<string, number>
-  hotbar: (string | null)[]
-  ownedOutfits: string[]
-  equippedOutfits: Record<string, string>
-  foodCatalog: FoodCatalogItem[]
-  outfitCatalog: OutfitCatalogItem[]
 }
 
 export interface FeedEvent {
@@ -129,10 +104,11 @@ export interface FeedEvent {
   favorite: boolean
   bonus: boolean
   stuffed: boolean
+  auto: boolean
   reaction: string
   hunger: number
+  rations: number
   feedCount: number
-  tokens: number
 }
 
 export interface Pulse {
@@ -142,10 +118,8 @@ export interface Pulse {
   key?: string | null
   click: boolean
   direction: [number, number] | null
-  tokens: number
-  combo: number
-  comboMultiplier: number
-  tokenGain: number
+  rations: number
+  rationEarned: boolean
 }
 
 export const FALLBACK_SKIN: Skin = {
@@ -156,7 +130,7 @@ export const FALLBACK_SKIN: Skin = {
   categoryName: '奶龙家族',
   renderer: 'sprite',
   version: 'builtin',
-  frames: ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse'],
+  frames: ['idle', 'tap_left', 'tap_right', 'happy', 'cover', 'mouse', 'lower'],
   installed: true,
   remote: false,
   theme: {

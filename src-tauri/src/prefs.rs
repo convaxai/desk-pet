@@ -1,7 +1,6 @@
-use crate::economy::{HOTBAR_SLOTS, find_food, find_outfit};
+use crate::economy::MAX_RATIONS;
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::HashMap,
     fs, io,
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
@@ -49,24 +48,12 @@ fn default_hunger() -> f32 {
     85.0
 }
 
-fn default_tokens() -> u32 {
-    300
+fn default_rations() -> u32 {
+    5
 }
 
-fn default_inventory() -> HashMap<String, u32> {
-    HashMap::from([
-        ("chicken".into(), 2),
-        ("milk_tea".into(), 2),
-        ("watermelon".into(), 1),
-    ])
-}
-
-fn default_hotbar() -> Vec<Option<String>> {
-    vec![
-        Some("chicken".into()),
-        Some("milk_tea".into()),
-        Some("watermelon".into()),
-    ]
+fn default_auto_feed() -> bool {
+    true
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -88,18 +75,12 @@ pub struct Prefs {
     pub wants_input: bool,
     #[serde(default = "default_hunger")]
     pub hunger: f32,
+    #[serde(default = "default_rations")]
+    pub rations: u32,
+    pub ration_progress: u32,
+    #[serde(default = "default_auto_feed")]
+    pub auto_feed: bool,
     pub feed_count: u32,
-    #[serde(default = "default_tokens")]
-    pub tokens: u32,
-    pub total_tokens_earned: u64,
-    #[serde(default = "default_inventory")]
-    pub inventory: HashMap<String, u32>,
-    #[serde(default = "default_hotbar")]
-    pub hotbar: Vec<Option<String>>,
-    #[serde(default)]
-    pub owned_outfits: Vec<String>,
-    #[serde(default)]
-    pub equipped_outfits: HashMap<String, String>,
     pub last_hunger_ts: u64,
 }
 
@@ -119,13 +100,10 @@ impl Default for Prefs {
             covered: false,
             wants_input: false,
             hunger: default_hunger(),
+            rations: default_rations(),
+            ration_progress: 0,
+            auto_feed: default_auto_feed(),
             feed_count: 0,
-            tokens: default_tokens(),
-            total_tokens_earned: 0,
-            inventory: default_inventory(),
-            hotbar: default_hotbar(),
-            owned_outfits: Vec::new(),
-            equipped_outfits: HashMap::new(),
             last_hunger_ts: now_unix_secs(),
         }
     }
@@ -149,25 +127,8 @@ impl Prefs {
         if !prefs.hunger.is_finite() {
             prefs.hunger = default_hunger();
         }
-        prefs.hunger = prefs.hunger.clamp(10.0, 100.0);
-        prefs
-            .inventory
-            .retain(|id, count| find_food(id).is_some() && *count > 0);
-        prefs.hotbar.truncate(HOTBAR_SLOTS);
-        while prefs.hotbar.len() < HOTBAR_SLOTS {
-            prefs.hotbar.push(None);
-        }
-        for slot in &mut prefs.hotbar {
-            if let Some(id) = slot
-                && find_food(id).is_none()
-            {
-                *slot = None;
-            }
-        }
-        prefs.owned_outfits.retain(|id| find_outfit(id).is_some());
-        prefs.equipped_outfits.retain(|slot, id| {
-            prefs.owned_outfits.contains(id) && find_outfit(id).is_some_and(|o| o.slot == slot)
-        });
+        prefs.hunger = prefs.hunger.clamp(0.0, 100.0);
+        prefs.rations = prefs.rations.min(MAX_RATIONS);
         if prefs.last_hunger_ts == 0 {
             prefs.last_hunger_ts = now_unix_secs();
         } else {
@@ -179,18 +140,19 @@ impl Prefs {
         prefs
     }
 
-    /// Gently decay hunger over wall-clock time (~4 points/hour, floored at 10 so pets never starve).
+    /// Decay hunger over wall-clock time (~12 points/hour) when not actively fed, so extended
+    /// inactivity visibly transitions the pet into its expressive hungry state.
     pub fn apply_hunger_decay(&mut self, now_secs: u64) -> bool {
         if now_secs <= self.last_hunger_ts {
             self.last_hunger_ts = now_secs;
             return false;
         }
         let elapsed = now_secs - self.last_hunger_ts;
-        if elapsed < 60 {
+        if elapsed < 30 {
             return false;
         }
-        let drop = (elapsed as f32) * (4.0 / 3600.0);
-        let next = (self.hunger - drop).max(10.0);
+        let drop = (elapsed as f32) * (12.0 / 3600.0);
+        let next = (self.hunger - drop).max(0.0);
         let changed = (next - self.hunger).abs() >= 0.5;
         self.hunger = next;
         self.last_hunger_ts = now_secs;

@@ -9,13 +9,8 @@ import { FALLBACK_SKIN, isCovered, resolveSkin, type FeedEvent, type Pulse, type
 
 const canvas = document.querySelector<HTMLCanvasElement>('#pet')!
 const sideDock = document.querySelector<HTMLDivElement>('#side-dock')
-const hotbarSlotsEl = document.querySelector<HTMLDivElement>('#hotbar-slots')
-const hungerFill = document.querySelector<HTMLDivElement>('#hunger-fill')
-const hungerText = document.querySelector<HTMLSpanElement>('#hunger-text')
-const tokenCount = document.querySelector<HTMLSpanElement>('#token-count')
-const comboTag = document.querySelector<HTMLSpanElement>('#combo-tag')
+const btnFeed = document.querySelector<HTMLButtonElement>('#btn-feed')
 const btnAuth = document.querySelector<HTMLButtonElement>('#btn-auth')
-const btnShop = document.querySelector<HTMLButtonElement>('#btn-shop')
 
 const emberMotion = new EmberMotion()
 void loadSpriteSkin(FALLBACK_SKIN).catch(() => {})
@@ -52,107 +47,59 @@ function setDockVisible(visible: boolean) {
   document.body.classList.toggle('dock-open', visible && allowed)
 }
 
-function updateTokenUi(tokens: number, combo: number, multiplier: number) {
-  if (tokenCount) tokenCount.textContent = String(tokens)
-  if (comboTag) {
-    if (combo >= 10 && multiplier > 1) {
-      comboTag.textContent = `连击 ×${multiplier}`
-      comboTag.classList.add('active')
-    } else {
-      comboTag.classList.remove('active')
-    }
-  }
-}
-
-function updateHotbarUi(next: Snapshot) {
-  const skin = resolveSkin(next)
+function updateDockUi(next: Snapshot) {
   const hunger = Math.max(0, Math.min(100, Math.round(next.hunger ?? 85)))
+  const rations = Math.max(0, next.rations ?? 0)
   emberMotion.setHunger(hunger)
-  if (hungerFill) {
-    hungerFill.style.width = `${hunger}%`
-    hungerFill.style.backgroundColor = hunger < 25 ? '#fb7185' : hunger < 50 ? '#facc15' : '#4ade80'
-  }
-  if (hungerText) hungerText.textContent = `${hunger}%`
-  updateTokenUi(next.tokens ?? 0, next.combo ?? 0, next.comboMultiplier ?? 1)
 
-  const favorites = new Set(skin.food?.favorites ?? [])
-  const foodMap = new Map((next.foodCatalog ?? []).map(f => [f.id, f]))
-  const hotbar = next.hotbar ?? []
-  const inv = next.inventory ?? {}
+  const hasRations = rations > 0
+  const needsAuth = next.mode === 'needsPermission' || next.mode === 'unavailable'
 
-  if (hotbarSlotsEl) {
-    hotbarSlotsEl.innerHTML = ''
-    let visibleCount = 0
-    for (const foodId of hotbar) {
-      if (!foodId) continue
-      const food = foodMap.get(foodId)
-      const qty = inv[foodId] ?? 0
-      // Only show items that actually exist in inventory (qty > 0); hide empty/depleted slots.
-      if (!food || qty <= 0) continue
-      visibleCount += 1
-      const isFav = favorites.has(food.id)
-      const btn = document.createElement('button')
-      btn.className = isFav ? 'slot-btn fav' : 'slot-btn'
-      btn.innerHTML = `${itemIconHtml(food.id, food.emoji, food.name)}<span class="slot-qty">${qty}</span>`
-      btn.title = `${food.name}（饱食 +${food.hunger} · 剩余 ${qty}）${isFav ? ' ★ 最爱' : ''}`
-      btn.addEventListener('click', event => {
-        event.stopPropagation()
-        triggerFeed(food.id)
-      })
-      hotbarSlotsEl.appendChild(btn)
+  if (btnFeed) {
+    if (hasRations) {
+      btnFeed.innerHTML = `${itemIconHtml('chicken', '🍗', '口粮')}<span class="slot-qty">${rations}</span>`
+      btnFeed.title = `投喂一份口粮（剩余 ${rations} · 敲键盘自动获得）`
+      btnFeed.classList.add('visible')
+    } else {
+      btnFeed.classList.remove('visible')
     }
-    hotbarSlotsEl.style.display = visibleCount > 0 ? 'flex' : 'none'
   }
-
   if (btnAuth) {
-    const needsAuth = next.mode === 'needsPermission' || next.mode === 'unavailable'
     btnAuth.classList.toggle('visible', needsAuth)
   }
+  if (sideDock) {
+    sideDock.classList.toggle('has-items', hasRations || needsAuth)
+  }
 
-  if (!next.interactive || next.mode === 'paused' || isCovered(next.mode)) {
+  if (!next.interactive || next.mode === 'paused' || isCovered(next.mode) || (!hasRations && !needsAuth)) {
     document.body.classList.remove('dock-open')
   }
 }
 
-function openShop(tab: 'bag' | 'shop' | 'wardrobe') {
-  void invoke('open_shop', { tab }).catch(() => {})
-}
-
-function triggerFeed(foodId: string) {
+function triggerFeed() {
   if (!snapshot || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
-  const qty = snapshot.inventory?.[foodId] ?? 0
-  if (qty <= 0) {
-    openShop('shop')
-    return
-  }
-  void invoke<Snapshot>('feed_pet', { foodId })
+  if ((snapshot.rations ?? 0) <= 0) return
+  void invoke<Snapshot>('feed_pet')
     .then(next => apply(next))
-    .catch(() => openShop('shop'))
+    .catch(() => {})
 }
 
 if (sideDock) {
   sideDock.addEventListener('pointerdown', e => e.stopPropagation())
 }
+btnFeed?.addEventListener('click', e => {
+  e.stopPropagation()
+  triggerFeed()
+})
 btnAuth?.addEventListener('click', e => {
   e.stopPropagation()
   void invoke('open_input_settings').catch(() => {})
-})
-btnShop?.addEventListener('click', e => {
-  e.stopPropagation()
-  openShop('shop')
 })
 
 canvas.addEventListener('dblclick', event => {
   if (!snapshot?.interactive || snapshot.mode === 'paused' || isCovered(snapshot.mode)) return
   event.stopPropagation()
-  const skin = resolveSkin(snapshot)
-  const inv = snapshot.inventory ?? {}
-  const fav = (skin.food?.favorites ?? []).find(id => (inv[id] ?? 0) > 0)
-  const barAvail = (snapshot.hotbar ?? []).find((id): id is string => Boolean(id && (inv[id] ?? 0) > 0))
-  const anyAvail = Object.entries(inv).find(([, c]) => c > 0)?.[0]
-  const pick = fav ?? barAvail ?? anyAvail
-  if (pick) triggerFeed(pick)
-  else openShop('shop')
+  triggerFeed()
 })
 
 function draw(now: number) {
@@ -190,7 +137,6 @@ function draw(now: number) {
     covered: isCovered(snapshot.mode),
     full, overhead,
     statusNotice: snapshot.statusNotice,
-    equippedOutfits: snapshot.equippedOutfits,
   })
   frame = requestAnimationFrame(draw)
 }
@@ -211,7 +157,7 @@ function apply(next: Snapshot) {
   if (skin.renderer === 'sprite') void loadSpriteSkin(skin).catch(() => {})
   else if (skin.renderer === 'ember') void loadEmber().catch(() => {})
   snapshot = next
-  updateHotbarUi(next)
+  updateDockUi(next)
   canvas.style.cursor = next.interactive ? 'grab' : 'default'
   canvas.setAttribute('aria-label', skin.name + (isCovered(next.mode) ? '，捂眼中' : '，Desk Pet'))
   if (next.mode === 'paused') {
@@ -225,14 +171,9 @@ function apply(next: Snapshot) {
 
 function activity(pulse: Pulse) {
   if (snapshot?.mode !== 'active' || pulse.epoch !== snapshot.epoch || Date.now() > pulse.validUntil) return
-  if (pulse.beat || pulse.tokenGain > 0) {
-    snapshot = {
-      ...snapshot,
-      tokens: pulse.tokens,
-      combo: pulse.combo,
-      comboMultiplier: pulse.comboMultiplier,
-    }
-    updateTokenUi(pulse.tokens, pulse.combo, pulse.comboMultiplier)
+  if (pulse.rationEarned) {
+    snapshot = { ...snapshot, rations: pulse.rations }
+    updateDockUi(snapshot)
   }
   if (pulse.direction) {
     emberMotion.direction(pulse.direction)
@@ -264,23 +205,7 @@ function activity(pulse: Pulse) {
   }
 }
 
-// A small local pointer gesture distinguishes a head pat from a free desktop drag.
-let dragInFlight = false
-let pendingDrag: { dx: number; dy: number; begin: boolean } | undefined
-
-function flushDrag() {
-  if (dragInFlight || !pendingDrag) return
-  const payload = pendingDrag
-  pendingDrag = undefined
-  dragInFlight = true
-  void invoke('move_pet', payload)
-    .catch(() => {})
-    .finally(() => {
-      dragInFlight = false
-      flushDrag()
-    })
-}
-
+// Native OS window dragging (120Hz smooth, works on first click without focusing thanks to acceptFirstMouse).
 canvas.addEventListener('pointerdown', event => {
   if (!snapshot?.interactive || event.button !== 0) return
   press = {
@@ -291,36 +216,27 @@ canvas.addEventListener('pointerdown', event => {
     head: ((event.clientX / canvas.clientWidth - 0.5) / 0.28) ** 2 +
       ((event.clientY / canvas.clientHeight - 0.36) / 0.24) ** 2 <= 1,
   }
-  canvas.setPointerCapture(event.pointerId)
 })
-function move(event: PointerEvent) {
-  if (!press || press.pointer !== event.pointerId) return
-  const dx = event.screenX - press.x
-  const dy = event.screenY - press.y
-  const begin = !press.dragging
-  if (begin && Math.hypot(dx, dy) < 4) return
+
+canvas.addEventListener('pointermove', event => {
+  if (!press || press.pointer !== event.pointerId || press.dragging) return
+  if (Math.hypot(event.screenX - press.x, event.screenY - press.y) < 3) return
   press.dragging = true
-  canvas.style.cursor = 'grabbing'
-  pendingDrag = { dx, dy, begin: pendingDrag?.begin || begin }
-  flushDrag()
-}
-function endDrag(event: PointerEvent, allowPat: boolean) {
+  press = undefined
+  void invoke('start_drag').catch(() => {})
+})
+
+function endPress(event: PointerEvent, allowPat: boolean) {
   if (press?.pointer !== event.pointerId) return
-  if (press.dragging) move(event)
   if (allowPat && !press.dragging && press.head && snapshot && snapshot.mode !== 'paused' && !isCovered(snapshot.mode)) {
     petting = 1
     emberMotion.pat(event.clientX * 360 / canvas.clientWidth)
   }
   press = undefined
-  canvas.style.cursor = snapshot?.interactive ? 'grab' : 'default'
 }
-canvas.addEventListener('pointermove', move)
-canvas.addEventListener('pointerup', event => endDrag(event, true))
-canvas.addEventListener('pointercancel', event => endDrag(event, false))
-canvas.addEventListener('lostpointercapture', () => {
-  press = undefined
-  canvas.style.cursor = snapshot?.interactive ? 'grab' : 'default'
-})
+
+canvas.addEventListener('pointerup', event => endPress(event, true))
+canvas.addEventListener('pointercancel', event => endPress(event, false))
 
 async function start() {
   await listen<Snapshot>('pet:state', event => apply(event.payload))
@@ -332,10 +248,10 @@ async function start() {
       snapshot = {
         ...snapshot,
         hunger: event.payload.hunger,
+        rations: event.payload.rations,
         feedCount: event.payload.feedCount,
-        tokens: event.payload.tokens,
       }
-      updateHotbarUi(snapshot)
+      updateDockUi(snapshot)
     }
   })
   apply(await invoke<Snapshot>('snapshot'))

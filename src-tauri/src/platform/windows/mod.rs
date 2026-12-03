@@ -90,13 +90,6 @@ pub fn layout(window: &WebviewWindow, point: Option<Position>, scale: u16) {
     let _ = window.set_size(LogicalSize::new(width, height));
 }
 
-pub fn move_by(window: &WebviewWindow, _: Position, _: f64, _: f64, _: u16, begin: bool) {
-    if begin {
-        // Let Windows move the window through per-monitor DPI transitions.
-        let _ = window.start_dragging();
-    }
-}
-
 pub fn relative_pointer(_: &WebviewWindow, point: Position) -> Option<[f32; 2]> {
     use windows::Win32::{
         Foundation::POINT,

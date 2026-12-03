@@ -27,15 +27,6 @@ pub fn layout(window: &WebviewWindow, point: Option<Position>, scale: u16) {
         let _ = window.set_position(PhysicalPosition::new(point.x as i32, point.y as i32));
     }
 }
-pub fn move_by(window: &WebviewWindow, origin: Position, dx: f64, dy: f64, _: u16, _: bool) {
-    let factor = window.scale_factor().unwrap_or(1.0);
-    let position = PhysicalPosition::new(
-        (origin.x + dx * factor) as i32,
-        (origin.y + dy * factor) as i32,
-    );
-    let _ = window.set_position(position);
-}
-
 pub fn relative_pointer(_: &WebviewWindow, _: Position) -> Option<[f32; 2]> {
     None
 }
